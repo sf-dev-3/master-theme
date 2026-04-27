@@ -1,0 +1,832 @@
+{% comment %}
+  Filename: sections/environmental-stats.liquid
+  Purpose:
+    - “Together, We’re Making a Difference” with a 2×2 grid of metrics on the left,
+      and a dynamic illustration on the right (using Shopify’s placeholder if no image is selected).
+    - All CSS is internal (no inline styles).
+    - Metrics first attempt to pull from shop.metafields.environment.*; if missing, fall back to section settings.
+    - Section settings for defaults are plain text fields containing the numeric strings.
+    - Side image is set via a section setting (image_picker), with a placeholder fallback.
+    - Icons for each metric can now be uploaded via section settings; if blank, default SVG assets are used.
+    - “Behind The Numbers” link is centered below the stats grid, separated by a colored top border.
+    - All font‐sizes are calculated relative to a base custom property ( --typeBaseSize  = 14px).
+{% endcomment %}
+
+<style>
+  /* ============================
+     ENVIRONMENTAL STATS SECTION
+     (Internal CSS, no inline styles)
+     ============================ */
+
+  /* Container & Layout */
+  #environmental-stats {
+    background-color: #ffffff;
+    {% comment %} padding: 0 0 2rem 0; {% endcomment %}
+    padding: 0 0 1rem 0;
+  }
+
+  #environmental-stats .env-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Section Header (centered) */
+  #environmental-stats .env-header {
+    text-align: center;
+    margin-bottom: 2.5rem; /* ~40px */
+  }
+
+  #environmental-stats .env-header h2 {
+    /* Approximately 32px => calc(14px * 2 + 4px) */
+    {% comment %}
+    font-size: calc(var(--typeBaseSize) * 2 + 4px);
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem; /* ~8px */
+    line-height: 1.2;
+    {% endcomment %}
+  }
+
+  #environmental-stats .env-header p {
+    /* Originally 16px -> calc(14px + 2px) */
+    /* font-size: calc(var(--typeBaseSize) + 2px); */
+    color: #555555;
+    margin: 0;
+    width: 40.4%;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  /* Flex wrapper: left metrics + right image */
+  #environmental-stats .env-content {
+    display: flex;
+    align-items: center;
+    /* justify-content: center; */
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.875rem; /* ~30px */
+    margin-bottom: 1.5rem; /* ~40px */
+  }
+
+  /* LEFT: 2×2 metrics grid container */
+  #environmental-stats .env-stats-grid {
+    width: 100%;
+    max-width: 600px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: auto;
+  }
+
+  /* ALL items share padding & layout */
+  #environmental-stats .env-stat-item {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem; /* ~20px */
+    padding: 1.9rem; /*30.4px */
+    box-sizing: border-box;
+  }
+
+  /* 1. Vertical divider on items 1 & 3 */
+  #environmental-stats .env-stat-item:nth-child(odd) {
+    border-right: 1px solid #e0e0e0;
+  }
+
+  /* 2. Horizontal divider on items 1 & 2 */
+  #environmental-stats .env-stat-item:nth-child(-n+2) {
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  /* Icon within each metric */
+  #environmental-stats .env-stat-icon {
+    flex-shrink: 0;
+    margin-right: 0.75rem; /* ~12px */
+  }
+
+  #environmental-stats .env-stat-icon img {
+    /* width: 2.5rem; /* ~40px */
+    /* height: 2.5rem; /* ~40px */
+      width:40px;
+  }
+
+  /* Textual part of metric (value + label) */
+  #environmental-stats .env-stat-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #environmental-stats .env-stat-value {
+    /* Originally 24px -> calc(var(--typeBaseSize) + 10px) */
+    font-size: calc(var(--typeBaseSize) + 10px);
+    margin: 0;
+    font-weight: 600;
+    /* color: #2a7d32; */
+    line-height: 1.1;
+  }
+
+  #environmental-stats .env-stat-value span {
+    /* Originally 16px -> calc(var(--typeBaseSize) + 2px) */
+    font-size: calc(var(--typeBaseSize) + 2px);
+    font-weight: 600;
+    margin-left: 0.25rem; /* ~4px */
+  }
+
+  #environmental-stats .env-stat-label {
+    /* Originally 14px -> var(--typeBaseSize) */
+    font-size: var(--typeBaseSize);
+    color: #767676;
+    margin-top: 0.25rem; /* ~4px */
+    line-height: 1.4;
+  }
+
+  /* RIGHT: Side Image */
+  #environmental-stats .env-side-image {
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+
+  #environmental-stats .env-side-image img {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+  }
+
+  /* “Behind The Numbers” Link (styled as button appearance) */
+  #environmental-stats .env-button-wrapper {
+    /* margin-top: 1.25rem; */
+    /* margin-bottom: 3.75rem; */
+    text-align: center;
+    padding-top: 1.25rem;
+    {% comment %} padding-top: 3.55rem; {% endcomment %}
+  }
+
+  .env-button-wrapper i {
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 500;
+    color: #1e88e5;
+  }
+
+  #environmental-stats .env-button {
+    /* Originally 16px -> calc(var(--typeBaseSize) + 2px) */
+    font-size: calc(var(--typeBaseSize) + 2px);
+    color: #1e88e5;
+    text-decoration: none;
+    font-weight: 500;
+    /* line-height: 1.4; */
+    text-decoration: underline;
+  }
+
+  #environmental-stats .env-button:hover {
+    text-decoration: underline;
+  }
+
+  /* Methodology Text Block (hidden until clicked) */
+  #env-methodology {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.6s ease, opacity 0.6s ease;
+    background-color: #f9f9f9;
+    text-align: center;
+  }
+
+  #env-methodology .env-container {
+    max-width: 800px;
+    margin: 0 auto;
+    color: #444444;
+    /* Originally 15px -> calc(var(--typeBaseSize) + 1px) */
+    font-size: calc(var(--typeBaseSize) + 1px);
+    line-height: 1.6;
+    padding-top: 4rem;    /* ~60px */
+    padding-bottom: 4rem; /* ~60px */
+  }
+
+  #env-methodology .env-container p {
+    margin: 0;
+  }
+
+  #env-methodology .env-container p + p {
+    margin-top: 1rem; /* ~16px */
+  }
+
+  #env-methodology .env-container a {
+    color: #2a7d32;
+    text-decoration: underline;
+  }
+
+  /* When visible, allow full height and full opacity */
+  #env-methodology.visible {
+    max-height: 2000px; /* large enough to contain content */
+    opacity: 1;
+  }
+
+  @media(max-width: 1024px){
+    #environmental-stats .env-stats-grid{
+      max-width: 420px;
+    }
+
+    /* #environmental-stats .env-side-image img{
+     {% if section.settings.hide_image %}
+        display: none;
+      {% endif %}
+    }
+
+    #environmental-stats .env-content{
+      {% if section.settings.hide_image %}
+        margin-bottom: 0;
+      {% endif %}
+    }
+
+    #environmental-stats .env-button-wrapper{
+      {% if section.settings.hide_image %}
+        margin-top: 0;
+        padding-top: 0;
+      {% endif %}
+    } */
+  }
+
+  @media (max-width: 768px) {
+    #environmental-stats .env-button-wrapper{
+      padding: 0;
+    }
+    #environmental-stats .env-content{
+      margin-bottom: 0;
+    }
+    #environmental-stats{
+      padding: 0;
+    }
+  }
+  @media (max-width: 849px) {
+    #environmental-stats .env-content{
+      justify-content: center;
+    }
+
+    #environmental-stats .env-stat-item{
+      padding: 1rem;
+    }
+
+    #environmental-stats .env-stat-icon img{
+          width: 25px;
+    }
+  }
+  /* ========================================================
+     MOBILE (≤ 767px) OVERRIDES: stack stats and adjust borders
+     ======================================================== */
+  @media (max-width: 767px) {
+    /* 1. Make the stats grid a single column */
+    #environmental-stats .env-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0; /* remove horizontal gap */
+      width: 100%;
+    }
+
+    #environmental-stats .env-stat-item:nth-child(odd){
+      border-right: 0;
+    }
+
+    /* 2. Remove all desktop borders on each item */
+    #environmental-stats .env-stat-item {
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      border-bottom: none;
+      padding-top: 1rem;   /* adjust vertical spacing */
+      padding-bottom: 1rem;
+    }
+
+    /* 3. Add a bottom border between each stacked item except the last */
+    #environmental-stats .env-stat-item:not(:last-child) {
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    /* 4. Ensure the grid appears above the image */
+    #environmental-stats .env-content {
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 0;
+    }
+
+    #environmental-stats .env-button-wrapper{
+      margin-top: 0;
+      padding-top: 0;
+    }
+
+    #environmental-stats .env-stats-grid {
+      order: 1;
+    }
+
+    #environmental-stats .env-side-image {
+      order: 2;
+      width: 100%;
+      margin-top: 1.25rem; /* spacing above image */
+    }
+
+    /* 5. Center the image in its container */
+    #environmental-stats .env-side-image img {
+      display: block;
+      margin: 0 auto 30px;
+    }
+
+    #environmental-stats .env-content{
+      justify-content: center;
+    }
+
+    #env-methodology .env-container{
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+    }
+
+    #env-methodology .env-container p{
+      font-size: 10px;
+    }
+
+    #environmental-stats .page-width{
+      padding: 0;
+    }
+  }
+
+  @media(max-width: 768px){
+    #environmental-stats .env-side-image{
+     {% if section.settings.hide_image_tablet %}
+       margin: 0;
+     {% endif %}
+    }
+
+    #environmental-stats .env-side-image img{
+     {% if section.settings.hide_image_tablet %}
+        display: none;
+      {% endif %}
+    }
+  }
+  @media(max-width: 425px){
+    #environmental-stats .env-stat-item:last-child {
+      padding-bottom: 0;
+    }
+
+    #environmental-stats .env-header h2 {
+      font-size: 16px;
+    }
+
+    #environmental-stats .env-header p {
+      font-size: 10px;
+      width: 80%;
+    }
+
+    #environmental-stats .env-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      width: 70%;
+      justify-content: space-evenly;
+      align-content: center;
+      align-items: center;
+      /* justify-items: start; */
+      margin: auto;
+    }
+
+    #environmental-stats .env-stat-label{
+      font-size: 10px;
+    }
+
+    #environmental-stats .env-stat-item:nth-child(odd){
+      border-right: 0;
+    }
+
+    #environmental-stats .env-side-image{
+     {% if section.settings.hide_image %}
+       margin: 0;
+     {% endif %}
+    }
+
+    #environmental-stats .env-side-image img{
+     {% if section.settings.hide_image %}
+        display: none;
+      {% endif %}
+    }
+
+    #environmental-stats .env-stat-value{
+      font-size: calc(var(--typeHeaderSize) * 0.8);
+      /* margin: 0; */
+    }
+
+    #environmental-stats {
+      padding: 0 0 1.6rem 0;
+    }
+
+    #environmental-stats .env-stat-icon img{
+      width: 30px;
+    }
+
+    #environmental-stats .env-stat-item:nth-child(1){
+      order: 1;
+    }
+
+    #environmental-stats .env-stat-item:nth-child(2){
+      order: 3;
+    }
+
+    #environmental-stats .env-stat-item:nth-child(3){
+      order: 2;
+    }
+
+    #environmental-stats .env-stat-item:nth-child(4){
+      order: 4;
+    }
+  }
+</style>
+
+<section id="environmental-stats" class="environmental-stats-section">
+  <div class="page-width">
+    <!-- SECTION HEADER -->
+    <div class="env-header">
+      <h2 class="heading">
+        {{ section.settings.heading }}
+      </h2>
+      <p>
+        {{ section.settings.heading_desc }}
+      </p>
+    </div>
+
+    <!-- FLEX WRAPPER: LEFT METRICS GRID + RIGHT IMAGE -->
+    <div class="env-content">
+      <!-- LEFT: 2×2 Metrics Grid -->
+      <div class="env-stats-grid">
+        <!-- 1. IMPERFECT WATCHES SOLD -->
+        <div class="env-stat-item">
+          <div class="env-stat-icon">
+            {% if section.settings.icon_imperfect_watch != blank %}
+              <img src="{{ section.settings.icon_imperfect_watch | img_url: '40x40' }}" alt="Imperfect Watches Sold">
+            {% else %}
+              <img src="{{ 'icon-imperfect-watch.svg' | asset_url }}" alt="Imperfect Watches Sold">
+            {% endif %}
+          </div>
+          <div class="env-stat-text">
+            {% assign mf_sold = page.metafields.environment.imperfect_watches %}
+            {% if mf_sold and mf_sold.value != blank %}
+              {% assign mf_sold = mf_sold.value %}
+            {% else %}
+              {% assign mf_sold = section.settings.imperfect_watches_sold %}
+            {% endif %}
+            <h3
+              class="env-stat-value"
+              {% if section.settings.enable_counter %}
+                data-count="{{ mf_sold }}"
+              {% endif %}
+            >
+              {% if section.settings.enable_counter %}0{% else %}{{ mf_sold }}{% endif %}
+            </h3>
+            <span class="env-stat-label">Imperfect Watches Sold</span>
+          </div>
+        </div>
+
+        <!-- 2. CO₂ ECO WASTE REDUCED (KG) -->
+        <div class="env-stat-item">
+          <div class="env-stat-icon">
+            {% if section.settings.icon_co2_waste != blank %}
+              <img src="{{ section.settings.icon_co2_waste | img_url: '40x40' }}" alt="CO₂ Eco Waste Reduced">
+            {% else %}
+              <img src="{{ 'icon-co2-waste.svg' | asset_url }}" alt="CO₂ Eco Waste Reduced">
+            {% endif %}
+          </div>
+          <div class="env-stat-text">
+            {% assign mf_eco = page.metafields.environment.co2_waste_reduced_kg %}
+            {% if mf_eco and mf_eco.value != blank %}
+              {% assign eco_value = mf_eco.value %}
+            {% else %}
+              {% assign eco_value = section.settings.co2_waste_reduced_kg %}
+            {% endif %}
+            <h3
+              class="env-stat-value"
+              {% if section.settings.enable_counter %}
+                data-count="{{ eco_value }}"
+              {% endif %}
+            >
+              {% if section.settings.enable_counter -%}
+                0
+              {%- else -%}
+                {{- eco_value -}}
+                <span>Kg</span>
+              {%- endif %}
+            </h3>
+            {% if section.settings.enable_counter -%}
+              <span class="env-stat-label">CO₂ Eco Waste Reduced (Kg)</span>
+            {%- else -%}
+              <span class="env-stat-label">CO₂ Eco Waste Reduced</span>
+            {%- endif %}
+          </div>
+        </div>
+
+        <!-- 3. CO₂ REDUCED (KG) -->
+        <div class="env-stat-item">
+          <div class="env-stat-icon">
+            {% if section.settings.icon_co2_reduced != blank %}
+              <img src="{{ section.settings.icon_co2_reduced | img_url: '40x40' }}" alt="CO₂ Reduced">
+            {% else %}
+              <img src="{{ 'icon-co2.svg' | asset_url }}" alt="CO₂ Reduced">
+            {% endif %}
+          </div>
+          <div class="env-stat-text">
+            {% assign mf_co2 = page.metafields.environment.co2_reduced_kg %}
+            {% if mf_co2 and mf_co2.value != blank %}
+              {% assign co2_value = mf_co2.value %}
+            {% else %}
+              {% assign co2_value = section.settings.co2_reduced_kg %}
+            {% endif %}
+            <h3
+              class="env-stat-value"
+              {% if section.settings.enable_counter %}
+                data-count="{{ co2_value }}"
+              {% endif %}
+            >
+              {% if section.settings.enable_counter -%}
+                0
+              {%- else -%}
+                {{- co2_value -}}
+                <span>Kg</span>
+              {%- endif %}
+            </h3>
+            {% if section.settings.enable_counter -%}
+              <span class="env-stat-label">CO₂ Reduced (Kg)</span>
+            {%- else -%}
+              <span class="env-stat-label">CO₂ Reduced</span>
+            {%- endif %}
+          </div>
+        </div>
+
+        <!-- 4. WATER USAGE REDUCED (LTR) -->
+        <div class="env-stat-item">
+          <div class="env-stat-icon">
+            {% if section.settings.icon_water_saved != blank %}
+              <img src="{{ section.settings.icon_water_saved | img_url: '40x40' }}" alt="Water Usage Reduced">
+            {% else %}
+              <img src="{{ 'icon-water.svg' | asset_url }}" alt="Water Usage Reduced">
+            {% endif %}
+          </div>
+          <div class="env-stat-text">
+            {% assign mf_water = page.metafields.environment.water_saved_ltr %}
+            {% if mf_water and mf_water.value != blank %}
+              {% assign water_value = mf_water.value %}
+            {% else %}
+              {% assign water_value = section.settings.water_saved_ltr %}
+            {% endif %}
+            <h3
+              class="env-stat-value"
+              {% if section.settings.enable_counter %}
+                data-count="{{ water_value }}"
+              {% endif %}
+            >
+              {% if section.settings.enable_counter -%}
+                0
+              {%- else -%}
+                {{- water_value -}}
+                <span>Ltr</span>
+              {%- endif %}
+            </h3>
+            {% if section.settings.enable_counter -%}
+              <span class="env-stat-label">Water Usage Reduced (Ltr)</span>
+            {%- else -%}
+              <span class="env-stat-label">Water Usage Reduced</span>
+            {%- endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Side Image -->
+      <div class="env-side-image">
+        {% assign img_src = section.settings.side_image | img_url: 'master' %}
+        {% if img_src == blank %}
+          {% assign img_src = 'placeholder-constrained.svg' | asset_url %}
+        {% endif %}
+        <img
+          src="{{ img_src }}"
+          alt="{{ section.settings.side_image_alt | default: 'Placeholder image' | escape }}"
+        >
+      </div>
+    </div>
+
+    <!-- /.env-content -->
+
+    <!-- “Behind The Numbers” LINK (centered below stats) -->
+    <div class="env-button-wrapper">
+      <a href="#env-methodology" class="env-button"> Behind The Numbers </a>
+      <i>›</i>
+    </div>
+  </div>
+  <!-- /.env-container -->
+</section>
+
+<!-- METHODOLOGY TEXT BLOCK (HIDDEN UNTIL Toggled) -->
+<section id="env-methodology" class="env-methodology page-width">
+  <div class="env-container">
+    <p>
+      Our figures are based on comprehensive industry research and Life Cycle Assessment (LCA) data for typical watch
+      components like stainless steel, plastics, leather, and batteries. For each ‘Certified Imperfect’ watch sold, we
+      estimate the avoided environmental impact that would have occurred if it were discarded and a new watch had to be
+      produced from virgin materials. These figures are dynamic and update live as our community grows.
+    </p>
+    <p>
+      We estimate approximately
+      <strong>{{ section.settings.per_watch_co2 | default: '1.05' }} kg CO₂e</strong>,
+      <strong>{{ section.settings.per_watch_material | default: '70' }} grams of material diverted from landfill</strong
+      >, and
+      <strong>{{ section.settings.per_watch_water | default: '25' }} liters of water saved</strong>
+      per average ‘Certified Imperfect’ watch sold. These are conservative estimates to ensure transparency.
+    </p>
+    <p>
+      Learn more about our methodology
+      <a href="{{ section.settings.methodology_link | default: "" }}" target="_blank">here</a>.
+    </p>
+  </div>
+</section>
+
+<!-- SCRIPT TO TOGGLE VISIBILITY AND SMOOTH-SCROLL -->
+<script>
+  // Enable native smooth scrolling if supported
+  document.documentElement.style.scrollBehavior = 'smooth';
+
+  document.querySelectorAll('.env-button').forEach(function(btn) {
+    btn.addEventListener('click', function(evt) {
+      evt.preventDefault();
+      var targetSection = document.getElementById('env-methodology');
+      if (!targetSection) return;
+
+      // Toggle the "visible" class
+      if (targetSection.classList.contains('visible')) {
+        targetSection.classList.remove('visible');
+      } else {
+        targetSection.classList.add('visible');
+        // Scroll into view after a short delay so the CSS transition takes effect
+        setTimeout(function() {
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+      }
+    });
+  });
+</script>
+<script>
+  function animateCounter(el, endVal) {
+    let start = 0;
+    const duration = 2000;
+    const increment = endVal / (duration / 16);
+
+    function step() {
+      start += increment;
+      if (start >= endVal) {
+        el.textContent = Math.round(endVal);
+      } else {
+        el.textContent = Math.round(start);
+        requestAnimationFrame(step);
+      }
+    }
+
+    step();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    if ({{ section.settings.enable_counter | json }}) {
+      const counters = document.querySelectorAll('.env-stat-value[data-count]');
+      counters.forEach(el => {
+        const final = parseFloat(el.dataset.count);
+        if (!isNaN(final)) {
+          animateCounter(el, final);
+        }
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Environmental Stats",
+  "class": "index-section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "heading",
+      "default":"<span class=\"underlined-text\"> Together, We're Making a Difference</span>"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_desc",
+      "label": "Heading Desc",
+      "default": "See the real-time environmental <span class=\"underlined-text\"> contribution of the Sylvi community</span> through our 'Certified Imperfect' watches."
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_imperfect_watch",
+      "label": "Icon: Imperfect Watches Sold",
+      "info": "Upload a custom icon, or leave blank to use default asset."
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_co2_waste",
+      "label": "Icon: CO₂ Eco Waste Reduced",
+      "info": "Upload a custom icon, or leave blank to use default asset."
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_co2_reduced",
+      "label": "Icon: CO₂ Reduced",
+      "info": "Upload a custom icon, or leave blank to use default asset."
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_water_saved",
+      "label": "Icon: Water Usage Reduced",
+      "info": "Upload a custom icon, or leave blank to use default asset."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_counter",
+      "label": "enable_counter",
+      "info": "Enable Counter"
+    },
+    {
+      "type": "number",
+      "id": "imperfect_watches_sold",
+      "label": "Default: Imperfect Watches Sold",
+      "default": 2000
+    },
+    {
+      "type": "number",
+      "id": "co2_waste_reduced_kg",
+      "label": "Default: CO₂ Eco Waste Reduced (kg)",
+      "default": 140
+    },
+    {
+      "type": "number",
+      "id": "co2_reduced_kg",
+      "label": "Default: CO₂ Reduced (kg)",
+      "default": 2100
+    },
+    {
+      "type": "number",
+      "id": "water_saved_ltr",
+      "label": "Default: Water Usage Reduced (ltr)",
+      "default": 5000
+    },
+    {
+      "type": "text",
+      "id": "per_watch_co2",
+      "label": "CO₂e per Watch (kg)",
+      "default": "1.05",
+      "info": "Use a decimal value, e.g. 1.05"
+    },
+    {
+      "type": "text",
+      "id": "per_watch_material",
+      "label": "Material Diverted per Watch (grams)",
+      "default": "70",
+      "info": "Enter grams as a number, e.g. 70"
+    },
+    {
+      "type": "text",
+      "id": "per_watch_water",
+      "label": "Water Saved per Watch (liters)",
+      "default": "25",
+      "info": "Enter liters as a number, e.g. 25"
+    },
+    {
+      "type": "url",
+      "id": "methodology_link",
+      "label": "Link to Detailed Methodology (here)"
+    },
+    {
+      "type": "image_picker",
+      "id": "side_image",
+      "label": "Side Illustration (Right)",
+      "info": "Upload the image that appears on the right."
+    },
+    {
+      "type": "text",
+      "id": "side_image_alt",
+      "label": "Alt text for Side Illustration",
+      "default": "Placeholder image"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_image",
+      "label": "Hide Image (In Mobile)",
+      "default":true
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_image_tablet",
+      "label": "Hide Image (In Tablet)",
+      "default":true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Environmental Stats",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

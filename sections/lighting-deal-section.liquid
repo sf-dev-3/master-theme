@@ -1,0 +1,871 @@
+<style>
+    .blocks {
+      max-width: 1330px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    .image-with-text-slider {
+      display: flex;
+      gap: 5%;
+    }
+    .slider-image img {
+      width: 100%;
+      height: auto;
+      max-width: 130px;
+    }
+    .text-section {
+      width: 50%;
+      padding-top: 45px;
+    }
+    .image-section {
+      width: 50%;
+    }
+    .seller-img-wrapper {
+      display: flex;
+    }
+    .slider-image {
+      display: flex;
+      gap: 20px;
+    }
+    section.deal-section {
+      padding: 90px 10px 40px;
+      display: flex;
+      gap: 40px;
+      flex-direction: column;
+    }
+    .image-section img {
+      margin-top: -70px;
+    }
+    .image-with-text-section {
+      background-color: #d4d4d4;
+      padding: 0 100px 50px 50px;
+      border-radius: 30px;
+    }
+    .image-with-text-slider {
+      display: flex;
+      gap: 70px;
+    }
+    section.deal-section {
+      padding: 40px 10px;
+    }
+    .image-section img {
+        margin-top: -70px;
+    }
+    h2.section-heading {
+      font-size: 68.7pt;
+      text-transform: uppercase;
+      line-height: 1;
+      color: #ff3f51;
+    }
+    p.off-text {
+      font-size: 35px;
+      font-weight: 500;
+    }
+    .countdown {
+      display: flex;
+      justify-content: end;
+      gap: 18px;
+      text-align: center;
+      align-items: center;
+    }
+    .countdown-timer {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding-bottom: 10px;
+    }
+    .number {
+      font-size: 25px;
+      line-height: 1;
+    }
+    .countdown h3 {
+      font-size: 18px;
+      margin: 0;
+      text-transform: uppercase;
+    }
+    .timer-label {
+      display: grid;
+      gap: 4px;
+    }
+    p.time-label {
+      line-height: 1;
+      margin: 0;
+      color: #000;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: normal;
+    }
+    .times-coutdown.slick-slide.slick-current.slick-active {
+      padding: 5px 0;
+    }
+    .times {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      width: 60px;
+      height: 50px;
+      border-radius: 5px;
+    }
+    span.number::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #fff;
+      opacity: 0.2;
+      z-index: 2;
+    }
+    span.number::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 1;
+    }
+    .seller-img-wrapper img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    .seller-images-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .image-slider {
+      width: 50%;
+    }
+    .product-info {
+      width: 100%;
+      padding: 10px;
+    }
+    .product-info h3 {
+      /* text-wrap: nowrap; */
+      font-size: 24px;
+      color: #333;
+    }
+    .product-info .original-price {
+      font-size: 12px;
+      text-decoration: line-through;
+      color: #999;
+      margin: 0;
+    }
+    .product-info .discounted-price {
+      font-size: 22px;
+      color: #333;
+      font-weight: bold;
+      margin: 0;
+    }
+    .product-info .coupon-code {
+      font-size: 1rem;
+      color: red;
+    }
+    .seller-img-wrapper {
+      text-align: center;
+      max-width: 90%;
+      position: relative;
+      padding: 0 0px 100%;
+    }
+    .seller-img-wrapper img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .shop-now-btn {
+      display: inline-block;
+      padding: 5px 25px;
+      background-color: #ffaa00;
+      color: #000;
+      text-decoration: none;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-weight: bold;
+      border: 1px solid #000;
+      text-wrap: nowrap;
+    }
+    .seller-images-section button.slick-prev {
+      left: -18%;
+      background-image: url({{'left.png'|asset_url}});
+    }
+    .seller-images-section .slick-arrow {
+      position: absolute;
+      z-index: 1;
+      height: 40px;
+      width: 30px;
+      border: none;
+      cursor: pointer;
+      top: 50%;
+      background-repeat: no-repeat;
+      background-position: center;
+      transform: translateY(-50%);
+      background-color: #fff;
+    }
+    .seller-images-section button.slick-next {
+      right: -100%;
+      background-image: url({{'right.png'|asset_url}});
+    }
+    .seller-images-section {
+      position: relative;
+    }
+    .times::after {
+       content: '';
+       position: absolute;
+       background: #eeeeee59;
+       height: 1px;
+       z-index: 1;
+       width: 100%;
+       top: 50%;
+       left: 0;
+    }
+
+    .number {
+      background: #2a2a2a;
+      height: 100%;
+      width: 100%;
+      display: grid !Important;
+      place-content: center;
+      border-radius: 5px;
+  }
+    @media (min-width: 991px) {
+      .seller-images-section.mobile-view {
+        display: none;
+      }
+    }
+    @media (max-width: 990px) {
+      .seller-img-wrapper {
+        padding: 0 0px 100%;
+      }
+      .product-info {
+          width: 100%;
+          padding: 10px 10px 10px 7%;
+      }
+      h2.section-heading {
+        font-size: 50px;
+      }
+      .seller-images-section.desktop-view {
+        display: none;
+      }
+      .image-with-text-section {
+        padding: 20px;
+      }
+      .seller-images-section button.slick-prev {
+        left: -100%;
+      }
+      .seller-images-section button.slick-next {
+        right: -1%;
+      }
+      .seller-images-section {
+        gap: 10px;
+        justify-content: center;
+      }
+    }
+    @media (max-width: 767px) {
+      .image-with-text-slider {
+        gap: 8px;
+      }
+      p.off-text {
+        font-size: 20px;
+      }
+      h2.section-heading {
+        font-size: 30px;
+      }
+      .text-section {
+        padding-top: 0;
+      }
+      .product-info .discounted-price {
+        font-size: 16px;
+      }
+      .product-info .coupon-code,
+      .product-info h3 {
+        font-size: 22px;
+      }
+      .countdown h3 {
+        font-size: 13px;
+      }
+      .countdown-timer {
+        gap: 5px;
+      }
+      .number {
+        font-size: 18px;
+      }
+    }
+    @media (max-width: 549px) {
+      .image-section img {
+        margin-top: -38px;
+      }
+      .product-info {
+        padding: 10px 0;
+      }
+      .times {
+        width: 40px;
+        height: 40px;
+      }
+
+      .seller-images-section {
+        padding: 20px 0;
+        gap: 5px;
+        flex-direction: column-reverse;
+      }
+      .seller-images-section button.slick-prev {
+        left: 0%;
+      }
+      .seller-images-section button.slick-next {
+        right: -0%;
+      }
+      .image-slider {
+        width: 100%;
+      }
+      .image-with-text-section {
+        padding: 15px;
+      }
+      .seller-img-wrapper {
+        text-align: center;
+        max-width: 80%;
+        display: grid !important;
+        place-content: center;
+        margin: 0 auto;
+      }
+
+      .countdown {
+        margin-bottom: 26px;
+      }
+      h2.section-heading {
+        font-size: 27px;
+      }
+    }
+    .number {
+      position: relative;
+      display: inline-block;
+      font-size: 2em; /* Adjust size as needed */
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .flip {
+      transform: rotateX(180deg);
+    }
+</style>
+
+<section class="deal-section">
+  {% for block in section.blocks %}
+    <div
+      class="blocks"
+      data-start_date="{{ block.settings.start_date }}"
+      data-end_date="{{ block.settings.end_date }}"
+      data-start_time="{{ block.settings.start_time }}"
+      data-end_time="{{ block.settings.end_time }}"
+    >
+      <div class="times-coutdown">
+        <div class="countdown" data-date="{{ block.settings.full_date }}">
+          <h3 style="color: {{ block.settings.text_color }};">{{ block.settings.text }}</h3>
+          <div class="countdown-timer" style="color: {{ block.settings.countdowntext_color }};">
+            <div class="timer-label">
+              <div class="times">
+                <div class="number days"></div>
+              </div>
+              <p class="time-label">Days</p>
+            </div>
+
+            <div class="timer-label">
+              <div class="times">
+                <div class="number hours"></div>
+              </div>
+              <p class="time-label">Hours</p>
+            </div>
+            <div class="timer-label">
+              <div class="times">
+                <div class="number minutes"></div>
+              </div>
+              <p class="time-label">Minutes</p>
+            </div>
+            <div class="timer-label">
+              <div class="times">
+                <div class="number seconds"></div>
+              </div>
+              <p class="time-label">Seconds</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="image-with-text-section">
+        <div class="image-with-text-slider">
+          <div class="image-section">
+            <img src="{{ block.settings.right_img | image_url }}" width="auto" height="auto">
+          </div>
+          <div class="text-section">
+            <h2 class="section-heading">{{ block.settings.section_title }}</h2>
+            <p class="off-text">{{ block.settings.offer_text }}</p>
+            {% assign collection = block.settings.collection %}
+            <div class="seller-images-section desktop-view">
+              {% assign img_one = block.settings.img_one %}
+              {% assign img_two = block.settings.img_two %}
+              {% assign img_three = block.settings.img_three %}
+              {% assign img_four = block.settings.img_four %}
+              {% assign img_five = block.settings.img_five %}
+              {% assign img_six = block.settings.img_six %}
+              {% assign img_seven = block.settings.img_seven %}
+              {% assign img_eight = block.settings.img_eight %}
+              {% assign img_nine = block.settings.img_nine %}
+              {% assign img_ten = block.settings.img_ten %}
+
+              <div class="image-slider">
+                {% if img_one %}
+                  <div class="seller-img-wrapper">
+                    <img src="{{ img_one | image_url: width:327 }}" alt="Product Image 1" height="auto" width="auto">
+                  </div>
+                {% endif %}
+
+                {% if img_two %}
+                  <div class="seller-img-wrapper">
+                    <img src="{{ img_two | image_url: width:327 }}" alt="Product Image 2" height="auto" width="auto">
+                  </div>
+                {% endif %}
+
+                {% if img_three %}
+                  <div class="seller-img-wrapper">
+                    <img src="{{ img_three | image_url: width:327 }}" alt="Product Image 3" height="auto" width="auto">
+                  </div>
+                {% endif %}
+
+                {% if img_four %}
+                  <div class="seller-img-wrapper">
+                    <img src="{{ img_four | image_url: width:327 }}" alt="Product Image 4" height="auto" width="auto">
+                  </div>
+                {% endif %}
+
+                {% if img_five %}
+                  <div class="seller-img-wrapper">
+                    <img src="{{ img_five | image_url: width:327 }}" alt="Product Image 5" height="auto" width="auto">
+                  </div>
+                {% endif %}
+
+                {% if img_six %}
+                  <div class="seller-img-wrapper">
+                    <img src="{{ img_six | image_url: width:327 }}" alt="Product Image 6" height="auto" width="auto">
+                  </div>
+                {% endif %}
+
+                {% if img_seven %}
+                  <div class="seller-img-wrapper">
+                    <img src="{{ img_seven | image_url: width:327 }}" alt="Product Image 7" height="auto" width="auto">
+                  </div>
+                {% endif %}
+
+                {% if img_eight %}
+                  <div class="seller-img-wrapper">
+                    <img src="{{ img_eight | image_url: width:327 }}" alt="Product Image 8" height="auto" width="auto">
+                  </div>
+                {% endif %}
+
+                {% if img_nine %}
+                  <div class="seller-img-wrapper">
+                    <img src="{{ img_nine | image_url: width:327 }}" alt="Product Image 9" height="auto" width="auto">
+                  </div>
+                {% endif %}
+
+                {% if img_ten %}
+                  <div class="seller-img-wrapper">
+                    <img src="{{ img_ten | image_url: width:327 }}" alt="Product Image 10" height="auto" width="auto">
+                  </div>
+                {% endif %}
+              </div>
+              <div class="product-info">
+                <h3>{{ block.settings.prdt_title }}</h3>
+                <p class="original-price">
+                  MRP: <span>{{ block.settings.prdt_price }}</span>
+                </p>
+                <p class="discounted-price">{{ block.settings.prdt_com_price }}</p>
+                <p class="coupon-code">Use Coupon Code:- <strong>ICONIC22</strong></p>
+                <a
+                  href="{{ block.settings.url }}"
+                  class="shop-now-btn"
+                  style="background-color: {{ block.settings.btn_color }}; color: {{ block.settings.btn_color_txt }};"
+                >
+                  {{- block.settings.url_text -}}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="seller-images-section mobile-view">
+          <div class="product-info">
+            <h3>{{ block.settings.prdt_title }}</h3>
+            <p class="original-price">
+              MRP: <span>{{ block.settings.prdt_price }}</span>
+            </p>
+            <p class="discounted-price">{{ block.settings.prdt_com_price }}</p>
+            <p class="coupon-code">Use Coupon Code: <strong>ICONIC22</strong></p>
+            <a
+              href="{{ block.settings.url }}"
+              class="shop-now-btn"
+              style="background-color: {{ block.settings.btn_color }}; color: {{ block.settings.btn_color_txt }};"
+            >
+              {{- block.settings.url_text -}}
+            </a>
+          </div>
+
+          {% assign img_one = block.settings.img_one %}
+          {% assign img_two = block.settings.img_two %}
+          {% assign img_three = block.settings.img_three %}
+          {% assign img_four = block.settings.img_four %}
+          {% assign img_five = block.settings.img_five %}
+          {% assign img_six = block.settings.img_six %}
+          {% assign img_seven = block.settings.img_seven %}
+          {% assign img_eight = block.settings.img_eight %}
+          {% assign img_nine = block.settings.img_nine %}
+          {% assign img_ten = block.settings.img_ten %}
+
+          <div class="image-slider">
+            {% if img_one %}
+              <div class="seller-img-wrapper">
+                <img src="{{ img_one | image_url: width:327 }}" alt="Product Image 1" height="auto" width="auto">
+              </div>
+            {% endif %}
+
+            {% if img_two %}
+              <div class="seller-img-wrapper">
+                <img src="{{ img_two | image_url: width:327 }}" alt="Product Image 2" height="auto" width="auto">
+              </div>
+            {% endif %}
+
+            {% if img_three %}
+              <div class="seller-img-wrapper">
+                <img src="{{ img_three | image_url: width:327 }}" alt="Product Image 3" height="auto" width="auto">
+              </div>
+            {% endif %}
+
+            {% if img_four %}
+              <div class="seller-img-wrapper">
+                <img src="{{ img_four | image_url: width:327 }}" alt="Product Image 4" height="auto" width="auto">
+              </div>
+            {% endif %}
+
+            {% if img_five %}
+              <div class="seller-img-wrapper">
+                <img src="{{ img_five | image_url: width:327 }}" alt="Product Image 5" height="auto" width="auto">
+              </div>
+            {% endif %}
+
+            {% if img_six %}
+              <div class="seller-img-wrapper">
+                <img src="{{ img_six | image_url: width:327 }}" alt="Product Image 6" height="auto" width="auto">
+              </div>
+            {% endif %}
+
+            {% if img_seven %}
+              <div class="seller-img-wrapper">
+                <img src="{{ img_seven | image_url: width:327 }}" alt="Product Image 7" height="auto" width="auto">
+              </div>
+            {% endif %}
+
+            {% if img_eight %}
+              <div class="seller-img-wrapper">
+                <img src="{{ img_eight | image_url: width:327 }}" alt="Product Image 8" height="auto" width="auto">
+              </div>
+            {% endif %}
+
+            {% if img_nine %}
+              <div class="seller-img-wrapper">
+                <img src="{{ img_nine | image_url: width:327 }}" alt="Product Image 9" height="auto" width="auto">
+              </div>
+            {% endif %}
+
+            {% if img_ten %}
+              <div class="seller-img-wrapper">
+                <img src="{{ img_ten | image_url: width:327 }}" alt="Product Image 10" height="auto" width="auto">
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</section>
+<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script> -->
+<script>
+  $(document).ready(function () {
+    $('.image-slider').slick({
+      dots: false,
+      fade: true,
+      arrows: true,
+      infinite: true,
+      speed: 300,
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      prevArrow:
+        '<button class="slick-prev slick-arrow" aria-label="Previous" type="button" style="display: inline-block;"></button>',
+      nextArrow:
+        '<button class="slick-next slick-arrow" aria-label="Next" type="button" style="display: inline-block;"></button>',
+    });
+
+    function updateBlockVisibility() {
+      $('.blocks').each(function () {
+        var startDateTimeStr = $(this).data('start_date') + 'T' + $(this).data('start_time');
+        var endDateTimeStr = $(this).data('end_date') + 'T' + $(this).data('end_time');
+        var currentTime = new Date();
+        var startTime = new Date(startDateTimeStr);
+        var endTime = new Date(endDateTimeStr);
+
+        if (currentTime >= startTime && currentTime < endTime) {
+          $(this).show();
+          startCountdown($(this), endTime);
+        } else {
+          $(this).hide();
+        }
+      });
+    }
+
+    function startCountdown(block, endTime) {
+      var countdownElem = block.find('.countdown-timer');
+      var futureDate = endTime.getTime();
+
+      var countdown = setInterval(function () {
+        var now = new Date().getTime();
+        var timeLeft = futureDate - now;
+        var days = Math.floor(timeLeft / (1000 * 60 * 60 * 24))
+          .toString()
+          .padStart(2, '0');
+        var hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
+          .toString()
+          .padStart(2, '0');
+        var minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60))
+          .toString()
+          .padStart(2, '0');
+        var seconds = Math.floor((timeLeft % (1000 * 60)) / 1000)
+          .toString()
+          .padStart(2, '0');
+
+        updateDisplay(block, '.days', days);
+        updateDisplay(block, '.hours', hours);
+        updateDisplay(block, '.minutes', minutes);
+        updateDisplay(block, '.seconds', seconds);
+
+
+        var daysValue = days;
+        var daysValueToNumber = parseFloat(daysValue);
+        console.log(daysValueToNumber);
+        if (daysValueToNumber == 0) {
+          block.find('.days').parents('.timer-label').hide();
+        }
+
+        if (timeLeft < 0) {
+          clearInterval(countdown);
+          countdownElem.html('Offer Expired');
+          block.hide();
+        }
+      }, 1000);
+    }
+
+    function updateDisplay(block, selector, value) {
+      var element = block.find(selector);
+      var oldValue = element.text() || '00';
+
+      // If the value is changing, trigger the flip animation
+      if (oldValue !== value) {
+        element.addClass('flip');
+        setTimeout(() => {
+          element.text(value);
+          element.removeClass('flip');
+        }, 300); // Match this timeout with the CSS transition duration
+      }
+    }
+
+    updateBlockVisibility();
+    setInterval(updateBlockVisibility, 1000);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Deal Section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "right_img",
+          "label": "Right Image"
+        },
+        {
+          "type": "text",
+          "id": "section_title",
+          "label": "Section Title"
+        },
+        {
+          "type": "text",
+          "id": "offer_text",
+          "label": "Offer Text"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "full_date",
+          "label": "Date",
+          "default": "September 14, 2025",
+          "info": "Add date format like: January 1, 2023"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color"
+        },
+        {
+          "type": "color",
+          "id": "countdowntext_color",
+          "label": "Timer Text Color"
+        },
+        {
+          "type": "header",
+          "content": "Start Time Formate",
+          "info": "Add Time Formate must be 24 Hour"
+        },
+        {
+          "type": "text",
+          "id": "start_date",
+          "label": "Start Date",
+          "info": "Add formate like this(YYYY-MM-DD): 2024-08-21",
+          "default": "2024-08-21"
+        },
+        {
+          "type": "text",
+          "id": "start_time",
+          "label": "Start Time",
+          "info": "Add formate like this(HH:MM:SS): 11:00:00",
+          "default": "11:00:00"
+        },
+        {
+          "type": "header",
+          "content": "End Time Formate",
+          "info": "Add Time Formate must be 24 Hour"
+        },
+        {
+          "type": "text",
+          "id": "end_date",
+          "label": "End Date",
+          "info": "Add formate like this(YYYY-MM-DD): 2024-08-21",
+          "default": "2024-08-21"
+        },
+        {
+          "type": "text",
+          "id": "end_time",
+          "label": "End Time",
+          "info": "Add formate like this(HH:MM:SS): 12:00:00",
+          "default": "12:00:00"
+        },
+        {
+          "type": "text",
+          "id": "prdt_title",
+          "label": "Product Title"
+        },
+        {
+          "type": "text",
+          "id": "prdt_price",
+          "label": "Original Price"
+        },
+        {
+          "type": "text",
+          "id": "prdt_com_price",
+          "label": "Discounted Price"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Product URL"
+        },
+        {
+          "type": "text",
+          "id": "url_text",
+          "label": "Shop Now"
+        },
+        {
+          "type": "color",
+          "id": "btn_color",
+          "label": "Button color"
+        },
+        {
+          "type": "color",
+          "id": "btn_color_txt",
+          "label": "Button Text color"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_one",
+          "label": "Add First Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_two",
+          "label": "Add Second Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_three",
+          "label": "Add Third Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_four",
+          "label": "Add Fourth Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_five",
+          "label": "Add Fifth Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_six",
+          "label": "Add Sixth Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_seven",
+          "label": "Add Seventh Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_eight",
+          "label": "Add Eighth Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_nine",
+          "label": "Add Ninth Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_ten",
+          "label": "Add Tenth Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Deal Section"
+    }
+  ]
+}
+{% endschema %}

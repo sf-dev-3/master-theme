@@ -1,0 +1,663 @@
+{% style %}
+ .coming-soon .page-width {
+  max-width: 1600px;
+  width: 100%;
+  display: block;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.fullscreen:after {
+  content: 'x';
+  position: fixed;
+  top: 10px;
+  right: 20px;
+  color: white;
+  font-size: 32px;
+  font-family: cursive;
+  cursor: pointer;
+}
+.image-content {
+  position: relative;
+}
+.content-title p {
+  line-height: 1.6 !important;
+  margin: 13px 0 !important;
+}
+.coming-soon {
+  padding: 20px 0 50px 0;
+  transition: opacity 0.5s ease;
+}
+.coming-soon .center-image img {
+  max-width: 100%;
+  margin: 0 auto;
+}
+.coming-soon .center-image {
+  margin-top: 110px;
+}
+.coming-soon .coming-soon-image img {
+  max-width: 95%;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+}
+.coming-soon .center-image h2 {
+  text-align: center;
+  margin: 0 0 75px 0;
+  font-size: 30px;
+  line-height: 44px;
+  font-weight: 700;
+  color: #000;
+  text-transform:uppercase;
+}
+.coming-soon .content-title {
+  background: #000;
+  border-radius: 16px;
+  width: 100%;
+  padding: 36px 29px 20px 29px;
+  z-index: 2;
+  position: relative;
+  box-shadow: 0 1px 3px #0000002e, 0 -1px #00000008;
+}
+.coming-soon .content-title h2 {
+  font-weight: 400;
+  color: #fff;
+  margin: 0 0 51px 0;
+  text-align: center;
+  position: relative;
+}
+.coming-soon .content-title p {
+  font-weight: 400;
+  color: #fff;
+  margin: 0;
+}
+.coming-soon .content-title a:hover {
+  text-decoration: none;
+}
+.coming-soon .content-title a {
+   font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  display: block;
+  transition: 0.2s ease;
+  padding: 4px 14px !important;
+  width: max-content;
+  margin: 10px auto 0;
+  background: #616161;
+}
+section.coming-soon .content-title span.close-btn {
+  display: none !important;
+}
+.coming-soon .plus-image {
+  cursor: pointer;
+  max-width: 40px;
+  margin: 32px auto 0;
+}
+.coming-soon .watch-image {
+  display: flex;
+  justify-content: space-between;
+}
+.coming-soon .image-wrapper {
+  text-align: center;
+}
+.coming-soon .mobile-title,
+.coming-soon .mobile-center-image {
+  display: none;
+}
+
+@media screen and (max-width: 1024px) {
+  .coming-soon {
+    padding: 40px 0 70px 0;
+  }
+  .coming-soon .page-width {
+    padding: 0 55px;
+  }
+  .coming-soon .center-image h2 {
+    margin: 0 0 35px 0;
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .coming-soon .center-image {
+    margin-top: 50px;
+  }
+  .coming-soon .plus-image svg {
+    height: 25px;
+    width: 25px;
+  }
+  .coming-soon .image-content-box {
+    opacity: 0;
+    display: block !important;
+    visibility: visible !important;
+    transition: 0.3s all;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    position: absolute;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .main-content {
+    overflow-x: hidden;
+  }
+  .coming-soon .content-title p {
+    font-size: 12px;
+  }
+  body.page_linieform.template-page.Overflow-visibel main#MainContent {
+    position: relative;
+    z-index: 99;
+  }
+  .coming-soon .image-content-box[data-position='bottom'],
+  .coming-soon .image-content-box[data-position='top'],
+  .coming-soon .image-content-box[data-position='left'],
+  .coming-soon .image-content-box[data-position='right'] {
+    bottom: 0;
+    left: 0;
+    z-index: 9;
+    top: 0;
+    position: fixed;
+    right: 0;
+    transform: none;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 0 15px;
+    background: rgba(0, 0, 0, 0.8);
+  }
+  .coming-soon .content-title {
+    width: 100%;
+    padding: 15px;
+  }
+  .coming-soon .page-width {
+    padding: 0;
+  }
+  .coming-soon {
+    margin: 0;
+    padding: 0;
+  }
+  .coming-soon .image-content {
+    width: 50%;
+  }
+  .coming-soon .coming-soon-image img {
+    max-width: 100%;
+  }
+  .coming-soon .watch-image {
+    flex-wrap: wrap;
+  }
+  .coming-soon .center-image {
+    margin-top: 0;
+    order: 1;
+  }
+  .coming-soon .center-image img {
+    max-width: 100%;
+    margin: 20px auto 0;
+  }
+  .coming-soon .plus-image {
+    margin: 10px auto 0;
+    display: flex;
+    justify-content: center;
+  }
+  .coming-soon .center-image h2,
+  .coming-soon .desktop-center-image {
+    display: none;
+  }
+  .coming-soon .mobile-title,
+  .coming-soon .mobile-center-image {
+    display: block;
+  }
+  .coming-soon .mobile-title h2 {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: #000;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .coming-soon .image-content .coming-soon-image {
+    margin: 0 -11px 0 0;
+  }
+}
+
+/* ======  Image zoom in, zoom out & slider css   ====== */
+
+.coming-soon .image-wrapper img,
+.coming-soon .coming-soon-image img {
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+.fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.fullscreen img {
+  max-width: 90%;
+  max-height: 90%;
+  cursor: zoom-out;
+}
+.slider-nav {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  z-index: 10000;
+}
+.slider-nav button {
+  color: #fff;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  background: url(https://cdn.shopify.com/s/files/1/0571/6223/6113/files/svgviewer-output_1.svg?v=1719576332);
+  background-repeat: no-repeat;
+  background-position: center center;
+  height: 50px;
+  width: 50px;
+}
+.slider-nav button:first-child {
+  transform: rotate(180deg);
+}
+
+.coming-soon .image-content {
+  animation: text-right linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 50%;
+}
+@keyframes text-right {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.center-image h2 {
+  animation: coming linear;
+  animation-timeline: view();
+  animation-range: entry 10% cover 50%;
+}
+@keyframes coming {
+  from {
+    opacity: 0;
+    transform: translateY(170%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+.center-image img {
+  animation: center-img linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 40%;
+}
+@keyframes center-img {
+  from {
+    opacity: 0;
+    transform: translateY(180%);
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+.coming-soon .image-content-box {
+  opacity: 0;
+  display: block !important;
+  visibility: visible !important;
+  transition: 0.3s all;
+}
+
+{% endstyle %}
+
+<!-- ======  Image zoom in, zoom out & slider  script   ====== -->
+<script>
+
+$(document).ready(function() {
+    var $currentBox = null;
+
+    // Initially hide all image content boxes
+    $('.coming-soon').closest('.content-position').find('.image-content-box').css({
+        'opacity': '0',
+        'pointer-events': 'none'
+    });
+
+    // Toggle the visibility of the image content box when the plus-image SVG is clicked
+    $('.coming-soon .plus-image svg').on('click', function(e) {
+        e.stopPropagation(); // Prevents click event from bubbling up to the document
+
+        var $imageContentBox = $(this).closest('.content-position').find('.image-content-box');
+
+        if ($currentBox && $currentBox[0] === $imageContentBox[0]) {
+            // If the clicked box is the currently open one, hide it
+            $currentBox.css({
+                'opacity': '0',
+                'pointer-events': 'none'
+            });
+            $currentBox = null; // Reset current box reference
+        } else {
+            // Hide the previously open box, if any
+            if ($currentBox) {
+                $currentBox.css({
+                    'opacity': '0',
+                    'pointer-events': 'none'
+                });
+            }
+
+            // Show the clicked box
+            $imageContentBox.css({
+                'opacity': '1',
+                'pointer-events': 'auto'
+            });
+
+            // Update the current box reference
+            $currentBox = $imageContentBox;
+        }
+    });
+
+    // Hide the currently open image content box when clicking anywhere on the document
+    $(document).on('click', function(e) {
+        if ($currentBox && !$(e.target).closest('.coming-soon .plus-image svg').length) {
+            $currentBox.css({
+                'opacity': '0',
+                'pointer-events': 'none'
+            });
+            $currentBox = null; // Reset current box reference
+        }
+    });
+});
+
+
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const images = document.querySelectorAll(
+      '.coming-soon .image-wrapper img.zoomable-image, .coming-soon .coming-soon-image img.zoomable-image'
+    );
+    let currentIndex = 0;
+
+    function openFullscreen(index) {
+      const fullscreenDiv = document.createElement('div');
+      fullscreenDiv.classList.add('fullscreen');
+
+      const fullscreenImg = document.createElement('img');
+      fullscreenImg.src = images[index].src;
+      fullscreenDiv.appendChild(fullscreenImg);
+
+      const sliderNav = document.createElement('div');
+      sliderNav.classList.add('slider-nav');
+
+      const prevButton = document.createElement('button');
+      prevButton.innerHTML = '';
+      sliderNav.appendChild(prevButton);
+
+      const nextButton = document.createElement('button');
+      nextButton.innerHTML = '';
+      sliderNav.appendChild(nextButton);
+
+      fullscreenDiv.appendChild(sliderNav);
+
+      document.body.appendChild(fullscreenDiv);
+
+      // Set body overflow to hidden
+      document.body.style.overflow = 'hidden';
+
+      prevButton.addEventListener('click', function () {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        fullscreenImg.src = images[currentIndex].src;
+      });
+
+      nextButton.addEventListener('click', function () {
+        currentIndex = (currentIndex + 1) % images.length;
+        fullscreenImg.src = images[currentIndex].src;
+      });
+
+      fullscreenDiv.addEventListener('click', function (event) {
+        if (event.target !== prevButton && event.target !== nextButton) {
+          document.body.removeChild(fullscreenDiv);
+          // Reset body overflow
+          document.body.style.overflow = '';
+        }
+      });
+    }
+
+    images.forEach((image, index) => {
+      image.addEventListener('click', function () {
+        currentIndex = index;
+        openFullscreen(index);
+      });
+    });
+  });
+</script>
+
+<section class="coming-soon">
+  <div class="page-width">
+    <div class="mobile-title">
+      <h2>{{ section.settings.center_title }}</h2>
+    </div>
+    <div class="watch-image">
+      <div class="image-content">
+        <div class="coming-soon-image">
+          {% for block in section.blocks %}
+            {% if block.settings.image_first != blank %}
+              {%- case block.type -%}
+                {%- when 'image-first' -%}
+                  <img src="{{ block.settings.image_first | image_url }}" class="zoomable-image">
+              {%- endcase -%}
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="content-position">
+          <div class="plus-image">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              version="1.0"
+              width="40px"
+              height="40px"
+              viewBox="0 0 60.000000 60.000000"
+              preserveAspectRatio="xMidYMid meet"
+            >
+              <g transform="translate(0.000000,60.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none">
+                <path
+                  d="M262 588 c-8 -8 -12 -50 -12 -125 l0 -113 -113 0 c-122 0 -137 -6 -137 -50 0 -44 15 -50 137 -50 l113 0 0 -113 c0 -122 6 -137 50 -137 44 0 50 15 50 137 l0 113 113 0 c122 0 137 6 137 50 0 44 -15 50 -137 50 l-113 0 0 113 c0 122 -6 137 -50 137 -14 0 -31 -5 -38 -12z"
+                />
+              </g>
+            </svg>
+            <div class="overlay"></div>
+          </div>
+          <div class="image-content-box">
+            {% for block in section.blocks %}
+              {% if block.settings.title != blank %}
+                <div class="content-title">
+                  <span class="close-btn">&#x2716;</span>
+                  {%- case block.type -%}
+                    {%- when 'image-first' -%}
+                      <h2>{{ block.settings.title }}</h2>
+                      {% if block.settings.content != blank %} {{ block.settings.content }} {% endif %}
+                      {% if block.settings.button_name != blank %}
+                        <a href="{{ block.settings.button_url }}">{{ block.settings.button_name }}</a>
+                      {% endif %}
+                  {%- endcase -%}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <div class="center-image">
+        <div>
+          <h2>{{ section.settings.center_title }}</h2>
+        </div>
+        <div class="desktop-center-image">
+          <div>
+            {% if section.settings.center_image != blank %}
+              <div class="image-wrapper">
+                <img src="{{ section.settings.center_image | image_url }}" class="zoomable-image">
+              </div>
+            {% endif %}
+          </div>
+        </div>
+        <div class="mobile-center-image">
+          <div>
+            {% if section.settings.mobile_center_image != blank %}
+              <div class="image-wrapper">
+                <img src="{{ section.settings.mobile_center_image | image_url }}" class="zoomable-image">
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="image-content">
+        <div class="coming-soon-image">
+          {% for block in section.blocks %}
+            {% if block.settings.image_second != blank %}
+              {%- case block.type -%}
+                {%- when 'image-second' -%}
+                  <img src="{{ block.settings.image_second | image_url }}" class="zoomable-image">
+              {%- endcase -%}
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="content-position">
+          <div class="plus-image">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              version="1.0"
+              width="40px"
+              height="40px"
+              viewBox="0 0 60.000000 60.000000"
+              preserveAspectRatio="xMidYMid meet"
+            >
+              <g transform="translate(0.000000,60.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none">
+                <path
+                  d="M262 588 c-8 -8 -12 -50 -12 -125 l0 -113 -113 0 c-122 0 -137 -6 -137 -50 0 -44 15 -50 137 -50 l113 0 0 -113 c0 -122 6 -137 50 -137 44 0 50 15 50 137 l0 113 113 0 c122 0 137 6 137 50 0 44 -15 50 -137 50 l-113 0 0 113 c0 122 -6 137 -50 137 -14 0 -31 -5 -38 -12z"
+                />
+              </g>
+            </svg>
+            <div class="overlay"></div>
+          </div>
+          <div class="image-content-box">
+            {% for block in section.blocks %}
+              {% if block.settings.title2 != blank %}
+                <div class="content-title">
+                  <span class="close-btn">&#x2716;</span>
+                  {%- case block.type -%}
+                    {%- when 'image-second' -%}
+                      <h2>{{ block.settings.title2 }}</h2>
+                      {% if block.settings.content2 != blank %} {{ block.settings.content2 }} {% endif %}
+                      {% if block.settings.button_name2 != blank %}
+                        <a href="{{ block.settings.button_url2 }}">{{ block.settings.button_name2 }}</a>
+                      {% endif %}
+                  {%- endcase -%}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Coming soon",
+  "settings": [
+    {
+      "type": "text",
+      "id": "center_title",
+      "label": "Center title"
+    },
+    {
+      "type": "image_picker",
+      "id": "center_image",
+      "label": "Center image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_center_image",
+      "label": "Mobile center image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image-first",
+      "name": "Image first",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_first",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "text",
+          "id": "button_name",
+          "label": "Button name"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button URL"
+        }
+      ]
+    },
+    {
+      "type": "image-second",
+      "name": "Image second",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_second",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title2",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content2",
+          "label": "Content"
+        },
+        {
+          "type": "text",
+          "id": "button_name2",
+          "label": "Button name"
+        },
+        {
+          "type": "url",
+          "id": "button_url2",
+          "label": "Button URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coming soon"
+    }
+  ]
+}
+{% endschema %}

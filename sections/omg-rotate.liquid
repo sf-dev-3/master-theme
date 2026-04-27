@@ -1,0 +1,177 @@
+{%- liquid
+  assign isEmpty = true
+
+  if section.blocks.size > 0
+    assign isEmpty = false
+  endif
+-%}
+
+<div class="omg_container">
+  <div class="omg_left">
+    <h2>{{ section.settings.omg_title }}</h2>
+    <p>{{ section.settings.omg_description }}</p>
+    <a href="{{ section.settings.omg_link_url }}" title="">{{ section.settings.omg_link_text }}</a>
+  </div>
+  <a href="/collections/all" title="All Sylvi Watches Best in Price and Quality Buy Now">
+    <div class="omg_right">
+    <div class="timepiece_container">
+      <img src="{{ section.settings.omg_logo_image | img_url: 'original'  }}" alt="Sylvi Watch Brand Logo">
+      <img class="timepiece_inner" src="{{ section.settings.omg_inner_image | img_url: 'original'  }}" alt="Best Sylvi Watches Online">
+      <img class="timepiece_outer" src="{{ section.settings.omg_outer_image | img_url: 'original'  }}" alt="Buy Sylvi Watches Online">
+    </div>
+  </div>
+  </a>
+</div>
+
+{%- if section.settings.divider -%}<hr class="footer_hr">{%- endif -%}
+{% schema %}
+{
+  "name": "OMG Watch Section",
+  "class": "index-section",
+  "settings": [
+        {
+          "type": "text",
+          "id": "omg_title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "omg_description",
+          "label": "Description"
+        },
+        {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Divider",
+      "default": false
+      },
+        {
+          "id": "omg_link_url",
+          "type": "url",
+          "label": "Link"
+        },
+        {
+          "id": "omg_link_text",
+          "type": "text",
+          "label": "Link Text"
+        },
+        {
+          "id": "omg_inner_image",
+          "type": "image_picker",
+          "label": "Inner Image"
+        },
+        {
+          "id": "omg_outer_image",
+          "type": "image_picker",
+          "label": "Outer Image"
+        },
+        {
+          "id": "omg_logo_image",
+          "type": "image_picker",
+          "label": "Logo Image"
+        }
+  ],
+  "presets": [
+    {
+      "name": "OMG Watch Section"
+    }
+  ]
+}
+{% endschema %}
+
+{% style %}
+.omg_container {
+  margin: 50px auto;
+  max-width: 1170px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.omg_container .omg_left {
+  margin: 30px auto;
+  padding: 0;
+}
+
+.omg_container .omg_left a {
+  padding: 0.5em 1em;
+  background-color: #333333;
+  /* border: 1px solid #e2e2e2; */
+  text-decoration: none;
+  color: #f1f1f1;
+}
+
+.omg_container .omg_left a:hover {
+  background-color: #f1f1f1;
+  color: #333333;
+}
+
+.omg_container .omg_left p {
+  margin-bottom: 2em;
+}
+
+.timepiece_container {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 970px;
+  height: 400px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f4f4f4;
+}
+.timepiece_container img {
+  width: 100%;
+  position: absolute;
+}
+
+.timepiece_container .timepiece_outer {
+  animation: rotate 40s infinite linear;
+  transform-style: preserve-3d;
+}
+
+.timepiece_container .timepiece_inner {
+  animation: reverse-rotate 40s infinite linear;
+  transform-style: preserve-3d;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reverse-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@media screen and (max-width: 550px) {
+  .omg_container {
+    margin: 30px auto;
+    grid-template-columns: 1fr;
+  }
+  .timepiece_container {
+    height: 400px;
+    position: relative;
+  }
+  .omg_container .omg_left{
+    text-align: center;
+  }
+}
+
+{% endstyle %}
+
+
+{% javascript %}
+{% endjavascript %}

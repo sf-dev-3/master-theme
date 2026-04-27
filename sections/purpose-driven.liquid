@@ -1,0 +1,322 @@
+<section id="purpose-driven-{{ section.id }}" class="purpose-driven-section">
+  <div class="page-width">
+    {% if section.settings.heading != blank %}
+      <h2 class="heading">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+
+    <!-- OUTER WRAPPER: allows shadows / overflow to be visible -->
+    <div class="purpose-driven-wrapper">
+      <!-- INNER SCROLLER: actual horizontal scroll happens here -->
+      <div class="purpose-driven-scroller">
+        {% for block in section.blocks %}
+          <div class="purpose-driven__card">
+            {% if block.settings.icon != blank %}
+              <div class="purpose-driven__icon">
+                <img
+                  src="{{ block.settings.icon | img_url: '64x64' }}"
+                  alt="{{ block.settings.icon.alt | default: block.settings.title }}"
+                  width="64"
+                  height="64"
+                >
+              </div>
+            {% endif %}
+
+            {% if block.settings.title != blank %}
+              <h3 class="purpose-driven__card-title">
+                {{ block.settings.title }}
+              </h3>
+            {% endif %}
+
+            {% if block.settings.text != blank %}
+              <p class="purpose-driven__card-text">
+                {{ block.settings.text }}
+              </p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* -------------------------------
+     WRAPPER + SCROLLER SETUP
+     ------------------------------- */
+  .purpose-driven-section .page-width {
+    {% comment %} padding-top: 50px; {% endcomment %}
+    {% comment %} padding-bottom: 50px; {% endcomment %}
+    padding-left: 15px;
+    padding-right: 0;
+    text-align: center;
+    {% comment %} background-color: #FBFBFB; {% endcomment %}
+  }
+
+  /* Outermost wrapper: allows any overflow to be visible */
+  .purpose-driven-wrapper {
+    overflow-x: visible;
+    overflow-y: visible;
+  }
+
+  /* Actual scrolling container: hides overflow except horizontal scrollbars */
+  .purpose-driven-scroller {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+    width: 100%;
+  }
+
+  /* Hide native scrollbar on WebKit */
+  .purpose-driven-scroller::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Each card can grow equally, but won’t shrink below 250px */
+  .purpose-driven__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    background-color: #D9D9D9;
+    padding: 18px 5px;
+    {% comment %} border-radius: 35px; {% endcomment %}
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    box-sizing: border-box;
+
+    /* Allow cards to grow and shrink, with an initial basis of 29vw */
+    flex: 1 1 29vw;
+    min-width: 200px;
+    scroll-snap-align: center;
+    margin-right: 10px;
+  }
+
+  .purpose-driven__icon {
+    margin-bottom: 10px;
+  }
+
+  .purpose-driven__card-title {
+    font-size: calc(var(--typeHeaderSize) * 1.1);
+    line-height: 1.2;
+    /* width: 65%; */
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 10px;
+  }
+
+  .purpose-driven__card-text {
+    margin: 0;
+    padding: 0 45px;
+  }
+
+  /* -------------------------------
+     TABLET (≥1080px and <1280px)
+     ------------------------------- */
+  @media screen and (min-width: 1080px) and (max-width: 1279px) {
+    .purpose-driven__card {
+      /* Slightly adjust basis and gap on tablets */
+      flex: 1 1 28vw;
+      margin-right: 16px;
+      min-width: 260px;
+    }
+  }
+
+  /* -------------------------------
+     DESKTOP (≥1280px): switch to 4-column grid
+     ------------------------------- */
+  @media screen and (min-width: 1280px) {
+    .purpose-driven-scroller {
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      overflow: visible !important;
+      padding-bottom: 0;
+      width: 954px;
+      margin: auto;
+    }
+
+    .purpose-driven__card {
+      flex: none;       /* Turn off flex behavior in grid mode */
+      width: auto;      /* Let grid handle widths */
+      margin: 0;
+      min-width: initial;
+      scroll-snap-align: none;
+    }
+
+    .purpose-driven__card-text {
+      padding: 0 15px;
+    }
+  }
+
+  /* -------------------------------
+     GLOBAL SECTION STYLES
+     ------------------------------- */
+  .purpose-driven-section {
+    /* padding: 60px 0; */
+  }
+
+  .purpose-driven__heading {
+    font-size: calc(var(--typeBaseSize) * 2);
+    font-weight: 600;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .purpose-driven__card-text {
+      padding: 0 15px;
+    }
+    .purpose-driven-section .page-width{
+      {% comment %} padding-top: 30px; {% endcomment %}
+      {% comment %} padding-bottom: 30px; {% endcomment %}
+    }
+  }
+  @media (max-width: 425px) {
+    .purpose-driven__card {
+      flex: 1 1 40vw;  /* on very small screens, basis is 40vw */
+      min-width: 170px;
+    }
+    .purpose-driven__card-title {
+      font-size: revert;
+      width: 65%;
+    }
+    .purpose-driven__card-text {
+      padding: 0;
+      font-size: 10px;
+    }
+    .purpose-driven__icon img,
+    .purpose-driven__icon{
+      width: 45px;
+      height: 45px;
+    }
+  }
+  @media(max-width: 375px){
+    .purpose-driven__card {
+      flex: 1 1 40vw;
+      min-width: 140px;
+    }
+    .purpose-driven__card-title {
+      font-size: 16px;
+      width: 90%;
+    }
+    .purpose-driven-section{
+      padding: 0;
+    }
+    /* .purpose-driven__icon img{
+      width: 32px;
+      height: 32px;
+    } */
+    .purpose-driven__icon img{
+      margin-bottom: 5px;
+    }
+    .purpose-driven__icon,
+    .purpose-driven__icon img{
+      width: 30px;
+      height: 30px;
+    }
+  }
+  @media (max-width: 320px) {
+    .purpose-driven__card-text {
+      padding: 2px;
+    }
+    .purpose-driven__card {
+      flex: 1 1 40vw;
+      min-width: 123px;
+    }
+    .purpose-driven__card-title{
+      margin: 0;
+    }
+    .purpose-driven__card{
+      {% comment %} border-radius: 15px; {% endcomment %}
+    }
+    .purpose-driven__icon, .purpose-driven__icon img{
+      margin: 0 0 5px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Purpose-Driven Choice",
+  "class": "index-section",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "<span class=\"underlined-text\">From Our Hands to Your Wrist: A Purpose-Driven Choice.</span>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon (64×64)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Card Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Card Text",
+          "default": "Card description goes here."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Purpose-Driven Choice",
+      "category": "Sections",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/quality-check-icon.png",
+            "title": "Quality Check",
+            "text": "Certified Imperfect watches are functionally perfect, quality-checked."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/imperfections-icon.png",
+            "title": "Minor Aesthetic Imperfections",
+            "text": "Imperfections are only cosmetic—like tiny scratches or slight misprints."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/new-life-icon.png",
+            "title": "New Life, Less Waste",
+            "text": "Unique pieces are saved from waste and support mindful consumption."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/sustainable-icon.png",
+            "title": "Your Sustainable Statement",
+            "text": "A premium Sylvi watch with a story of sustainability."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

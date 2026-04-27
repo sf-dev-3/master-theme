@@ -1,0 +1,178 @@
+<style>
+  section.best-selling {
+      padding: 0;
+      margin:50px auto;
+  }
+  section.best-selling .title h2 {
+         font-size: calc(var(--typeHeaderSize)*0.9);
+    font-family: var(--typeHeaderPrimary),var(--typeHeaderFallback);
+    font-weight: var(--typeHeaderWeight);
+    letter-spacing: var(--typeHeaderSpacing);
+    line-height: var(--typeHeaderLineHeight);
+      margin: 0;
+      text-align: center;
+    text-transform:uppercase;
+  }
+  .best-selling-slide {
+      padding: 0;
+  }
+  .best-selling-slide.swiper {
+      overflow-x: clip;
+      overflow-y: initial;
+  }
+  .best-selling-column.swiper-slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  .best-selling-slide .swiper-button-next img {
+      transform: rotate(180deg);
+  }
+  .best-selling .swiper-wrapper .swiper-slide{
+      padding: 0 !important;
+  }
+  .best-selling-raw .best-selling-column{
+      margin: 0 50px;
+  }
+  @media screen and (min-width: 768px){
+      .best-selling-column img.mobile-image{
+          display: none;
+      }
+  }
+  @media screen and (max-width: 767px){
+    section.best-selling{
+      padding: 0;
+      margin: 30px auto
+    }
+      section.best-selling .container {
+          padding: 0 20px;
+      }
+      .best-selling-slide {
+          padding: 0;
+          margin: 30px auto
+      }
+      .best-selling-column img.desktop-image{
+          display: none;
+      }
+      section.best-selling .title h2{
+          font-size: 17px;
+      }
+      .best-selling-raw .best-selling-column{
+          margin: 0 30px;
+      }
+  }
+</style>
+
+<section class="best-selling">
+  <div class="container">
+    <div class="section-header">
+      <h2>{{ section.settings.title }}</h2>
+    </div>
+    <div class="best-selling-slide">
+      <div class="best-selling-raw">
+        {% for block in section.blocks %}
+          <div class="best-selling-column" style="background-color: {{ block.settings.background_color }};">
+            <img
+              class="desktop-image"
+              src="{{ block.settings.best_selling_desktop_image | img_url: 'master' }}"
+              alt="{{ block.settings.best_selling_desktop_image.alt }}"
+            >
+            <img
+              class="mobile-image"
+              src="{{ block.settings.best_selling_mobile_image | img_url: 'master' }}"
+              alt="{{ block.settings.best_selling_mobile_image.alt }}"
+            >
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{%- if section.settings.divider -%}<hr class="footer_hr">{%- endif -%}
+{% comment %}<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>{% endcomment %}
+<script>
+  $('.best-selling-raw').slick({
+	slidesToShow: 7,
+	slidesToScroll: 1,
+	autoplay: true,
+	autoplaySpeed: 0,
+         infinite: true,
+	speed: 3000,
+	pauseOnHover: false,
+         arrows: false,
+         dots: false,
+	cssEase: 'linear',
+         responsive: [
+             {
+                 breakpoint: 1024,
+                 settings: {
+                     slidesToShow: 5,
+                     slidesToScroll: 1,
+                 }
+             },
+             {
+                 breakpoint: 991,
+                 settings: {
+                     slidesToShow: 3,
+                     slidesToScroll: 1
+                 }
+             },
+             {
+                 breakpoint: 767,
+                 settings: {
+                     slidesToShow: 2,
+                     slidesToScroll: 1
+                 }
+             }
+         ]
+  });
+</script>
+
+{% schema %}
+{
+    "name": "Best Selling Brand",
+    "settings": [
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Section Title"
+        },
+      {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Divider",
+      "default": false
+      }
+
+    ],
+    "blocks": [
+        {
+            "type": "image",
+            "name": "Slide",
+            "settings": [
+                {
+                    "id" : "best_selling_desktop_image",
+                    "type" : "image_picker",
+                    "label" : "Best Selling Desktop Image"
+                },
+              {
+                    "id" : "best_selling_image_alt",
+                    "type" : "text",
+                    "label" : "Image ALT Text"
+                },
+                {
+                    "id" : "best_selling_mobile_image",
+                    "type" : "image_picker",
+                    "label" : "Best Selling Mobile Image"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Best Selling Brand",
+            "category": "Image"
+        }
+    ]
+  }
+{% endschema %}

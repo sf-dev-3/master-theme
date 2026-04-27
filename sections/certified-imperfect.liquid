@@ -1,0 +1,344 @@
+<div class="refurb-certified-imperfact">
+  <div class="page-width">
+  <div class="certified-imperfact index-section">
+      <div class="swiper-wrapper">
+        {% for block in section.blocks %}
+          <div class="swiper-slide">
+            <div class="certified-imperfact-block" style="border:1px solid {{ block.settings.block_color }}">
+              <div class="line" style="background-color:{{ block.settings.block_color }}">
+                <span style="background:{{ block.settings.block_color }}">{{ block.settings.block_number }}</span>
+                  <img src="{{ section.settings.arrow | img_url: 'master' }}" class="arrow" alt="{{ section.settings.arrow.alt }}" />
+              </div>
+              <div class="image" style="fill:{{ block.settings.block_color }}">
+                {% if block.settings.show_image %}
+                  {% if block.settings.block_image != blank %}
+                    <img src="{{ block.settings.block_image | img_url: 'master' }}" class="cat_desk_img" alt="{{ block.settings.block_image.alt }}" />
+                  {% else %}
+                    <div class="placeholder"></div>
+                  {% endif %}
+                {% endif %}
+                {% if block.settings.show_block_svg %}
+                  <div class="trust_item_grid_column" style="fill:{{ block.settings.block_color }}">
+                    {{ block.settings.block_svg | raw }}
+                  </div>
+                {% endif %}
+              </div>
+              <div class="certified-imperfact-block-content">
+                <p class="block-title" style="color:{{ block.settings.block_color }}">{{ block.settings.block_title }}</p>
+                <p class="block-description">{{ block.settings.block_description }}</p>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+        {% comment %} <div class="swiper-pagination"></div> {% endcomment %}
+        <div class="swiper-button-next"><i class="fa fa-angle-right"></i></div>
+        <div class="swiper-button-prev"><i class="fa fa-angle-left"></i></div>
+    </div>
+  </div>
+</div>
+{%- if section.settings.divider -%}
+  <hr class="footer_hr">
+{%- endif -%}
+<style>
+/* Container and Swiper Styles */
+.certified-imperfact {
+  width: 100%;
+  overflow: hidden;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  /* padding: 20px; */
+}
+
+.certified-imperfact .swiper-wrapper {
+  display: flex;
+  align-items: stretch;
+}
+
+.certified-imperfact .swiper-slide {
+  display: flex;
+  height: auto;
+  justify-content: center;
+  align-items: stretch;
+}
+
+/* Certified Imperfect Block Styles */
+.certified-imperfact-block {
+  background: #f9f9f9;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid; /* color applied inline with liquid */
+}
+
+.certified-imperfact-block .line {
+  height: 50px;
+  position: relative;
+  margin: 25px 0;
+}
+
+.refurb-certified-imperfact .line span {
+  font-size: 34px;
+  font-weight: bold;
+  color: #ffffff;
+  border-radius: 50%;
+  height: 80px;
+  width: 81px;
+  line-height: 80px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: auto;
+  top: 0;
+  bottom: 0;
+}
+
+.refurb-certified-imperfact .image {
+  height: 100px;
+  width: 100px;
+  margin: 25px auto;
+  overflow: hidden;
+}
+
+.refurb-certified-imperfact .image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.refurb-certified-imperfact .placeholder {
+  width: 100%;
+  height: 100%;
+  background: #ccc;
+  border-radius: 50%;
+}
+
+/* Content Area: Ensure Equal Height */
+.certified-imperfact-block-content {
+  margin: 15px 15px 25px;
+  /* flex-grow: 1; */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.refurb-certified-imperfact .block-title {
+  text-transform: uppercase;
+  font-weight: 600;
+  width: 40%;
+  margin: 0 auto 20px;
+}
+
+/* Swiper Navigation and Arrow Image */
+.certified-imperfact img.arrow {
+  position: absolute;
+  right: 0;
+  height: 50px;
+  width: 50px;
+  text-align: right;
+  z-index: 1;
+}
+
+.refurb-certified-imperfact .swiper-button-prev,
+.refurb-certified-imperfact .swiper-button-next {
+  display: none;
+}
+
+.refurb-certified-imperfact .swiper-slide:last-child img.arrow {
+  display: none;
+}
+
+.refurb-certified-imperfact .swiper-button-prev,
+.refurb-certified-imperfact .swiper-button-next {
+  color: #000000;
+}
+
+/* Tablet Styles (up to 768px) */
+@media (max-width: 768px) {
+
+
+  .certified-imperfact {
+    padding: 0;
+  }
+
+  .certified-imperfact .swiper-slide {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .certified-imperfact-block-content {
+    padding: 15px;
+  }
+
+  {% if section.settings.arrow_show %}
+    /* Show navigation buttons if set in Liquid (move this logic to your .liquid file) */
+    .refurb-certified-imperfact .swiper-button-prev,
+    .refurb-certified-imperfact .swiper-button-next.{
+      display: block;
+    }
+  {% endif %}
+
+  .certified-imperfact img.arrow {
+    height: 40px;
+    width: 40px;
+  }
+
+  .refurb-certified-imperfact .line span{
+    font-size: 24px;
+    height: 70px;
+    width: 70px;
+    line-height: 70px;
+  }
+  .certified-imperfact-block .line{
+    height: 40px;
+    margin: 40px 0;
+  }
+  .refurb-certified-imperfact .image {
+    height: 80px;
+    width: 80px;
+    margin: 30px auto;
+  }
+}
+
+/* Mobile Styles (up to 480px) */
+@media (max-width: 480px) {
+  .refurb-certified-imperfact .block-title{
+    width: 50%;
+  }
+
+  .refurb-certified-imperfact .swiper-button-next {
+    right: 10px;
+  }
+
+  .refurb-certified-imperfact .swiper-button-prev {
+    left: 10px;
+  }
+
+  .certified-imperfact-block .line {
+    height: 30px;
+    margin: 30px 0;
+  }
+
+  .refurb-certified-imperfact .line span {
+    font-size: 22px;
+    height: 50px;
+    width: 50px;
+    line-height: 50px;
+  }
+
+  .certified-imperfact img.arrow {
+    height: 30px;
+    width: 30px;
+  }
+
+  .refurb-certified-imperfact .image {
+    height: 60px;
+    width: 60px;
+    margin: 20px auto;
+  }
+
+  .certified-imperfact-block-content {
+    padding: 10px 10px 20px;
+  }
+}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  new Swiper(".certified-imperfact", {
+    slidesPerView: 4,
+    spaceBetween: 20,
+    loop: false,
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    breakpoints: {
+      1199:{ sildersperView: 4},
+      1024: { slidesPerView: 3.4 },
+      768: { slidesPerView: 2.3 },
+      320: { slidesPerView: 1.2 }
+    }
+  });
+});
+</script>
+{% schema %}
+{
+  "name": "Certified Imperfect",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "arrow",
+      "label": "Arrow Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Divider",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "certified_block",
+      "name": "Certified Block",
+      "settings": [
+        {
+          "type": "color",
+          "id": "block_color",
+          "label": "Block Color",
+          "default": "#333333"
+        },
+        {
+          "type": "text",
+          "id": "block_number",
+          "label": "Block Number",
+          "default": "1"
+        },
+         {
+          "type": "checkbox",
+          "id": "show_image",
+          "label": "Show Image",
+          "default": false
+        },
+        {
+          "type": "image_picker",
+          "id": "block_image",
+          "label": "Block Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_block_svg",
+          "label": "Show Block Svg",
+          "default": true
+        },
+        {
+          "type": "textarea",
+          "id": "block_svg",
+          "label": "Block Svg",
+        },
+        {
+          "type": "text",
+          "id": "block_title",
+          "label": "Title",
+          "default": "Rigorous QC Inspection"
+        },
+        {
+          "type": "textarea",
+          "id": "block_description",
+          "label": "Description",
+          "default": "Every watch is carefully inspected for quality, and minor scratches or dents are sent for refurbishment."
+        },
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Certified Imperfect",
+    }
+  ]
+}
+{% endschema %}

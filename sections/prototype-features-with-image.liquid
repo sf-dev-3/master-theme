@@ -1,0 +1,102 @@
+<style>
+.features-with-image-section {
+    color: #FFF;
+}
+.border-bottom-center:before {
+    background: #FFF;
+}
+.features-with-image-section .row{
+    padding: 70px 15px;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.features-with-image-section .row p {
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: center;
+    letter-spacing: 0;
+    max-width: 1080px;
+    margin: 0 auto 20px;
+}
+.features-with-image-section .row p:empty {
+    display: none;
+}
+.features-with-image-section .row p:last-child {
+    margin-bottom: 0;
+}
+.features-with-image-section .image-wrapper {
+    position: relative;
+    padding-bottom: 66%;
+}
+.features-with-image-section .image-wrapper .image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+@media screen and (max-width: 991px){
+    .features-with-image-section{
+        padding: 0 0 0;
+    }
+    .features-with-image-section .row{
+        margin: 0;
+    }
+}
+</style>
+
+<section class="features-with-image-section">
+    <div class="container">
+        <div class="row" style="background-image:url({{ section.settings.background_image | img_url: 'master' }});">
+            <div class="col-12">
+                {% if section.settings.section_heading != blank %}
+                    <h2 class="section-heading text-center border-bottom-center">{{ section.settings.section_heading }}</h2>
+                {% endif %}
+                {% if section.settings.paragraph != blank %}
+                    {{ section.settings.paragraph }}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% if section.settings.image != blank %}
+        <div class="image-wrapper">
+            <img class="image" src="{{ section.settings.image | img_url: 'original' }}" alt="{{ section.settings.image.alt }}" />
+        </div>
+    {% endif %}
+</section>
+
+{% schema %}
+{
+    "name": "Features with Image",
+    "settings": [
+        {
+            "type": "image_picker",
+            "id": "background_image",
+            "label": "Background Image"
+        },
+        {
+            "type": "text",
+            "id": "section_heading",
+            "label": "Heading",
+            "default": "Low Price"
+        },
+        {
+            "type": "richtext",
+            "id": "paragraph",
+            "label": "Paragraph"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Features with Image"
+        }
+    ]
+}
+{% endschema %}

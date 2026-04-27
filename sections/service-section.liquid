@@ -1,0 +1,122 @@
+<style>
+.service-section .service-container{
+    max-width:1200px;
+    width:100%;
+    margin: 0 auto;
+    padding: 0 15px;
+    display: block;
+  }
+.service-section .service-list {
+    display: flex;
+    align-items: center;
+    column-gap: 20px;
+}
+.service-section .service-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    padding: 20px 0;
+}
+.service-section .service-list p.service-text {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #000;
+    margin: 0;
+}
+  p.service-icon {
+    margin-bottom: 2px;
+    text-align: center;
+}
+  @media screen and (max-width: 991px){
+    .service-list {
+      width: calc(50% - 10px);
+      justify-content: center;
+    }
+    .service-section .service-content {
+        padding: 20px 0;
+        gap: 20px;
+    }
+  }
+  @media screen and (max-width: 575px){
+    .service-list {
+    width: 100%;
+      padding:0 0 10px;
+    }
+    .service-section .service-list{
+      width:45%;
+      justify-content: flex-start;
+    }
+    .service-section .service-list a p.service-icon {
+        position: absolute;
+        left: 0;
+    }
+    .service-section .service-list a {
+        position: relative;
+        padding: 0 0 10px 30px;
+    }
+  }
+  @media screen and (max-width: 375px){
+      .skrim__title-wrapper span.skrim__title {
+          margin: 0;
+          width: 100%;
+          display: inline-block;
+      }
+      .skrim-grid--pagination .skrim__item {
+          padding: 0 0 20px;
+      }
+  }
+</style>
+<section class="service-section">
+  <div class="service-container">
+    <div class="service-content">
+      {% for block in section.blocks %}
+        <div class="service-list">
+          <a href="{{ block.settings.link }}">
+          <p class="service-icon">{{ block.settings.icon }}</p>
+          <p class="service-text">{{ block.settings.details }}</p>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+  {
+    "name": "Service Section",
+    "settings": [
+
+    ],
+     "blocks":[
+      {
+        "name":"Service",
+        "type":"service",
+              "settings":[
+               {
+                  "id" : "icon",
+			  "type" : "html",
+			  "label" : "Service Icon"
+                },
+                {
+                  "id" : "details",
+			  "type" : "text",
+			  "label" : "Service Text"
+                },
+                {
+                  "id" : "link",
+			  "type" : "url",
+			  "label" : "Link"
+                }
+              ]
+          }
+       ],
+     "presets" :[
+      {
+        "name":"Service Section",
+        "category" : "text"
+      }
+    ]
+  }
+{% endschema %}

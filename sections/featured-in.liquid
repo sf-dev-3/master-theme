@@ -1,0 +1,229 @@
+<style>
+  .best-selling-brand{
+    padding: 50px 0;
+    background-color: {{ section.settings.section_bg_color }};
+    display:flex;
+    align-items: center;
+
+    /* ✅ Desktop margins */
+    margin-top: var(--mt-desktop);
+    margin-bottom: var(--mb-desktop);
+  }
+
+  /* ✅ Tablet */
+  @media screen and (max-width: 1024px){
+    .best-selling-brand{
+      margin-top: var(--mt-tablet);
+      margin-bottom: var(--mb-tablet);
+    }
+  }
+
+  /* ✅ Mobile */
+  @media screen and (max-width: 767px){
+    .best-selling-brand{
+      padding: 30px 0;
+      margin-top: var(--mt-mobile);
+      margin-bottom: var(--mb-mobile);
+    }
+  }
+
+  .best-selling-brand .section-title{
+    text-align: center;
+    margin: 0 0 20px;
+  }
+
+  .best-selling-brand .section-title h2{
+    font-size: calc(var(--typeHeaderSize)*0.9);
+    font-family: var(--typeHeaderPrimary), var(--typeHeaderFallback);
+    font-weight: var(--typeHeaderWeight);
+    letter-spacing: var(--typeHeaderSpacing);
+    line-height: var(--typeHeaderLineHeight);
+    color: {{ section.settings.section_text_color }};
+  }
+
+  .best-selling-brand .brand-logo-slider .slick-track {
+    display: flex;
+    align-items: center;
+  }
+
+  .best-selling-brand .brand-logo-slider .logo-slide{
+    margin: 0 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media screen and (max-width: 767px){
+    .best-selling-brand .brand-logo-slider .logo-slide{
+      margin: 0 30px;
+    }
+  }
+</style>
+
+<section
+  class="best-selling-brand"
+  style="
+    --mt-desktop: {{ section.settings.margin_top_desktop }}px;
+    --mb-desktop: {{ section.settings.margin_bottom_desktop }}px;
+    --mt-tablet: {{ section.settings.margin_top_tablet }}px;
+    --mb-tablet: {{ section.settings.margin_bottom_tablet }}px;
+    --mt-mobile: {{ section.settings.margin_top_mobile }}px;
+    --mb-mobile: {{ section.settings.margin_bottom_mobile }}px;
+  "
+>
+  <div class="section-title">
+    <h2>{{ section.settings.section_title }}</h2>
+  </div>
+
+  <div class="brand-logo-slider">
+    {% for block in section.blocks %}
+      <div class="logo-slide">
+        {% if block.settings.logo_image != blank %}
+          <img
+            src="{{ block.settings.logo_image | img_url: 'master' }}"
+            alt="{{ block.settings.logo_image_alt | escape }}"
+            loading="lazy">
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if section.settings.divider %}
+  <hr class="footer_hr">
+{% endif %}
+
+<script>
+  $('.brand-logo-slider').slick({
+    slidesToShow: 6,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 0,
+    infinite: true,
+    speed: 4000,
+    pauseOnHover: true,
+    arrows: false,
+    focusOnSelect: false,
+    cssEase: 'linear',
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: { slidesToShow: 5 }
+      },
+      {
+        breakpoint: 991,
+        settings: { slidesToShow: 3 }
+      },
+      {
+        breakpoint: 767,
+        settings: { slidesToShow: 2 }
+      }
+    ]
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Featured In",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Featured In"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_color",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "section_text_color",
+      "label": "Title Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "label": "Margin Top Desktop",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "label": "Margin Bottom Desktop",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 50
+    },
+    { "type": "range",
+      "id": "margin_top_tablet",
+      "label": "Margin Top Tablet",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 30
+    },
+    { "type": "range",
+      "id": "margin_bottom_tablet",
+      "label": "Margin Bottom Tablet",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 30
+    },
+    { "type": "range",
+      "id": "margin_top_mobile",
+      "label": "Margin Top Mobile",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 30
+    },
+    { "type": "range",
+      "id": "margin_bottom_mobile",
+      "label": "Margin Bottom Mobile",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Show Divider",
+      "default": false
+    },
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Logo Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo_image",
+          "label": "Logo Image"
+        },
+        {
+          "type": "text",
+          "id": "logo_image_alt",
+          "label": "Image Alt Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured In",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

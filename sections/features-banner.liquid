@@ -1,0 +1,106 @@
+<style>
+  .features-banner-box .banner-img {
+      overflow: hidden;
+      padding-top: 500px;
+      position: relative;
+  }
+  .banner-img img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      vertical-align: top;
+  }
+  .features-banner-box {
+      position: relative;
+  }
+  .features-banner-box .banner-title {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      text-align: center;
+  }
+  .features-banner-box .banner-title h1 {
+      color: #fff;
+      font-size: 60px;
+      margin: 0;
+  }
+  @media screen and (min-width: 768px){
+      .banner-img img.mob-show{
+          display: none;
+      }
+  }
+  @media screen and (max-width: 767px){
+      .banner-img img.desk-show{
+          display: none;
+      }
+      .features-banner-box .banner-img{
+          padding-top: 400px;
+      }
+  }
+  @media screen and (max-width: 575px){
+      .features-banner-box .banner-img {
+          padding-top: 300px;
+      }
+      .features-banner-box .banner-title h1{
+          font-size: 40px;
+      }
+  }
+</style>
+
+<section class="features-banner">
+  <div class="features-banner-box">
+    <div class="banner-img">
+      <img
+        class="desk-show"
+        src="{{ section.settings.banner_image_desk | img_url: 'master' }}"
+        alt="{{ section.settings.banner_image_desk.alt }}"
+      >
+      <img
+        class="mob-show"
+        src="{{ section.settings.banner_image_mob | img_url: 'master' }}"
+        alt="{{ section.settings.banner_image_mob.alt }}"
+      >
+    </div>
+    <div class="banner-title">
+      <h1>{{ section.settings.banner_title }}</h1>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Features Banner",
+  "settings":
+      [
+          {
+              "type": "image_picker",
+              "id": "banner_image_desk",
+              "label": "Banner Img Desk"
+          },
+          {
+              "type": "image_picker",
+              "id": "banner_image_mob",
+              "label": "Banner Img Mob"
+          },
+          {
+              "type": "text",
+              "id": "banner_title",
+              "label": "Banner Title"
+          }
+     ],
+
+  "presets": [
+  {
+    "name": "Features Banner",
+    "category": "Image"
+  }
+]
+}
+{% endschema %}

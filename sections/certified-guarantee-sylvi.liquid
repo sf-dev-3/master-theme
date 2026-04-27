@@ -1,0 +1,233 @@
+<div class="section-{{ section.id }} index-section">
+  <!-- Outer container with background image -->
+  <div class="certified-guarantee" style="background-image: url('{{ section.settings.bg_image | img_url: 'master' }}'); background-color: {{ section.settings.background_color }};">
+    <!-- Page-width container -->
+    <div class="page-width">
+      {% for block in section.blocks %}
+        <div class="certified-content">
+          <h2 style="color: {{ block.settings.heading_color }}; text-align: {{ block.settings.text_align }};">
+            {{ block.settings.heading }}
+          </h2>
+          <p class="guarantee-desc" style="color: {{ block.settings.description_color }}; text-align: {{ block.settings.text_align }};">
+            {{ block.settings.description }}
+          </p>
+          <a href="{{ block.settings.button_url }}" style="background: {{ block.settings.button_background_color }}; color: {{ block.settings.button_text_color }};" class="button">
+            {{ block.settings.button_text }}
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{%- if section.settings.divider -%}
+  <hr class="footer_hr">
+{%- endif -%}
+<style>
+  .certified-guarantee {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 450px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .certified-guarantee .page-width {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    align-items: center;      /* vertically centers content inside page-width */
+    justify-content: flex-start; /* keeps content left-aligned */
+  }
+
+  .certified-content {
+    max-width: 80%;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    letter-spacing: -0.2px;
+    padding-left: 15px;
+  }
+
+  .certified-guarantee .button {
+    padding: 8px 15px;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .certified-content h2 {
+    font-weight: 500;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .certified-content .guarantee-desc {
+    opacity: 0.9;
+    width: 80%;
+    font-weight: 500;
+    margin: 0 0 20px;
+    letter-spacing: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .certified-guarantee {
+      min-height: 350px;
+      background-size: cover;
+      background-position: center;
+    }
+    .certified-content {
+      max-width: 90%;
+    }
+    .certified-content .guarantee-desc {
+      font-size: 17px;
+      width: 60%;
+      margin-bottom: 20px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .certified-guarantee {
+      min-height: 250px;
+      background-size: cover;
+      background-position: center;
+    }
+    .certified-content {
+      max-width: 90%;
+    }
+    .certified-content h2 {
+      font-size: 24px;
+    }
+    .certified-content .guarantee-desc {
+      width: 50%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .certified-guarantee {
+      min-height: 200px;
+      background-size: cover;
+      background-position: center;
+    }
+    .certified-content h2 {
+      font-size: 20px;
+    }
+    .certified-content .guarantee-desc {
+      font-size: 12px;
+      width: 90%;
+    }
+    .certified-guarantee .button {
+      padding: 5px 10px;
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 375px) {
+    .certified-content{
+        max-width: 100%;
+        padding: 0;
+    }
+    .certified-content .guarantee-desc{
+      margin-bottom
+    }
+    .certified-content h2{
+      margin-bottom: 0;
+    }
+    .certified-content h2 {
+        font-size: 16px;
+    }
+    .certified-content .guarantee-desc{
+        width: 85%;
+    }
+    .certified-content .guarantee-desc{
+      marign-bottom: 10px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Certified Guarantee",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#eaeaea"
+    },
+    {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Divider",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text_block",
+      "name": "Text Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Guaranteed Quality"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Experience excellence with our certified products."
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button URL"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Explore Now"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "description_color",
+          "label": "Description Color",
+          "default": "#7a7a7a"
+        },
+        {
+          "type": "color",
+          "id": "button_text_color",
+          "label": "Button Text Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "button_background_color",
+          "label": "Button Background Color",
+          "default": "#45AC32"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Certified Guarantee",
+      "settings": { }
+    }
+  ]
+}
+{% endschema %}

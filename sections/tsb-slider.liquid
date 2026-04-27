@@ -1,0 +1,176 @@
+<div class="outer_cat_container">
+{% if section.settings.section_title %}<center><div class="section-title"><h2>{{ section.settings.section_title }}</h2></div></center>{% endif %}
+<div class="tsb_flex_container">
+  <div class="tsb_flex_column active">
+    <img src="https://cdn.shopify.com/s/files/1/0571/6223/6113/files/1111.webp" class="tsb_desktop_image" alt="Image 1">
+    <img src="https://sylvi.in/cdn/shop/files/Sylvi_Watch_Collection_Imperial_Stone_Image_Homepage.webp" class="tsb_mobile_image">
+  </div>
+  <div class="tsb_flex_column">
+    <img src="https://sylvi.in/cdn/shop/files/Imperial_Diva_Websit_Slider_copy.webp" class="tsb_desktop_image" alt="Image 1">
+    <img src="https://sylvi.in/cdn/shop/files/Sylvi_Watch_Collection_Imperial_Stone_Image_Homepage.webp" class="tsb_mobile_image">
+  </div>
+  <div class="tsb_flex_column">
+    <img src="https://cdn.shopify.com/s/files/1/0571/6223/6113/files/1111.webp" class="tsb_desktop_image" alt="Image 1">
+    <img src="https://sylvi.in/cdn/shop/files/Sylvi_Watch_Collection_Imperial_Stone_Image_Homepage.webp" class="tsb_mobile_image">
+  </div>
+  <div class="tsb_flex_column">
+    <img src="https://sylvi.in/cdn/shop/files/Imperial_Diva_Websit_Slider_copy.webp" class="tsb_desktop_image" alt="Image 1">
+    <img src="https://sylvi.in/cdn/shop/files/Sylvi_Watch_Collection_Imperial_Stone_Image_Homepage.webp" class="tsb_mobile_image">
+  </div>
+</div>
+</div>
+{%- if section.settings.divider -%}<hr class="footer_hr">{%- endif -%}
+{% style %}
+  .outer_cat_container{
+    margin:50px auto;
+  }
+.tsb_flex_container {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.tsb_flex_column {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  transition: flex 1s ease, filter 0.3s ease;
+  border-radius: 20px;
+}
+
+.tsb_flex_column img {
+  width: 100%;
+  height: 25vw;
+  object-fit: cover;
+}
+
+.tsb_flex_column.active {
+  cursor: pointer;
+  flex: 4;
+}
+
+.tsb_flex_container .tsb_flex_column:not(.active) {
+  filter: brightness(40%);
+}
+
+@media (min-width: 768px) {
+  .tsb_mobile_image {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .outer_cat_container{
+    max-width:100%;
+    margin: 30px auto;
+  }
+  .tsb_desktop_image {
+    display: none;
+  }
+  .tsb_mobile_image {
+    border: 1px solid;
+    border-radius: 10px;
+  }
+  .tsb_flex_container {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .tsb_flex_column {
+    display: inline-block;
+    width: 40%;
+    padding: 0 5px;
+    border-radius: 0;
+  }
+  .tsb_flex_column img {
+    width: unset;
+    height: unset;
+    max-width: 100%;
+  }
+}
+
+{% endstyle %}
+{% javascript %}
+  document.addEventListener("DOMContentLoaded", function () {
+  const columns = document.querySelectorAll(".tsb_flex_column");
+
+  columns.forEach((column) => {
+    column.addEventListener("mouseover", function () {
+      columns.forEach((col) => col.classList.remove("active"));
+      this.classList.add("active");
+      columns.forEach((col) => {
+        if (!col.classList.contains("active")) {
+          col.style.filter = "brightness(40%)";
+        } else {
+          col.style.filter = "none";
+        }
+      });
+    });
+  });
+});
+{% endjavascript %}
+{% schema %}
+{
+  "name": "TSB Trust Badges",
+  "settings": [
+        {
+            "id" : "section_title",
+            "type" : "text",
+            "label" : "Section Heading"
+        },
+        {
+            "type": "checkbox",
+            "id": "divider",
+            "label": "Divider",
+            "default": false
+        },
+        {
+            "type": "image_picker",
+            "id": "desk_img_1",
+            "label": "Desk Image 1"
+        },
+        {
+            "type": "image_picker",
+            "id": "mob_img_1",
+            "label": "Mobile Image 1"
+        },
+        {
+            "type": "image_picker",
+            "id": "desk_img_2",
+            "label": "Desk Image 2"
+        },
+        {
+            "type": "image_picker",
+            "id": "mob_img_2",
+            "label": "Mobile Image 2"
+        },
+        {
+            "type": "image_picker",
+            "id": "desk_img_3",
+            "label": "Desk Image 3"
+        },
+        {
+            "type": "image_picker",
+            "id": "mob_img_3",
+            "label": "Mobile Image 3"
+        },
+        {
+            "type": "image_picker",
+            "id": "desk_img_4",
+            "label": "Desk Image 4"
+        },
+        {
+            "type": "image_picker",
+            "id": "mob_img_5",
+            "label": "Mobile Image 5"
+        }
+  ],
+  "presets": [
+    {
+      "name": "TSB Trust Badges"
+    }
+  ]
+}
+{% endschema %}

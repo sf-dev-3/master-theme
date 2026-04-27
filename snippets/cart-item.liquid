@@ -1,0 +1,261 @@
+{% assign is_steel_product = false %}
+{% if product.product.tags contains 'Stainless Steel' %}
+  {% assign is_steel_product = true %}
+{% endif %}
+
+{% assign product_tags = product.product.tags %}
+{% assign custom_label = '' %}
+{% assign show_eos_sale_tag = false %}
+{% assign show_lightning_tag = false %}
+
+{%- assign current_time = 'now' | date: '%s' -%}
+{%- assign lightning_start = settings.lightning_start_date | date: '%s' -%}
+{%- assign lightning_end = settings.lightning_end_date | date: '%s' -%}
+{%- assign start_time = settings.sale_start_date | date: '%s' -%}
+{%- assign end_time = settings.sale_end_date | date: '%s' -%}
+
+
+{%- if product_tags contains 'extra_deal_discount'
+  and current_time >= lightning_start
+  and current_time <= lightning_end
+-%}
+  {% assign show_lightning_tag = true %}
+{%- endif -%}
+
+{%- if current_time >= start_time and current_time <= end_time -%}
+  {%- if product_tags contains 'eos_sale' -%}
+    {% assign show_eos_sale_tag = true %}
+    {% assign custom_label = 'Freedom Sale' %}
+  {%- elsif product.product.metafields.theme.label and product.product.metafields.theme.label != blank -%}
+    {% assign custom_label = product.product.metafields.theme.label.value %}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign current_time = 'now' | date: '%s' -%}
+{%- assign lightning_start = settings.lightning_start_date | date: '%s' -%}
+{%- assign lightning_end = settings.lightning_end_date | date: '%s' -%}
+
+{%- if product_tags contains 'extra_deal_discount'
+  and current_time >= lightning_start
+  and current_time <= lightning_end
+-%}
+  {% assign show_lightning_tag = true %}
+{%- endif -%}
+<div
+  class="cart__item"
+  data-key="{{ product.key }}"
+  {% if is_steel_product == true %}
+    data-is-steel-product="true"
+  {% endif %}
+>
+  <div class="cart__item--image" data-aos>
+    <a
+      href="{% unless product.product.selected_or_first_available_variant.id == settings.freeProduct_id.selected_or_first_available_variant.id %}{{ product.url }}{% else %}javascript:void(0);{% endunless %}"
+      class="image-wrap"
+      style="display: block; height: 0; padding-bottom: {{ 100 | divided_by: product.image.aspect_ratio }}%;"
+    >
+      {%- assign img_url = product | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+      <img
+        class="lazyload"
+        data-src="{{ img_url }}"
+        data-widths="[180, 360, 540]"
+        data-aspectratio="{{ product.aspect_ratio }}"
+        data-sizes="auto"
+        alt="{{ product.product.title | escape }}"
+      >
+      <noscript>
+        <img
+          class="lazyloaded"
+          src="{{ product | img_url: '400x' }}"
+          alt="{{ product.product.title | escape }}"
+        >
+      </noscript>
+    </a>
+  </div>
+
+  <div class="cart__item--details">
+    <div class="cart__item--name">
+      <a
+        href="{% unless product.product.selected_or_first_available_variant.id == settings.freeProduct_id.selected_or_first_available_variant.id %}{{ product.url }}{% else %}javascript:void(0);{% endunless %}"
+        class="cart__product-name"
+      >
+        {{ product.product.title }}
+      </a>
+
+      {%- unless product.product.has_only_default_variant -%}
+        <div class="cart__variant-meta">
+          {{ product.variant.title }}
+        </div>
+      {%- endunless -%}
+
+      <div class="{% if product.selling_plan_allocation == empty %}hide{% endif %}">
+        {{ product.selling_plan_allocation.selling_plan.name }}
+      </div>
+
+      {%- assign property_size = product.properties | size -%}
+      {%- if property_size > 0 -%}
+        {%- for p in product.properties -%}
+          {%- assign first_character_in_key = p.first | truncate: 1, '' -%}
+          {%- unless p.last == blank or first_character_in_key == '_' -%}
+            {{ p.first }}:
+            {%- if p.last contains '/uploads/' -%}
+              <a href="{{ p.last }}">{{ p.last | split: '/' | last }}</a>
+            {%- else -%}
+              {{ p.last }}
+            {%- endif -%}
+            <br>
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    {% comment %}
+      {% liquid
+        assign current_time = 'now' | date: '%s'
+        assign start_time = settings.sale_start_date | date: '%s'
+        assign end_time = settings.sale_end_date | date: '%s'
+      %}
+      {% if current_time >= start_time and current_time <= end_time %}
+        {% if custom_label == 'Freedom Sale' %}
+          <div class="grid-product__tag grid-product__tag--custom eoss-tag">
+            {{ custom_label }}
+          </div>
+        {% endif %}
+      {% endif %}
+    {% endcomment %}
+    {% comment %} {% if settings.show_event_tag %}
+      {% if show_eos_sale_tag %}
+        <div class="grid-product__tag grid-product__tag--custom eoss-tag">{{ settings.sale_tag_name }}</div>
+      {% endif %}
+    {% endif %}
+    {% if settings.show_event_extra_tag %}
+      {% if show_lightning_tag %}
+        <div class="grid-product__tag extra-deal-tag">
+          <svg class="lightning-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M29 2 L12 34 H28 L20 62 L52 26 H34 L43 2 Z"/>
+          </svg>
+          {{ settings.extra_deal_name }}
+        </div>
+      {% endif %}
+    {% endif %} {% endcomment %}
+    <div
+      class="cart__item--qty"
+      {% if product.product.selected_or_first_available_variant.id
+          == settings.freeProduct_id.selected_or_first_available_variant.id
+      %}
+        style="pointer-events: none;opacity: 0.3;"
+      {% endif %}
+    >
+      <div class="js-qty__wrapper {{ product.id }}">
+        <label for="cart_updates_{{ product.key }}" class="hidden-label">{{ 'cart.label.quantity' | t }}</label>
+        <input
+          type="text"
+          id="cart_updates_{{ product.key }}"
+          name="updates[]"
+          class="js-qty__num"
+          value="{{ product.quantity }}"
+          min="0"
+          pattern="[0-9]*"
+          data-id="{{ product.key }}"
+        >
+        <button
+          type="button"
+          class="js-qty__adjust js-qty__adjust--minus"
+          aria-label="{{ 'cart.general.reduce_quantity' | t }}"
+        >
+          <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 20 20">
+            <path fill="#444" d="M17.543 11.029H2.1A1.032 1.032 0 0 1 1.071 10c0-.566.463-1.029 1.029-1.029h15.443c.566 0 1.029.463 1.029 1.029 0 .566-.463 1.029-1.029 1.029z"/>
+          </svg>
+          <span class="icon__fallback-text" aria-hidden="true">&minus;</span>
+        </button>
+        <button
+          type="button"
+          class="js-qty__adjust js-qty__adjust--plus"
+          aria-label="{{ 'cart.general.increase_quantity' | t }}"
+        >
+          <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 20 20">
+            <path fill="#444" d="M17.409 8.929h-6.695V2.258c0-.566-.506-1.029-1.071-1.029s-1.071.463-1.071 1.029v6.671H1.967C1.401 8.929.938 9.435.938 10s.463 1.071 1.029 1.071h6.605V17.7c0 .566.506 1.029 1.071 1.029s1.071-.463 1.071-1.029v-6.629h6.695c.566 0 1.029-.506 1.029-1.071s-.463-1.071-1.029-1.071z"/>
+          </svg>
+          <span class="icon__fallback-text" aria-hidden="true">+</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="cart__item--price cart__item-price-col text-right">
+      {% if product.product.selected_or_first_available_variant.id
+          == settings.freeProduct_id.selected_or_first_available_variant.id
+      %}
+        <span class="cart__price">
+          <strong>FREE</strong><br>
+          <del>{{ settings.freeProduct_id.selected_or_first_available_variant.compare_at_price | money }}</del>
+        </span>
+      {% else %}
+        {%- assign variant_price = product.variant.price -%}
+        {%- assign variant_compare_at = product.variant.compare_at_price -%}
+
+        {%- if variant_compare_at and variant_compare_at > variant_price -%}
+          <small class="cart__price cart__price--strikethrough">
+            {{ variant_compare_at | money }}
+          </small>
+          <span class="cart__price">
+            {{ variant_price | money }}
+          </span>
+        {%- else -%}
+          <span class="cart__price">
+            {{ variant_price | money }}
+          </span>
+        {%- endif -%}
+
+        {%- if product.line_level_discount_allocations != blank -%}
+          {%- for discount_allocation in product.line_level_discount_allocations -%}
+            <small class="cart__discount">
+              {{- discount_allocation.discount_application.title }} (-{{ discount_allocation.amount | money }})
+            </small>
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- if product.unit_price_measurement -%}
+          {%- capture unit_price_base_unit -%}
+            <span class="unit-price-base">
+              {%- if product.unit_price_measurement.reference_value != 1 -%}
+                {{ product.unit_price_measurement.reference_value }}
+              {%- endif -%}
+              {{ product.unit_price_measurement.reference_unit }}
+            </span>
+          {%- endcapture -%}
+          <div class="product__unit-price">{{ product.unit_price | money }}/{{ unit_price_base_unit }}</div>
+        {%- endif -%}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{%- if product.line_level_discount_allocations != blank and product.product.handle == 'strap-tool' -%}
+  <style>
+    .strap-tool-info-message {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+    }
+  </style>
+  <p class="strap-tool-info-message">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      version="1.1"
+      xmlns:xlink="http://www.w3.org/1999/xlink"
+      width="18px"
+      height="18px"
+      x="0"
+      y="0"
+      viewBox="0 0 512 512"
+      style="enable-background:new 0 0 512 512"
+      xml:space="preserve"
+      class=""
+    >
+      <g>
+        <path d="M290.211 360.727a24.896 24.896 0 0 1-15.011-3.375 15.593 15.593 0 0 1-4.305-12.8 66.49 66.49 0 0 1 1.396-11.636c.781-4.394 1.79-8.744 3.025-13.033l13.731-47.244a71.535 71.535 0 0 0 2.793-14.313c0-5.236.698-8.844.698-10.938a30.602 30.602 0 0 0-10.822-24.32 45.5 45.5 0 0 0-30.72-9.309 79.72 79.72 0 0 0-23.273 3.84c-8.223 2.56-16.873 5.624-25.949 9.193l-3.956 15.36c2.676-.931 5.935-1.978 9.658-3.142a39.572 39.572 0 0 1 10.938-1.629 22.343 22.343 0 0 1 14.778 3.607 16.875 16.875 0 0 1 3.84 12.684 55.19 55.19 0 0 1-1.28 11.636c-.815 4.073-1.862 8.378-3.142 12.916L218.763 325.7a135.651 135.651 0 0 0-2.676 13.382 83.118 83.118 0 0 0-.815 11.636 30.369 30.369 0 0 0 11.636 24.087 46.55 46.55 0 0 0 31.185 9.542 71.78 71.78 0 0 0 23.273-3.375c6.594-2.25 15.399-5.469 26.415-9.658l3.724-14.662a64.283 64.283 0 0 1-9.193 3.025 44.19 44.19 0 0 1-12.101 1.05zM304.756 136.727A33.163 33.163 0 0 0 281.483 128a33.396 33.396 0 0 0-23.273 8.727c-11.632 10.03-12.931 27.591-2.9 39.224a27.762 27.762 0 0 0 2.9 2.9c13.252 11.853 33.294 11.853 46.545 0 11.632-10.129 12.851-27.769 2.722-39.401a27.754 27.754 0 0 0-2.721-2.723z" fill="currentColor" opacity="1" data-original="currentColor" class=""></path>
+        <path d="M256 0C114.615 0 0 114.615 0 256s114.615 256 256 256 256-114.615 256-256S397.385 0 256 0zm0 488.727C127.468 488.727 23.273 384.532 23.273 256S127.468 23.273 256 23.273 488.727 127.468 488.727 256 384.532 488.727 256 488.727z" fill="currentColor" opacity="1" data-original="currentColor" class=""></path>
+      </g>
+    </svg>
+    You can only add a maximum of 1 strap tool to your cart.
+  </p>
+{%- endif -%}

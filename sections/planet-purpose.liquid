@@ -1,0 +1,257 @@
+<section id="planet-purpose-{{ section.id }}" class="planet-purpose" data-section-id="{{ section.id }}">
+  <div class="planet-purpose__img-wrapper" {% if section.settings.enable_custom_height %}style="--pp-height: {{ section.settings.image_height }}px"{% endif %}>
+   <div
+  class="planet-purpose__parallax"
+  style="background-image: url({{ section.settings.bg_image | img_url: '2048x2048' }});"
+  aria-hidden="true"
+></div>
+
+
+    <picture>
+      {% if section.settings.bg_image_mobile != blank %}
+        <source
+          srcset="{{ section.settings.bg_image_mobile | img_url: '2048x2048' }}"
+          media="(max-width: 768px)"
+        >
+      {% endif %}
+      <img
+        src="{{ section.settings.bg_image | img_url: '2048x2048' }}"
+        alt="Planet background"
+        class="planet-purpose__bg-fallback"
+      >
+    </picture>
+
+    <div class="planet-purpose__box nee-sus-cont-wrapper" aria-live="polite">
+      <div class="planet-purpose__inner">
+        {% if section.settings.heading_text != blank %}
+          <h2 class="planet-purpose__heading">{{ section.settings.heading_text }}</h2>
+        {% endif %}
+
+        <div class="planet-purpose__columns">
+          {% for block in section.blocks %}
+            <div class="planet-purpose__column desc-desktop-{{ section.settings.text_align_desktop }} desc-tablet-{{ section.settings.text_align_tablet }} desc-mobile-{{ section.settings.text_align_mobile }}">
+              <div class="planet-description">
+                {% if block.settings.col_title != blank %}
+                  <h3 class="planet-purpose__col-title">{{ block.settings.col_title }}</h3>
+                {% endif %}
+                {% if block.settings.col_text != blank %}
+                  <p class="planet-purpose__col-text">{{ block.settings.col_text }}</p>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  :root{
+    /* Parallax intensity (background translates by this * (progress - 0.5)) */
+    --bg-parallax: 120px;
+
+    /* How far the black box travels up from bottom on scroll */
+    --box-start-desktop: 260px;
+    --box-start-mobile: 444px;
+  }
+
+  #shopify-section-{{ section.id }}.index-section{
+   margin-top: 0;
+  }
+
+  .planet-purpose{
+    position: relative;
+    overflow: clip;
+    /* These are driven by JS: 0..1 */
+    --progress: 0;
+    --eased: 0;
+  }
+
+  .planet-purpose__img-wrapper{
+    position: relative;
+    text-align: center;
+    height: var(--pp-height, auto);
+  }
+  @media (min-width: 769px){
+    .planet-purpose__img-wrapper[style*="--pp-height"]{
+      height: var(--pp-height);
+      display: grid;
+    }
+  }
+
+  /* BACKGROUND (parallax layer) */
+  .planet-purpose__parallax{
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+    will-change: transform;
+    transform: translateY(calc( (var(--progress) - 0.5) * var(--bg-parallax) ));
+  }
+  .planet-purpose__bg-fallback{
+    width: 100%;
+    display: block;
+    visibility: hidden; /* desktop uses parallax layer */
+  }
+  @media (max-width: 768px){
+    .planet-purpose__parallax{ display: none; }
+    .planet-purpose__bg-fallback{ visibility: visible; }
+  }
+
+  /* CONTENT BOX (slides up as we scroll) */
+  .planet-purpose__box{
+    position: absolute;
+    left: 50%;
+    width: min(1200px, 90%);
+    background: #000;
+    color: #fff;
+    padding: 30px 20px;
+    box-sizing: border-box;
+    text-align: center;
+    z-index: 2;
+    bottom: 30px; /* end position anchor */
+    transform: translate(-50%, 0);
+    will-change: transform, opacity;
+  }
+
+  @media (min-width: 769px){
+    .planet-purpose{ --box-start: var(--box-start-desktop); }
+  }
+  @media (max-width: 768px){
+    .planet-purpose{ --box-start: var(--box-start-mobile); }
+  }
+
+  /* Drive by eased progress: 0 -> start offset, 1 -> 0 */
+  .planet-purpose__box{
+    transform: translate(-50%, calc( (1 - var(--eased)) * var(--box-start) ));
+    {% comment %} opacity: calc(0.1 + var(--eased) * 0.9); {% endcomment %}
+  }
+
+  .planet-purpose__inner{ position: relative; z-index: 3; }
+  .planet-purpose__heading{ margin: 0 0 18px; line-height: 1.2; }
+
+  /* COLUMNS */
+  .planet-purpose__columns{
+    display: flex; flex-wrap: wrap; justify-content: center;
+  }
+  .planet-purpose__column{
+    position: relative;
+    flex: 1 1 30%;
+    min-width: 220px;
+    padding: 0 53.8px;
+    box-sizing: border-box;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 420ms ease-out, transform 420ms ease-out;
+  }
+  .planet-purpose[data-cols-in="1"] .planet-purpose__column{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .planet-purpose__column:not(:last-child)::after{
+    content:"";
+    position:absolute; right:0; top:0; bottom:-6px; width:2px;
+    background:#fff; opacity:.35;
+  }
+  @media (max-width:600px){
+    .planet-purpose__columns{ display:block; }
+    .planet-purpose__column{ flex:none; width:100%; margin-bottom:15px; padding:0 15px; }
+    .planet-purpose__column:not(:last-child)::after{
+      right:auto; left:0; top:auto; bottom:-6px; width:100%; height:2px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    const section = document.querySelector('#planet-purpose-{{ section.id }}');
+    if(!section) return;
+
+    const cols = section.querySelectorAll('.planet-purpose__column');
+    // stagger delays for columns (visible when data-cols-in="1")
+    cols.forEach((c,i)=> c.style.transitionDelay = (i*90)+'ms');
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const columnsThreshold = 0.28; // when columns start appearing
+
+    // Ease-out cubic
+    function easeOutCubic(t){
+      t = Math.min(1, Math.max(0, t));
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function progressFor(el){
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      // 0 when top is at bottom of viewport; 1 when bottom is at top of viewport
+      const total = r.height + vh;
+      const seen = vh - r.top;
+      const raw = seen / total;
+      return Math.max(0, Math.min(1, raw));
+    }
+
+    let raf = null;
+    function update(){
+      raf = null;
+      const p = progressFor(section);
+      const e = prefersReduced ? p : easeOutCubic(p);
+      section.style.setProperty('--progress', String(p));
+      section.style.setProperty('--eased', String(e));
+
+      if(p > columnsThreshold){
+        section.setAttribute('data-cols-in','1');
+      }else{
+        section.removeAttribute('data-cols-in');
+      }
+    }
+
+    function onScroll(){
+      if(raf) return;
+      raf = requestAnimationFrame(update);
+    }
+
+    // Init
+    update();
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll, {passive:true});
+
+    // Optional: only update when near viewport
+    if('IntersectionObserver' in window){
+      const io = new IntersectionObserver((entries)=>{
+        if(entries.some(e=>e.isIntersecting)) onScroll();
+      }, {rootMargin:'200px 0px'});
+      io.observe(section);
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Planet Purpose (Parallax)",
+  "class": "index-section",
+  "settings": [
+    { "type": "image_picker", "id": "bg_image", "label": "Desktop Background Image" },
+    { "type": "image_picker", "id": "bg_image_mobile", "label": "Mobile Background Image" },
+    { "type": "text", "id": "heading_text", "label": "Main Heading", "default": "“At Sylvi, every second counts—for you and the planet”" },
+    { "type": "select", "id": "text_align_desktop", "label": "Text Align on Desktop", "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" } ], "default": "center" },
+    { "type": "select", "id": "text_align_tablet", "label": "Text Align on Tablet", "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" } ], "default": "center" },
+    { "type": "select", "id": "text_align_mobile", "label": "Text Align on Mobile", "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" } ], "default": "center" },
+    { "type": "checkbox", "id": "enable_custom_height", "label": "Enable Custom Image Height", "default": false },
+    { "type": "range", "id": "image_height", "label": "Image Height (Desktop)", "min": 300, "max": 1200, "step": 10, "default": 700, "unit": "px" }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        { "type": "text", "id": "col_title", "label": "Column Title", "default": "Our Core Belief" },
+        { "type": "textarea", "id": "col_text", "label": "Column Text", "default": "Creating with purpose, conserving with passion, and caring for every moment and the planet" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [ { "name": "Planet Purpose (Parallax)" } ]
+}
+{% endschema %}

@@ -1,0 +1,139 @@
+<style>
+    /* section.achievement {
+        padding: 53px 0;
+    } */
+    section.achievement .page-width {
+        max-width: 830px;
+        /* padding: 0 15px; */
+        margin: 50px auto;
+    }
+    section.achievement h2 {
+        margin: 50px 0;
+        font-size: 18px;
+        text-align: center;
+        text-transform: uppercase;
+        font-weight: 800;
+    }
+    .achievement-text {
+        text-align: center;
+    }
+    .achievement-text h3 {
+        color: #004d8c;
+        font-size: 48px;
+        margin: 0 0 18px;
+        line-height: 1;
+    }
+    .achievement-text p {
+        color: #004d8c;
+        font-size: 30px;
+        letter-spacing: 0;
+        margin: 0 0 40px;
+    }
+    section.achievement ul {
+        padding: 0;
+        display: flex;
+        margin: 0;
+        list-style: none;
+        justify-content: space-between;
+        gap: 30px;
+    }
+    section.achievement ul li {
+        display: flex;
+        flex-direction: column;
+    }
+    section.achievement ul .achievement-img {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    @media screen and (max-width: 767px){
+        section.achievement {
+            margin: 25px auto;
+        }
+        section.achievement .page-width{
+          margin: 25px auto;
+        }
+        section.achievement h2{
+            /* font-size: 20px; */
+            margin: 25px auto;
+        }
+        .achievement-text h3{
+            font-size: 29px;
+            margin: 0 0 4px;
+        }
+        .achievement-text p {
+            font-size: 18px;
+            margin: 0 0 20px;
+        }
+        section.achievement ul .achievement-img img{
+            max-width: 70%;s
+        }
+    }
+</style>
+
+<section class="achievement">
+    <div class="page-width">
+        <div class="section-title">
+            <h2>{{ section.settings.section_title }}</h2>
+        </div>
+        <div class="achievement-block">
+            <ul>
+                {% for block in section.blocks %}
+                    <li>
+                        <div class="achievement-text">
+                            <h3>{{ block.settings.achievement_number }}</h3>
+                            <p>{{ block.settings.achievement_text }}</p>
+                        </div>
+                        <div class="achievement-img">
+                            <img src="{{ block.settings.review_icon | img_url: 'master' }}" alt="{{ block.settings.review_icon.alt }}" />
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+  {
+      "name": "Achievement",
+          "settings": [
+          {
+              "type": "text",
+              "id": "section_title",
+              "label": "Title"
+          }
+        ],
+        "blocks": [
+      {
+        "type": "text",
+        "name": "Achievement",
+        "settings": [
+          {
+            "id": "achievement_number",
+            "type": "text",
+            "label": "Achievement Number"
+          },
+          {
+            "id": "achievement_text",
+            "type": "text",
+            "label": "Author Name"
+          },
+          {
+            "id": "review_icon",
+            "type": "image_picker",
+            "label": "Icon"
+          }
+        ]
+      }
+    ],
+    "presets": [
+        {
+            "name": "Achievement",
+            "category": "Image"
+        }
+    ]
+  }
+
+{% endschema %}

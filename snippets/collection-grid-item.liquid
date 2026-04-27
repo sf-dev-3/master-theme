@@ -1,0 +1,135 @@
+{%- liquid
+  unless grid_item_width
+    assign grid_item_width = 'small--one-half medium-up--one-third'
+  endunless
+
+  unless background_position
+    assign background_position = 'top center'
+  endunless
+
+  if collection.empty?
+    assign collection_title = 'home_page.onboarding.collection_title' | t
+  else
+    assign collection_title = collection.title | escape
+  endif
+
+  if collection.image
+    assign collection_image = collection.image
+  else
+    assign collection_image = collection.products.first.featured_media.preview_image
+  endif
+-%}
+
+<div class="grid__item {{ grid_item_width }} skrim__item" data-aos="skrim__animation" {{ block.shopify_attributes }}>
+  <a href="{{ collection.url }}" class="skrim__link skrim__item-content">
+    {%- if collection.empty? -%}
+      {% capture placeholder %}collection-{% cycle 1, 2, 3, 4, 5, 6 %}{% endcapture %}
+      <div class="grid__image">{{ placeholder | placeholder_svg_tag: 'placeholder-svg' }}</div>
+    {%- else -%}
+      <div
+        class="grid__image"
+      >
+        {%- assign img_url = collection_image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+        <img
+          class="image-fit lazyload"
+          src="{{ collection_image | img_url: '300x' }}"
+          data-src="{{ img_url }}"
+          data-aspectratio="{{ collection_image.aspect_ratio }}"
+          data-sizes="auto"
+          alt="{{ collection_image.alt | escape }}"
+          style="object-position: {{ background_position }};"
+        >
+
+        <noscript>
+          <img
+            class="lazyloaded"
+            src="{{ collection_image | img_url: '400x' }}"
+            alt="{{ collection_image.alt | escape }}"
+          >
+        </noscript>
+      </div>
+    {%- endif -%}
+
+    <div class="skrim__title">
+      <div class="skrim__underline-me">
+        {{ collection_title }}
+      </div>
+    </div>
+  </a>
+</div>
+<script>
+    $(document).ready(function(){
+
+      $(document).on("click",".grid-product__content button[name='add-to-cart']",function() {
+        let variant_id = parseInt($(this).attr("variant-id"));
+         $.ajax({
+          url: "/cart/add.json",
+          method: 'POST',
+          data: {
+            quantity : 1,
+            id: variant_id
+          },
+          success: function(cart){
+            document.dispatchEvent(new CustomEvent('cart:build'));
+            $.ajax({
+                url: "/cart.json",
+                method: 'GET',
+                success: function(cart){
+                  onlyFreeProductInCart ();
+                  var cartPrice = cart.total_price / 100;
+                  var percentage = cartPrice *100 / 2000;
+                  var minus_price = 2000 - cartPrice ;
+                  var width;
+                  if(cartPrice < 2000){
+                    width = percentage+"%";
+                    $("#CartDrawerForm .minus-price").text("You are away Rs."+minus_price+" form free shipping!");
+                    $("#CartDrawerForm .progress-bar .drawer-blue").removeClass("active");
+                  }else{
+                     width = '100%';
+                    $("#CartDrawerForm .minus-price").text("Congratulations you have free shipping");
+                    $("#CartDrawerForm .progress-bar .drawer-blue").addClass("active");
+                  };
+                  $("#CartDrawerForm .progress-bar .drawer-blue").css({width :width});
+                  document.dispatchEvent(new CustomEvent('cart:open'))
+
+                  let cucEvent = new Event('customEventCardCart');
+                  document.dispatchEvent(cucEvent);
+
+                }
+              });
+          }
+        });
+      })
+
+    });
+
+
+  function onlyFreeProductInCart () {
+    fetch('/cart.js')
+      .then(response => response.json())
+      .then(cart => {
+          const itemsToRemove = cart.items.filter(item => item.id === 42087125221585);
+          if (itemsToRemove.length > 1) {
+              let removePromises = [];
+              itemsToRemove.slice(1).forEach(item => {
+                  removePromises.push(
+                      fetch('/cart/change.js', {
+                          method: 'POST',
+                          headers: {
+                              'Content-Type': 'application/json',
+                              'Accept': 'application/json'
+                          },
+                          body: JSON.stringify({
+                              id: item.key,
+                              quantity: 0
+                          })
+                      })
+                  );
+              });
+              Promise.all(removePromises).then(() => {
+                document.dispatchEvent(new CustomEvent('cart:build'));
+              });
+          }
+      })
+  }
+</script>

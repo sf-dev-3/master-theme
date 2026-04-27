@@ -1,0 +1,1054 @@
+<style>
+    ul,
+    li{
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .custome-loader {
+      margin: 0 auto;
+      width: 45px;
+      height: auto;
+      padding-bottom: 20px;
+  }
+    .collection_all_data .container {
+      padding: 0 85px;
+      overflow: hidden;
+    }
+    .collection_group li {
+      padding: 0 6px;
+      height: 100%;
+    }
+    .Single_product_item_inner {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+    .product_item_details_container {
+      padding: 0px 10px;
+      margin-top: 0px;
+      margin-bottom: 8px;
+    }
+    .product_item_image_container, .product_item_details_container {
+      flex: 1;
+    }
+    .product_item_details_container {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+    .product_item_image_container .slick-dots {
+      display: flex;
+      justify-content: center;
+      margin: 0px 8px;
+      flex-wrap: wrap;
+    }
+    .product_item_image_container .slick-dots li {
+      width: auto;
+      height: 1px;
+      border: 1px solid rgba(0,0,0,.09);
+      border-radius: 0;
+      flex: auto;
+      margin: 8px 0px;
+    }
+    .product_item_image_container .slick-dots li button {
+      display: none;
+    }
+    .product_item_image_container .slick-dots li.slick-active {
+      border: 1px solid #000;
+      background: #000;
+    }
+    .col-arrows {
+      display: flex !important;
+      justify-content: center;
+      align-items: center;
+      background: white;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      box-shadow: 4px 4px 30px 1px rgba(0,0,0,0.15);
+      -webkit-box-shadow: 4px 4px 30px 1px rgba(0,0,0,0.15);
+      -moz-box-shadow: 4px 4px 30px 1px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 3;
+      position: absolute;
+      /* top: 26%; */
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+    }
+    .col-arrows.slick-prev{
+      left: -20px;
+    }
+    .col-arrows.slick-next{
+      right: -20px;
+    }
+   .col-arrows.slick-disabled {
+      display: none !important;
+    }
+    .slick-track{
+      display: flex !important;
+      margin-left: 0;
+    }
+    .slick-slide{
+      height: inherit !important;
+    }
+    .collection_group li .product_inner {
+      height: 100%;
+    }
+    .collection_group .slick-slide > div {
+      height: 100%;
+    }
+    /* .product_item_image_container .image {
+      padding-top: 52%;
+      padding-top: 90%;
+      overflow: hidden;
+      position: relative;
+    }
+    .product_item_image_container .image img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+    } */
+    .collection_title {
+      font-size: 30px;
+      line-height: 48px;
+      text-align: center;
+      margin: 50px 0 20px;
+    }
+    .s_coll_ttl{
+      font-size: 18px;
+      margin-left: 6px;
+      text-transform: uppercase;
+      /* line-height: 38px; */
+          display: flex;
+      align-items: center;
+    }
+    .collection_group {
+      margin-bottom: 50px;
+      position: relative;
+    }
+    .product_meta_image img {
+      object-fit: cover;
+      object-position: center;
+    }
+    .product_meta_image  *,
+    .product_meta_image {
+      height: 100%;
+      width: 100%;
+    }
+    .product_meta_image picture {
+      position: relative;
+      display: inline-block;
+    }
+    .product_meta_image picture img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      object-fit: cover;
+      object-position: center;
+    }
+    .product_meta_image picture::after {
+      position: relative;
+      content: "";
+      display: inline-block;
+      width: 100%;
+      vertical-align: middle;
+      padding-bottom: 106%;
+    }
+    .product_item_details_container .grid-product__title, .inner_variant_title {
+      margin-bottom: 8px;
+    }
+    .variant_cmp {
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 19px;
+      text-align: center;
+      letter-spacing: 0.02em;
+      color: #a1a1a1;
+      text-decoration: line-through;
+    }
+    .inner_variant_price{
+      margin: 1em auto;
+    }
+    .inner_variant_price span {
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .variant_price {
+      line-height: 19px;
+      letter-spacing: 0.02em;
+      color: #26282B;
+      font-weight: 600;
+      font-size:16px;
+    }
+    .inner_variant_title {
+      line-height: 2;
+      letter-spacing: 0.02em;
+      color: #6a6a6a;
+      opacity: 0.7;
+      margin-bottom: 8px;
+    }
+    .var_thumb_pro {
+      margin: 0;
+      overflow: auto;
+      padding: 0 10px;
+    }
+    .var_thumb_pro .slick-track{
+      margin-left: 0;
+    }
+    .var_thumb_pro li {
+      flex: 0 0 15.5%;
+      padding: 0;
+    }
+    .var_thumb_pro::-webkit-scrollbar {
+      height: 3px;
+    }
+    .var_thumb_pro::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    .var_thumb_pro::-webkit-scrollbar-thumb {
+      background: #888;
+    }
+    .var_thumb_pro::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+    .var_thumb_pro .slick-list {
+      margin: 0 -3px;
+    }
+    .var_thumb_pro li {
+      padding: 0 3px;
+    }
+    .thumb_itm img {
+      border: 1px solid transparent;
+    }
+    .var_thumb_pro .slick-current li .thumb_itm img {
+      border-color: #000;
+    }
+    .coll-tag-name {
+      color: var(--nmns-color-primary-50, #FFF);
+      text-align: center;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 23.8px;
+      letter-spacing: 0.32px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      width: auto;
+      height: 28px;
+      padding-right: 16px;
+      padding-left: 12px;
+      clip-path: polygon(0.668213px 0px, calc(100% - 0.4494px) 0px, calc(100% - 9.3442px) calc(100% - 4.5577px), calc(100% - 9.3442px) calc(100% - 4.5577px), calc(100% - 9.7028246px) calc(100% - 3.7634139px), calc(100% - 10.1490288px) calc(100% - 3.0301952px), calc(100% - 10.6751182px) calc(100% - 2.3633533px), calc(100% - 11.2733984px) calc(100% - 1.7681976px), calc(100% - 11.936175px) calc(100% - 1.2500375px), calc(100% - 12.6557536px) calc(100% - 0.8141824px), calc(100% - 13.4244398px) calc(100% - 0.4659417px), calc(100% - 14.2345392px) calc(100% - 0.2106248px), calc(100% - 15.0783574px) calc(100% - 0.053541100000004px), calc(100% - 15.9482px) calc(100% - 0px), 0.668213px calc(100% - 0px), 0.668213px 0px);
+      position: relative;
+      z-index: 2;
+      white-space: nowrap;
+    }
+    .product_price_wrapper_later {
+      display: flex;
+      flex-direction: row;
+      width: auto;
+      justify-content: center;
+      color: #0BA360;
+      font-size: 12px;
+      font-weight: 500;
+      border: var(--nmns-color-positive-200, #9AD6B2);
+      border-right: 2px solid white;
+      width: fit-content;
+      position: relative;
+      clip-path: polygon(0.668213px 0px, calc(100% - 0.4494px) 0px, calc(100% - 9.3442px) calc(100% - 4.5577px), calc(100% - 9.3442px) calc(100% - 4.5577px), calc(100% - 9.7028246px) calc(100% - 3.7634139px), calc(100% - 10.1490288px) calc(100% - 3.0301952px), calc(100% - 10.6751182px) calc(100% - 2.3633533px), calc(100% - 11.2733984px) calc(100% - 1.7681976px), calc(100% - 11.936175px) calc(100% - 1.2500375px), calc(100% - 12.6557536px) calc(100% - 0.8141824px), calc(100% - 13.4244398px) calc(100% - 0.4659417px), calc(100% - 14.2345392px) calc(100% - 0.2106248px), calc(100% - 15.0783574px) calc(100% - 0.053541100000004px), calc(100% - 15.9482px) calc(100% - 0px), 0.668213px calc(100% - 0px), 0.668213px 0px);
+      right: 16px;
+      text-transform: uppercase;
+      background: white;
+      border-right: 2px solid white;
+    }
+    .coll-price-text {
+      display: flex;
+      background: var(--nmns-color-positive-50, #E7F3EC);
+      height: 28px;
+      padding-right: 16px;
+      padding-left: 20px;
+      clip-path: polygon(0.668213px 0px, calc(100% - 0.4494px) 0px, calc(100% - 9.3442px) calc(100% - 4.5577px), calc(100% - 9.3442px) calc(100% - 4.5577px), calc(100% - 9.7028246px) calc(100% - 3.7634139px), calc(100% - 10.1490288px) calc(100% - 3.0301952px), calc(100% - 10.6751182px) calc(100% - 2.3633533px), calc(100% - 11.2733984px) calc(100% - 1.7681976px), calc(100% - 11.936175px) calc(100% - 1.2500375px), calc(100% - 12.6557536px) calc(100% - 0.8141824px), calc(100% - 13.4244398px) calc(100% - 0.4659417px), calc(100% - 14.2345392px) calc(100% - 0.2106248px), calc(100% - 15.0783574px) calc(100% - 0.053541100000004px), calc(100% - 15.9482px) calc(100% - 0px), 0.668213px calc(100% - 0px), 0.668213px 0px);
+      align-items: center;
+      /* width: 120px; */
+      white-space: nowrap;
+    }
+    .product_tag_price{
+      display: flex;
+    }
+    .product_tag_price > *{
+      position:relative;
+    }
+    .product_tag_price > :nth-child(2){
+      right: 29px;
+      z-index: 0;
+    }
+    .product_tag_wrapper {
+      margin: 0px 0px 0px 16px;
+      clip-path: polygon(0.668213px 0px, calc(100% - 0.4494px) 0px, calc(100% - 9.3442px) calc(100% - 4.5577px), calc(100% - 9.3442px) calc(100% - 4.5577px), calc(100% - 9.7028246px) calc(100% - 3.7634139px), calc(100% - 10.1490288px) calc(100% - 3.0301952px), calc(100% - 10.6751182px) calc(100% - 2.3633533px), calc(100% - 11.2733984px) calc(100% - 1.7681976px), calc(100% - 11.936175px) calc(100% - 1.2500375px), calc(100% - 12.6557536px) calc(100% - 0.8141824px), calc(100% - 13.4244398px) calc(100% - 0.4659417px), calc(100% - 14.2345392px) calc(100% - 0.2106248px), calc(100% - 15.0783574px) calc(100% - 0.053541100000004px), calc(100% - 15.9482px) calc(100% - 0px), 0.668213px calc(100% - 0px), 0.668213px 0px);
+      width: fit-content;
+      position: relative;
+      z-index: 3;
+      background: white;
+      border-right: 2px solid white;
+      height: 28px;
+    }
+    .product_tag_wrapper_2 {
+      width: fit-content;
+      position: relative;
+      right: 16px;
+      z-index: 2;
+      clip-path: polygon(0.668213px 0px, calc(100% - 0.4494px) 0px, calc(100% - 9.3442px) calc(100% - 4.5577px), calc(100% - 9.3442px) calc(100% - 4.5577px), calc(100% - 9.7028246px) calc(100% - 3.7634139px), calc(100% - 10.1490288px) calc(100% - 3.0301952px), calc(100% - 10.6751182px) calc(100% - 2.3633533px), calc(100% - 11.2733984px) calc(100% - 1.7681976px), calc(100% - 11.936175px) calc(100% - 1.2500375px), calc(100% - 12.6557536px) calc(100% - 0.8141824px), calc(100% - 13.4244398px) calc(100% - 0.4659417px), calc(100% - 14.2345392px) calc(100% - 0.2106248px), calc(100% - 15.0783574px) calc(100% - 0.053541100000004px), calc(100% - 15.9482px) calc(100% - 0px), 0.668213px calc(100% - 0px), 0.668213px 0px);
+      background: white;
+      border-right: 2px solid white;
+      height: 28px;
+    }
+    .coll-tag-name-2 {
+      text-align: center;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 23.8px;
+      letter-spacing: 0.32px;
+      text-transform: uppercase;
+      display: flex;
+      width: auto;
+      color: var(--nmns-color-primary-50, #FFF);
+      height: 28px;
+      padding-right: 16px;
+      padding-left: 20px;
+      clip-path: polygon(0.668213px 0px, calc(100% - 0.4494px) 0px, calc(100% - 9.3442px) calc(100% - 4.5577px), calc(100% - 9.3442px) calc(100% - 4.5577px), calc(100% - 9.7028246px) calc(100% - 3.7634139px), calc(100% - 10.1490288px) calc(100% - 3.0301952px), calc(100% - 10.6751182px) calc(100% - 2.3633533px), calc(100% - 11.2733984px) calc(100% - 1.7681976px), calc(100% - 11.936175px) calc(100% - 1.2500375px), calc(100% - 12.6557536px) calc(100% - 0.8141824px), calc(100% - 13.4244398px) calc(100% - 0.4659417px), calc(100% - 14.2345392px) calc(100% - 0.2106248px), calc(100% - 15.0783574px) calc(100% - 0.053541100000004px), calc(100% - 15.9482px) calc(100% - 0px), 0.668213px calc(100% - 0px), 0.668213px 0px);
+      align-items: center;
+      white-space: nowrap;
+    }
+    .product_tag_price > .product_price_wrapper_later {
+      right: 12px;
+    }
+    .product_tag_price .product_tag_wrapper_2 {
+      right: 18px;
+    }
+    .product_tag_price > *:first-child {
+      right: 0;
+      margin: 0 0 0 16px;
+    }
+    .inner_product_title {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 19px;
+      letter-spacing: 0.02em;
+      color: #000000;
+      margin-bottom: 8px;
+    }
+    .collection_group {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .collection_group li{
+      width: 25%;
+    }
+    @media (max-width: 1199px){
+      .s_coll_ttl {
+        font-size: 20px;
+        line-height: 30px;
+      }
+    }
+    @media (max-width: 991px){
+      .product_meta_image, .product_meta_image a, .product_meta_image picture {
+        height: 100%;
+        display: block;
+      }
+      .product_meta_image picture img{
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+
+    @media (max-width: 767px){
+      .collection_all_data .container {
+        padding: 0 30px;
+      }
+    }
+    @media (max-width: 589px){
+      .col-arrows {
+        background: transparent;
+        box-shadow: none;
+        left: auto;
+        right: 0;
+        top: 0;
+        transform: none;
+      }
+      .collection_group li{
+        width: 25%;
+      }
+      .col-arrows {
+        /* top: -77px; */
+        top: -50px;
+        width: auto;
+      }
+      .col-arrows.slick-prev {
+        left: auto;
+        right: 30px;
+        /* transform: rotate(180deg); */
+      }
+      .product_item_details_container a > * {
+        font-size: 10px;
+      }
+      .product_tag_wrapper_2 {
+        margin-left: 34px;
+      }
+      .col-arrows.slick-next{
+        right: 0px;
+      }
+      .col-arrows svg{
+        width: 20px;
+        height: 20px;
+      }
+      .collection_title {
+        font-size: 30px;
+        line-height: 32px;
+        text-align: center;
+        margin: 20px 0 10px;
+        display: none;
+      }
+      .collection_all_data .breadcrumb {
+        margin: 10px 0;
+      }
+      .variant_price{
+        font-size: 10px;
+        line-height: 13px;
+      }
+      .collection_all_data .container {
+        padding: 0 12px;
+      }
+      .product_tag_wrapper, .product_tag_price > *:first-child{
+        margin: 0;
+      }
+      .inner_product_title{
+        margin-bottom: 5px;
+        line-height: 14px;
+      }
+      .inner_variant_title{
+        line-height: 13px;
+        margin-bottom: 5px;
+      }
+      .variant_cmp{
+        font-size: 10px;
+      }
+      .product_item_image_container .slick-dots li{
+        padding: 0;
+      }
+    }
+    @media (max-width: 575px){
+      .s_coll_ttl {
+        font-size: 17px;
+        line-height: 34px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .collection_group {
+        margin-bottom: 20px;
+      }
+      .collection_group .slick-list {
+        margin: 0 -6px;
+      }
+    }
+
+    .collection_group.slick-initialized,
+    .only_slide.slick-initialized,
+    .grid_slide.slick-initialized,
+    .var_thumb_pro.slick-initialized {
+      display: block !important;
+    }
+
+    .Single_product_item.view-more {
+      display: inline-flex !important;
+      justify-content: center;
+    }
+    .Single_product_item.view-more a {
+      align-self: center;
+      height: auto;
+      padding: 12px;
+    }
+
+    .visuallyhidden {
+      border: 0;
+      clip: rect(0 0 0 0);
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      padding: 0;
+      position: absolute;
+      width: 1px;
+      white-space: nowrap;
+    }
+</style>
+
+<div class="collection_all_data">
+  <div class="container">
+    <h1 class="collection_title sdfjsdjfh">{{ collection.title }}</h1>
+    {%- render 'breadcrumbs' -%}
+
+    {%- paginate section.settings.collection_list_1 -%}
+      <div
+        id="collection-grid"
+        class="grid grid--uniform skrim-grid products-on-page"
+        style="margin: 0;"
+        data-next-url="{{paginate.next.url}}"
+      >
+        {% assign products_limit = section.settings.products_per_collection %}
+
+        {% for coll_grp in section.settings.collection_list_1 %}
+          {% # assign sel_collection = block.settings.sel_collection %}
+
+          {% # for coll_grp in sel_collection.metafields.custom.sub_collection.value %}
+          <div class="grid__item" style="float: unset; padding-left: 0;">
+            <h2 class="s_coll_ttl">
+              <a href="{{ coll_grp.url }}">{{ coll_grp.title }}</a>
+              <div class="product_tag_price">
+                {% assign split_tag = coll_grp.metafields.custom.collection_tags.value | split: ', ' %}
+                {% for tag in split_tag %}
+                  {% assign tag_handle = tag | handle %}
+                  {% if tag_handle == 'new' %}
+                    <div class=" product_tag_wrapper ">
+                      <div
+                        class=" coll-tag-name "
+                        style="background:linear-gradient(47deg, #007E45 -1.87%, #6DC794 101.87%);"
+                      >
+                        {{ tag }}
+                      </div>
+                    </div>
+                  {% elsif tag_handle == 'best-rated ' %}
+                    <div class=" product_tag_wrapper ">
+                      <div
+                        class=" coll-tag-name "
+                        style="background:linear-gradient(47deg, #007E45 -1.87%, #6DC794 101.87%);"
+                      >
+                        {{ tag }}
+                      </div>
+                    </div>
+                  {% elsif tag_handle == 'trending' %}
+                    <div class=" product_tag_wrapper ">
+                      <div
+                        class=" coll-tag-name "
+                        style="background: linear-gradient(84deg, #F12711 0%, #F5AF19 100%);"
+                      >
+                        {{ tag }}
+                      </div>
+                    </div>
+                  {% elsif tag_handle == 'best-seller' %}
+                    <div class=" product_tag_wrapper ">
+                      <div
+                        class=" coll-tag-name "
+                        style="background: var(--nmns-gradient-badge-blue, linear-gradient(45deg, #364ECA 0%, #45A1E4 100%));"
+                      >
+                        {{ tag }}
+                      </div>
+                    </div>
+                  {% elsif tag_handle == 'back-in-stock' %}
+                    <div class=" product_tag_wrapper ">
+                      <div
+                        class=" coll-tag-name "
+                        style="background: var(--nmns-gradient-badge-blue, linear-gradient(45deg, #364ECA 0%, #45A1E4 100%));"
+                      >
+                        {{ tag }}
+                      </div>
+                    </div>
+                  {% elsif tag_handle == 'women-special' %}
+                    <div class=" product_tag_wrapper_2 ">
+                      <div
+                        class=" coll-tag-name-2 "
+                        style="background: linear-gradient(268deg, #F8ABEC 0%, #F3559E 99.25%);"
+                      >
+                        {{ tag }}
+                      </div>
+                    </div>
+                  {% elsif tag contains '%' %}
+                    <div class=" product_price_wrapper_later ">
+                      <span class=" coll-price-text ">{{ tag }}</span>
+                    </div>
+                  {% elsif tag_handle == 'selling-out-fast' %}
+                    <div class=" product_tag_wrapper_2 ">
+                      <div
+                        class=" coll-tag-name-2 "
+                        style="background: var(--nmns-gradient-badge-gold, linear-gradient(45deg, #D79845 0%, #F0BC76 100%));"
+                      >
+                        Selling out fast
+                      </div>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </h2>
+
+            <ul class="collection_group">
+              <li class="Single_product_item">
+                <div class="product_meta_image">
+                  <a href="{{ coll_grp.url }}" tabindex="0">
+                    <picture>
+                      {% if coll_grp.metafields.custom.collection_banner_image != blank %}
+                        {%- assign img_url = coll_grp.metafields.custom.collection_banner_image
+                          | image_url
+                          | replace: '_1x1.', '_{width}x.'
+                        -%}
+                        <img
+                          class=""
+                          src="{{ coll_grp.metafields.custom.collection_banner_image | image_url }}"
+                          data-src="{{ img_url }}"
+                          data-aspectratio="{{ coll_grp.metafields.custom.collection_banner_image.aspect_ratio }}"
+                          data-sizes="auto"
+                          alt="{{ coll_grp.title }}"
+                          height="auto"
+                          width="auto"
+                        >
+                      {% else %}
+                        <img
+                          class="lazyload lazy else-part"
+                          width="auto"
+                          height="auto"
+                          class="Single_product_image z 2222"
+                          src="{{ coll_grp.image | image_url }}"
+                          alt="Casual Trainers"
+                        >
+                      {% endif %}
+                    </picture>
+                  </a>
+                </div>
+              </li>
+
+              {% for product in coll_grp.products limit: products_limit %}
+                {% if product.handle == 'timecrate-travel-watch-box-free' %}
+                {% else %}
+                  <li class="default-class">
+                    <div class="product_inner">
+                      <div class="Single_product_item_inner">
+                        <div class="product_item_image_container">
+                          <a
+                            href="{{ product.url }}"
+                            class="{% unless product.has_only_default_variant %}{% comment %}grid_slide{% endcomment %}only_slide with-variant{% else %}only_slide{% endunless %}"
+                          >
+                            {% unless product.has_only_default_variant %}
+                              {% for variant in product.variants %}
+                                <div class="image" data-variant="{{ variant.title }}">
+                                  {%- assign img_url = variant.featured_image
+                                    | image_url
+                                    | replace: '_1x1.', '_{width}x.'
+                                  -%}
+                                  <img
+                                    class=""
+                                    src="{{ variant.featured_image | image_url }}"
+                                    data-src="{{ img_url }}"
+                                    data-aspectratio="{{  variant.featured_image.aspect_ratio }}"
+                                    data-sizes="auto"
+                                    alt="{{ variant.title }}"
+                                    height="auto"
+                                    width="auto"
+                                  >
+                                </div>
+                              {% endfor %}
+                            {% else %}
+                              {% for media in product.media %}
+                                <div class="image">
+                                  <img
+                                    class=""
+                                    src="{{ media | image_url }}"
+                                    alt="White"
+                                    height="auto"
+                                    width="auto"
+                                  >
+                                </div>
+                              {% endfor %}
+                            {% endunless %}
+                          </a>
+
+                          {% comment %}
+                            {% unless product.has_only_default_variant %}
+                              <ul class="var_thumb_pro">
+                                {% for variant in product.variants %}
+                                  <li>
+                                    <a class="thumb_itm" href="{{ product.url }}?variant={{ variant.id }}">
+                                      {%- assign img_url = variant.featured_image | image_url | replace: '_1x1.', '_{width}x.' -%}
+                                      <img class=""
+                                        src="{{ variant.featured_image | image_url }}"
+                                        data-src="{{ img_url }}"
+                                        data-aspectratio="{{  variant.featured_image.aspect_ratio }}"
+                                        data-sizes="auto"
+                                        alt="{{ variant.title }}"
+                                        height="auto"
+                                        width="auto"
+                                        >
+                                    </a>
+                                  </li>
+                                {% endfor %}
+                              </ul>
+                            {% endunless %}
+                          {% endcomment %}
+                        </div>
+                        {% comment %}
+                          <div class="product_item_image_container_mobile">
+                            <a href="/products/casual-pop-sneakers?variant=40949383692331" tabindex="0">
+                              <img class="Single_product_image_loop lazyload lazy x 444555" src="//neemans.com/cdn/shop/files/ND-CPS-White-_WebOptimized_c_274x.jpg?v=1709531057" data-value="White" alt="White" data-link="/products/casual-pop-sneakers?variant=40949383692331" loading="lazy" width="auto" height="auto">
+                            </a>
+                          </div>
+                        {% endcomment %}
+                        <div class="product_item_details_container">
+                          <a href="{{ product.url }}" tabindex="0">
+                            <p class="inner_product_title">{{ product.title }}</p>
+                            {% comment %}
+                              {% for variant in product.variants %}
+                                <p class="inner_variant_title">{{ variant.title }}</p>
+                              {% endfor %}
+                            {% endcomment %}
+                            <p class="inner_variant_title">
+                              {{ product.metafields.custom.suitable_ideal_gender }}
+                              <span class="inline_text">
+                                {% if product.has_only_default_variant %}
+                                  / {{ product.metafields.desc.strapcolor }}
+                                {% else %}
+                                  / {{ product.selected_or_first_available_variant.title }}
+                                {% endif %}
+                              </span>
+                            </p>
+                            <span class="discount_percentage">
+                              {{-
+                                product.compare_at_price
+                                | minus: product.price
+                                | times: 100.0
+                                | divided_by: product.compare_at_price
+                                | money_without_currency
+                                | times: 100
+                                | remove: '.0'
+                              -}}
+                              % Off</span
+                            >
+                            <div class="inner_variant_price">
+                              <span class="variant_cmp">{{ product.compare_at_price | money }}</span>
+                              <span class="variant_price">{{ product.price | money }}</span>
+                            </div>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                {% endif %}
+              {% endfor %}
+
+              {% if coll_grp.products.size > products_limit %}
+                <li
+                  class="Single_product_item view-more"
+                  style="display:inline-flex !important; justify-content: center;"
+                >
+                  <a
+                    class="Single_product_item_inner"
+                    style="align-self: center;height: auto;padding: 12px;"
+                    href="{{ coll_grp.url }}"
+                    tabindex="0"
+                  >
+                    View More
+                  </a>
+                </li>
+              {% endif %}
+            </ul>
+          </div>
+          {% # endfor %}
+        {% endfor %}
+
+        {%- if paginate.pages > 1 -%}
+          <div class="pagination" style="padding: 0;">
+            {% if paginate.previous %}
+              <span class="prev" style="display: none;">
+                <a
+                  href="{{ paginate.previous.url | replace: 'view=ajax', '' }}{{ hash }}"
+                  title="{{ 'general.pagination.previous' | t }}"
+                  rel="prev"
+                >
+                  <svg
+                    aria-hidden="true"
+                    focusable="false"
+                    role="presentation"
+                    class="icon icon-chevron-left"
+                    viewBox="0 0 284.49 498.98"
+                  >
+                    <path d="M249.49 0a35 35 0 0 1 24.75 59.75L84.49 249.49l189.75 189.74a35.002 35.002 0 1 1-49.5 49.5L10.25 274.24a35 35 0 0 1 0-49.5L224.74 10.25A34.89 34.89 0 0 1 249.49 0z"/>
+                  </svg>
+                  <span class="icon__fallback-text">{{ 'general.pagination.previous' | t }}</span>
+                </a>
+              </span>
+            {% endif %}
+
+            {% for part in paginate.parts %}
+              {% if part.is_link %}
+                <span class="page" style="display: none;">
+                  <a href="{{ part.url | replace: 'view=ajax', '' }}{{ hash }}">{{ part.title }}</a>
+                </span>
+              {% else %}
+                {% if part.title == paginate.current_page %}
+                  <span class="page current" style="display: none;">{{ part.title }}</span>
+                {% else %}
+                  <span class="page" style="display: none;">{{ part.title }}</span>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+
+            {% if paginate.next %}
+              <style>
+                .load-more_btn svg {
+                  width: 40px;
+                  height: 40px;
+                  display: flex;
+                }
+                #collection-grid .pagination:not(:last-child) {
+                  display: none;
+                }
+              </style>
+              <span class="next" style="display: none;">
+                <a
+                  href="{{ paginate.next.url | replace: 'view=ajax', '' }}{{ hash }}"
+                  title="{{ 'general.pagination.next' | t }}"
+                  rel="next"
+                >
+                  <svg
+                    aria-hidden="true"
+                    focusable="false"
+                    role="presentation"
+                    class="icon icon-chevron-right"
+                    viewBox="0 0 284.49 498.98"
+                  >
+                    <path d="M35 498.98a35 35 0 0 1-24.75-59.75l189.74-189.74L10.25 59.75a35.002 35.002 0 0 1 49.5-49.5l214.49 214.49a35 35 0 0 1 0 49.5L59.75 488.73A34.89 34.89 0 0 1 35 498.98z"/>
+                  </svg>
+                  <span class="icon__fallback-text">{{ 'general.pagination.next' | t }}</span>
+                </a>
+              </span>
+              <div class="load-more">
+                <a class="load-more_btn" onclick="loadMoreProducts()">
+                  {% comment %}{% render 'loader-svg' %}{% endcomment %}
+                </a>
+              </div>
+            {% endif %}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endpaginate -%}
+    <div class="custome-loader">
+      {% render 'loader-svg' %}
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var products_on_page = $('.products-on-page');
+  var next_url = products_on_page.data('next-url');
+  var isLoading = false;
+  function loadMoreProducts() {
+    if (isLoading || !next_url) return;
+
+    isLoading = true;
+
+    $.ajax({
+      url: next_url,
+      type: 'GET',
+      dataType: 'html'
+    }).done(function (next_page) {
+      var new_products = $(next_page).find('.products-on-page');
+      var new_url = new_products.data('next-url');
+
+      if (new_url) {
+        next_url = new_url;
+      } else {
+        next_url = null;
+      }
+
+      products_on_page.append(new_products.html());
+      afteLoadData();
+      isLoading = false;
+    }).fail(function () {
+      isLoading = false;
+    });
+  }
+
+  function isFooterInView() {
+    var footer = $('#shopify-section-footer');
+    if (footer.length === 0) return false;
+
+    var footerTop = footer.offset().top;
+    var windowBottom = $(window).scrollTop() + $(window).height();
+
+    return windowBottom >= footerTop;
+  }
+
+  function checkScroll() {
+    if (isFooterInView() && !isLoading) {
+      loadMoreProducts();
+    }
+  }
+  $(window).on('scroll', function () {
+    checkScroll();
+  });
+
+
+ const gridContainer = document.getElementById('collection-grid');
+    let gridItems = Array.from(gridContainer.querySelectorAll('.grid__item'));
+    let itemsToShow = 3;
+
+    const loader = document.querySelector('.custome-loader');
+
+    function showItems(count) {
+        gridItems.forEach((item, index) => {
+            item.style.height = index < count ? 'auto' : '0';
+            item.style.opacity = index < count ? '1' : '0';
+        });
+    }
+
+    function loadMoreItems() {
+        const footer = document.getElementById('shopify-section-footer');
+        const footerPosition = footer.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight;
+
+        if (footerPosition < screenPosition) {
+            window.removeEventListener('scroll', loadMoreItems);
+
+            if (itemsToShow < gridItems.length) {
+                loader.style.opacity = '1';
+            }
+
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                itemsToShow += 3;
+                if (itemsToShow > gridItems.length) {
+                    itemsToShow = gridItems.length;
+                }
+                showItems(itemsToShow);
+
+                if (itemsToShow < gridItems.length) {
+                    window.addEventListener('scroll', loadMoreItems);
+                }
+            }, 1300);
+        }
+    }
+
+    function updateGridItems() {
+        gridItems = Array.from(gridContainer.querySelectorAll('.grid__item'));
+        showItems(itemsToShow);
+    }
+    const observer = new MutationObserver(() => {
+        updateGridItems();
+    });
+
+    observer.observe(gridContainer, { childList: true });
+    showItems(itemsToShow);
+
+    window.addEventListener('scroll', loadMoreItems);
+    function checkLoaderVisibility() {
+        if (itemsToShow >= gridItems.length) {
+            loader.style.display = 'none';
+            window.removeEventListener('scroll', loadMoreItems);
+        }
+    }
+
+    checkLoaderVisibility();
+function afteLoadData() {
+  $(".collection_group").not('.slick-initialized').slick({
+    slidesToShow: 4,
+    slidesToScroll: 4,
+    speed: 200,
+    infinite: false,
+    prevArrow: `<div class="col-arrows slick-prev"><svg class="arrow-svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_349_614)"><path d="M14.4391 15.999L21.0391 9.39904L19.1537 7.51371L10.6684 15.999L19.1537 24.4844L21.0391 22.599L14.4391 15.999Z" fill="black"></path></g><defs><clipPath id="clip0_349_614"><rect width="32" height="32" fill="white" transform="matrix(-1.31134e-07 -1 -1 1.31134e-07 32 32)"></rect></clipPath></defs></svg></div>`,
+    nextArrow: `<div class="col-arrows slick-next"><svg class="arrow-svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_319_616)"><path d="M17.5609 15.999L10.9609 9.39904L12.8463 7.51371L21.3316 15.999L12.8463 24.4844L10.9609 22.599L17.5609 15.999Z" fill="black"></path></g><defs><clipPath id="clip0_319_616"> <rect width="32" height="32" fill="white" transform="translate(0 32) rotate(-90)"></rect></clipPath></defs> </svg> </div>`,
+    responsive: [
+      {
+        breakpoint: 767,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 3,
+        }
+      },
+      {
+        breakpoint: 590,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 2,
+          prevArrow: `<div class="col-arrows slick-prev"><svg class="arrow-svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_349_614)"><path d="M14.4391 15.999L21.0391 9.39904L19.1537 7.51371L10.6684 15.999L19.1537 24.4844L21.0391 22.599L14.4391 15.999Z" fill="black"></path></g><defs><clipPath id="clip0_349_614"><rect width="32" height="32" fill="white" transform="matrix(-1.31134e-07 -1 -1 1.31134e-07 32 32)"></rect></clipPath></defs></svg></div>`,
+          nextArrow: `<div class="col-arrows slick-next"><svg class="arrow-svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_319_616)"><path d="M17.5609 15.999L10.9609 9.39904L12.8463 7.51371L21.3316 15.999L12.8463 24.4844L10.9609 22.599L17.5609 15.999Z" fill="black"></path></g><defs><clipPath id="clip0_319_616"> <rect width="32" height="32" fill="white" transform="translate(0 32) rotate(-90)"></rect></clipPath></defs> </svg> </div>`,
+        }
+      }
+    ]
+  });
+
+  $('.product_item_image_container').each(function () {
+    var $container = $(this);
+    $container.find('.only_slide').not('.slick-initialized').slick({
+      slidesToShow: 1,
+      autoplay: false,
+      autoplaySpeed: 300,
+      arrows: false,
+      dots: true
+    });
+
+    $container.find('.grid_slide, .only_slide').mouseover(function () {
+      $(this).slick('play');
+    });
+
+    $container.find('.only_slide.with-variant').on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+      var $nextSlideElement = $(slick.$slides[nextSlide]);
+      var slide_index = $nextSlideElement.attr('data-variant');
+      $container.parents('.Single_product_item_inner').find('.product_item_details_container .inline_text').html('/ ' + slide_index);
+      $container.find('.var_thumb_pro').slick('slickGoTo', nextSlide);
+    });
+
+    $container.find('.grid_slide, .only_slide').mouseout(function () {
+      $(this).slick('pause');
+    });
+  });
+}
+});
+</script>
+{% schema %}
+{
+  "name": "Sub collections list",
+  "settings": [
+    {
+      "type": "collection_list",
+      "id": "collection_list_1",
+      "label": "Collections"
+    },
+    {
+      "type": "number",
+      "id": "products_per_collection",
+      "label": "Products per collection",
+      "default": 4
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Collection",
+      "type": "collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "sel_collection",
+          "label": "Collections"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sub collections list"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1194 @@
+{% style %}
+    .template-blog .article {
+      margin-bottom: 30px;
+      padding: 0;
+    }
+    .article__image--image.animate-me.lazyloaded {
+        opacity: 1;
+    }
+    .article--layout.grid__item {
+      display: flex;
+      gap: 25px;
+      box-shadow: 0 5px 14px -4px rgba(0, 0, 0, 0.25);
+      border: 1px solid #CBCBCB;
+      border-radius: 10px;
+    }
+    .template-blog .article > a {
+      width: 72%;
+    }
+    .template-blog .article .article__image--image {
+      border-radius: 10px 0 0 10px;
+    }
+    .article--layout.grid__item .article__content {
+      padding: 20px 25px 10px 0;
+    }
+    .article--layout.grid__item .article__content a {
+      border-radius: 5px;
+    }
+    .medium-up--one-third {
+      width: 100%;
+    }
+    .article--layout.grid__item .article__content .rte--block {
+      min-height: auto;
+    }
+    .blog-list {
+      display: flex;
+      column-gap: 20px;
+    }
+    .blog-list .grid {
+      margin-left: 0;
+      width: 75%;
+    }
+    .blog-list .blog-sidebar {
+      width: 25%;
+    }
+    div[data-section-type="blog"] .page-width {
+      max-width: 1380px;
+    }
+    .recommended-topics,
+    .latest-watches {
+      box-shadow: 0 5px 14px -4px rgba(0, 0, 0, 0.25);
+      border: 1px solid #CBCBCB;
+      border-radius: 10px;
+    }
+    .recommended-topics .recommended-topics-title h2,
+    .latest-watches .latest-watches-title h2 {
+      text-align: center;
+      margin: 0;
+      padding: 20px 0 10px 0;
+      border-bottom: 1px solid #CBCBCB;
+      font-size: 24px;
+      line-height: 24px;
+    }
+    .latest-watches {
+      margin-top: 30px;
+    }
+    .latest-watches .letest-product {
+      padding: 15px;
+    }
+    .latest-watches .view-all-button a {
+      padding: 10px;
+      color: #1465A9;
+      border-top: 1px solid #CBCBCB;
+      display: block;
+      text-align: center;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 30px;
+      transition: .5s ease;
+    }
+    .latest-watches .view-all-button a:hover {
+      color: #000;
+    }
+    .recommended-topics .tag-list {
+      /* padding: 40px 20px; */
+      padding: 20px 12px;
+      max-height: 260px;
+      overflow: auto;
+    }
+    .recommended-topics ul li:hover {
+      background: #c7c3c3;
+    }
+    .recommended-topics ul li {
+      list-style: none;
+      background: #EDEDED;
+      border-radius: 15px;
+      padding: 2px 15px;
+      margin: 0;
+      transition: .3s ease;
+    }
+    .recommended-topics ul li a {
+      text-decoration: none;
+      color: #464646;
+      font-weight: 700;
+    }
+    .recommended-topics ul {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0;
+      gap: 15px 5px;
+    }
+    .blog-sidebar .product-content p {
+      margin: 0 0 10px 0;
+      font-weight: 600;
+    }
+    .blog-sidebar .product-content h2 {
+      margin: 0 0 5px 0;
+      font-size: 16px;
+      line-height: 20px;
+    }
+    .blog-sidebar .product-list {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .blog-sidebar .product-image a img {
+      box-shadow: 0 5px 10px -4px rgba(0, 0, 0, 0.25);
+    }
+    .blog-sidebar .product-image {
+      width: 30%;
+    }
+    .blog-sidebar .product-content {
+      width: 70%;
+    }
+    .blog-sidebar .product-content form button {
+      background: #000;
+      color: #FFF;
+      border-radius: 5px;
+      font-size: 14px;
+      line-height: 14px;
+      padding: 5px 10px;
+      transition: .3s ease;
+    }
+    .blog-sidebar .product-content form button:hover {
+      background: #000000a8;
+    }
+
+    /* .title_lines {
+      position: relative;
+      font-size: 30px;
+      z-index: 1;
+      overflow: hidden;
+      text-align: center;
+      color: #000;
+      text-transform: uppercase;
+      left: -4%;
+  }
+  .title_lines:after {
+      position: absolute;
+      top: 23%;
+      overflow: hidden;
+      width: 48%;
+      height: 23px;
+      content: '\a0';
+      background-color: #676363;
+      margin-left: 3px;
+  }
+  .subtitle_lines {
+      position: relative;
+      font-size: 30px;
+      z-index: 1;
+      overflow: hidden;
+      text-align: center;
+      color: #000;
+      text-transform: uppercase;
+      font-weight: 600;
+  }
+  .subtitle_lines:before {
+      position: absolute;
+      top: 27%;
+      left: 21px;
+      overflow: hidden;
+      width: 46%;
+      height: 22px;
+      content: '\a0';
+      background-color: #676363;
+  } */
+  .title_lines {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    }
+      .title_lines span {
+        display: inline-block;
+        text-transform: uppercase;
+        font-weight: 500;
+        font-size: 30px;
+    }
+    .subtitle_lines {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+    }
+      .subtitle_lines span {
+        display: inline-block;
+        text-transform: uppercase;
+        font-weight: 700;
+        font-size: 30px;
+    }
+      span.title{
+        width: 47%;
+        height: 24px;
+        background: #7d7a7a;
+        display: flex;
+      }
+    span.sub-title {
+      width: 50%;
+      height: 24px;
+      background: #7d7a7a;
+      display: flex;
+  }
+    @media screen and (max-width: 1024px) {
+      div[data-section-type="blog"] .page-width {
+        padding: 40px 15px;
+      }
+      .recommended-topics .recommended-topics-title h2, .latest-watches .latest-watches-title h2 {
+        font-size: 20px;
+        line-height: 20px;
+      }
+      .recommended-topics .tag-list {
+        padding: 20px 10px;
+      }
+      .recommended-topics ul li a {
+        font-size: 12px;
+      }
+      .recommended-topics ul {
+        gap: 10px 5px;
+      }
+      .blog-list .blog-sidebar {
+        width: 30%;
+      }
+      .blog-list .grid {
+        width: 70%;
+      }
+    }
+    @media screen and (max-width: 991px) {
+      .blog-list .blog-sidebar,
+      .blog-list .grid {
+        width: 100%;
+      }
+      .blog-list {
+        column-gap: 0;
+        flex-wrap: wrap;
+        row-gap: 30px;
+      }
+    }
+    @media screen and (max-width: 767px) {
+      .article--layout.grid__item {
+        display: block;
+      }
+      .template-blog .article .article__image--image {
+        border-radius: 10px 10px 0 0;
+        background-position: top;
+        background-size: cover;
+      }
+      .article--layout.grid__item .article__content {
+        padding: 20px 15px 20px 15px;
+      }
+      .article--layout.grid__item.medium-up--one-third .article__image-wrap {
+        height: 207px;
+        max-height: 207px;
+      }
+      .blog-heading {
+        margin-top: 10px;
+      }
+    }
+{% endstyle %}
+
+<style>
+  .ad-block-image-wrapper {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  .ad-block-image-wrapper img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 !important;
+  }
+  a.image-wrapper {
+      border: 0 !important;
+  }
+  a.image-wrapper:after {
+      display: none;
+  }
+</style>
+
+{%- liquid
+  assign number_of_comments = article.comments_count
+  if comment.status == 'pending'
+    assign number_of_comments = article.comments_count | plus: 1
+  endif
+-%}
+
+<style>
+  .article-sidebar-wrapper.grid {
+    margin: 0;
+  }
+  .article-sidebar-wrapper.grid article {
+    width: calc(75% - 10px);
+    max-width: unset;
+    margin: unset;
+    display: inline-block;
+    float: left;
+  }
+  .article-sidebar-wrapper.grid .blog-sidebar {
+    width: calc(25% - 10px);
+    display: inline-block;
+    float: right;
+    position: sticky;
+    /* top: 110px; */
+    top: 50px;
+  }
+  .article-custom.page-width {
+    max-width: 1380px;
+  }
+
+  @media screen and (max-width: 1024px) {
+    .article-sidebar-wrapper.grid article {
+      width: calc(60% - 10px);
+    }
+    .article-sidebar-wrapper.grid .blog-sidebar {
+      width: calc(30% - 10px);
+    }
+  }
+
+  @media screen and (max-width: 867px) {
+    .article-sidebar-wrapper.grid article {
+      width: 100%;
+      display: block;
+      float: none;
+    }
+    .article-sidebar-wrapper.grid .blog-sidebar {
+      max-width: 400px;
+      width: 100%;
+      float: none;
+      margin: 0 auto;
+      display: block;
+      padding-top: 40px;
+    }
+  }
+</style>
+
+<div class="blog-heading">
+  <div class="title_lines">
+    <span>sylvi</span>
+    <span class="title"></span>
+  </div>
+  <div class="subtitle_lines">
+    <span class="sub-title"></span>
+    <span>blog</span>
+  </div>
+</div>
+
+<!-- All Blog Navigation -->
+{% assign menu_handle = 'all-blogs' %}
+{% assign menu = linklists[menu_handle] %}
+{% if menu %}
+  <style>
+    .article-custom.page-content {
+      padding-top: 20px;
+    }
+    .all-blog-wrapper {
+      /* background: #f3f3f3; */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin: 30px 0 30px;
+      border-top: 1px solid #e8e8e1;
+      border-bottom: 1px solid #e8e8e1;
+
+      position: sticky;
+      top: 0px;
+      z-index: 1;
+      background: #FFF;
+    }
+    .all-blog-wrapper a {
+      padding: 10px 4px;
+      display: block;
+      border-bottom: 2px solid transparent;
+      text-wrap: nowrap;
+      font-weight: 700;
+      color: #8d8a8a;
+    }
+    .all-blog-wrapper a.active {
+      border-bottom: 2px solid #000;
+      color: #000;
+    }
+
+    .article.template-article .site-header.site-header--stuck.site-header--opening {
+      position: static;
+    }
+
+    /* @media screen and (max-width: 822px) {
+      .all-blog-wrapper {
+        top: 146px;
+      }
+    } */
+
+    @media only screen and (max-width: 768px) {
+      .all-blog-wrapper {
+        flex-wrap: nowrap;
+        overflow: auto;
+        justify-content: flex-start;
+        gap: 16px;
+        padding: 0 15px;
+        margin: 2px 0 0;
+        /* top: 91px; */
+      }
+      .all-blog-wrapper a {
+        padding: 8px 4px;
+      }
+
+      .blog-heading {
+        margin-top: 0;
+      }
+      .title_lines span,
+      .subtitle_lines span {
+        font-size: 18px;
+      }
+      span.title,
+      span.sub-title {
+        height: 16px;
+      }
+    }
+
+    /* @media only screen and (max-width: 589px) {
+      .all-blog-wrapper {
+        top: 77px;
+      }
+    } */
+  </style>
+  <div class="all-blog-wrapper">
+    {% for link in menu.links %}
+      <div class="blog">
+        <a class="{% if link.active %}active{% endif %}" href="{{ link.url }}" title="{{ link.title }}">
+          {{- link.title -}}
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<div class="article-custom page-width page-width--narrow page-content">
+  <div class="article-sidebar-wrapper grid">
+    <article class="article article-check ">
+      {%- render 'breadcrumbs' -%}
+
+      <header class="section-header">
+        {% if section.settings.blog_show_date or article.tags.size > 0 or articles.comments_count > 0 %}
+          <div class="article__date">
+            {% if section.settings.blog_show_tags and article.tags.size > 0 %}
+              {%- for tag in article.tags -%}
+                {% if tag contains '_' %}
+                  {%- assign tag_starts_with = tag | slice: 0 -%}
+                  {% if tag_starts_with == '_' -%}
+                    {%- if tag_count %}{%- assign tag_count = tag_count | minus: 1 | at_least: 0 -%}{% endif -%}
+                    {%- continue -%}
+                  {%- endif -%}
+                {%- endif %}
+                <a href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag }}</a> &middot;
+              {%- endfor -%}
+            {% endif %}
+            {% if section.settings.blog_show_comments and article.comments_count > 0 %}
+              <a href="#comments">
+                {{ 'blogs.comments.with_count' | t: count: article.comments_count }}
+              </a>
+              &middot;
+            {% endif %}
+            {% if section.settings.blog_show_date %}
+              {{ article.published_at | time_tag: format: 'month_day_year' }}
+            {% endif %}
+          </div>
+        {% endif %}
+        <h1 class="section-header__title">{{ article.title }}</h1>
+        {% if section.settings.blog_show_author %}
+          <div class="article__author">by {{ article.author }}</div>
+        {% endif %}
+      </header>
+
+      {% if section.settings.blog_show_image and article.image %}
+        <div
+          class="image-wrap aos-animate article__featured-image"
+          style="height: 0; padding-bottom: {{ 100 | divided_by: article.image.aspect_ratio }}%;"
+        >
+          {%- assign img_url = article.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+          <img
+            class="lazyload"
+            data-src="{{ img_url }}"
+            data-widths="[360, 540, 750, 900, 965, 1080, 1600]"
+            data-aspectratio="{{ article.image.aspect_ratio }}"
+            data-sizes="auto"
+            alt="{{ article.image.alt }}"
+          >
+          <noscript>
+            <img class="lazyloaded" src="{{ article.image | img_url: '1000x' }}" alt="{{ article.image.alt }}">
+          </noscript>
+        </div>
+      {% endif %}
+
+      <div class="article__body rte rte--indented-images">
+        {{ article.content }}
+      </div>
+
+      {% if section.settings.social_sharing_blog %}
+        {%- render 'social-sharing', share_title: article.title, share_permalink: article.url -%}
+      {% endif %}
+
+      {% if blog.comments_enabled? %}
+        {% if number_of_comments > 0 %}
+          <hr class="hr--large">
+          <h2 class="h3 text-spacing">{{ 'blogs.comments.with_count' | t: count: number_of_comments }}</h2>
+          <hr class="hr--small hr--clear">
+        {% endif %}
+
+        {%- paginate article.comments by 5 -%}
+          <div id="comments">
+            {% if comment and comment.errors == blank %}
+              <hr class="hr--clear">
+              <p class="note note--success">
+                {% if blog.moderated? %}
+                  {{ 'blogs.comments.success_moderated' | t }}
+                {% else %}
+                  {{ 'blogs.comments.success' | t }}
+                {% endif %}
+              </p>
+            {% endif %}
+
+            {% if number_of_comments > 0 %}
+              <ul class="no-bullets">
+                {%- if comment.status == 'pending' -%}
+                  <li id="Comment-{{ comment.id }}" class="article__comment">
+                    {%- render 'comment', comment: comment -%}
+                  </li>
+                {%- endif -%}
+
+                {%- for comment in article.comments -%}
+                  <li id="Comment-{{ comment.id }}" class="article__comment">
+                    {%- render 'comment', comment: comment -%}
+                  </li>
+
+                  {% unless forloop.last %}
+                    <li><hr class="hr--clear"></li>
+                  {% endunless %}
+                {%- endfor -%}
+              </ul>
+
+              {%- if paginate.pages > 1 -%}
+                {%- render 'pagination', paginate: paginate, hash: '#comments' -%}
+              {% endif %}
+            {% endif %}
+
+            <hr class="hr--large">
+
+            <h2 class="h3 text-spacing">{{ 'blogs.comments.title' | t }}</h2>
+
+            <div class="form-vertical">
+              {% form 'new_comment', article %}
+                {{ form.errors | default_errors }}
+
+                <div class="grid grid--small">
+                  <div class="grid__item medium-up--one-half">
+                    <label for="CommentAuthor">{{ 'blogs.comments.name' | t }}</label>
+                    <input
+                      class="input-full{% if form.errors contains 'author' %} error{% endif %}"
+                      type="text"
+                      name="comment[author]"
+                      id="CommentAuthor"
+                      value="{{ form.author }}"
+                      autocapitalize="words"
+                    >
+                  </div>
+                  <div class="grid__item medium-up--one-half">
+                    <label for="CommentEmail">{{ 'blogs.comments.email' | t }}</label>
+                    <input
+                      class="input-full{% if form.errors contains 'email' %} error{% endif %}"
+                      type="email"
+                      name="comment[email]"
+                      id="CommentEmail"
+                      value="{{ form.email }}"
+                      autocorrect="off"
+                      autocapitalize="off"
+                    >
+                  </div>
+                </div>
+
+                <label for="CommentBody">{{ 'blogs.comments.message' | t }}</label>
+                <textarea
+                  class="input-full{% if form.errors contains 'body' %} error{% endif %}"
+                  name="comment[body]"
+                  id="CommentBody"
+                >{{ form.body }}</textarea>
+
+                {% if blog.moderated? %}
+                  <p>
+                    <small>{{ 'blogs.comments.moderated' | t }}</small>
+                  </p>
+                {% endif %}
+
+                <input type="submit" class="btn" value="{{ 'blogs.comments.post' | t }}">
+
+                {% comment %}
+                  Remove the following three lines of code to remove the note
+                  about being protected by Google's reCAPTCHA service.
+                  By removing it, the small reCAPTCHA widget will appear in the
+                  bottom right corner of the page.
+                {% endcomment %}
+                {{ 'shopify.online_store.spam_detection.disclaimer_html' | t }}
+              {% endform %}
+            </div>
+          </div>
+        {%- endpaginate -%}
+      {% endif %}
+
+      <hr class="hr--large">
+
+      <div class="text-center">
+        <a href="{{ blog.url }}" class="return-link">
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            role="presentation"
+            class="icon icon--wide icon-arrow-left"
+            viewBox="0 0 50 15"
+          >
+            <path d="M50 5.38v4.25H15V15L0 7.5 15 0v5.38z"/>
+          </svg>
+          {{ 'blogs.article.back_to_blog' | t: title: blog.title -}}
+        </a>
+      </div>
+    </article>
+
+    <div class="blog-sidebar">
+      <div class="recommended-topics">
+        <div class="recommended-topics-title">
+          <h2>Recommended Topics</h2>
+        </div>
+        <div class="tag-list">
+          {%- if blog.tags.size > 0 -%}
+            <ul>
+              {%- for tag in blog.all_tags -%}
+                <li>
+                  <a href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="latest-watches">
+        <div class="latest-watches-title">
+          <h2>Latest Watches</h2>
+        </div>
+        <div class="letest-product">
+          {%- assign product_count = 0 -%}
+          {%- for product in section.settings.collection.products -%}
+            {%- if product_count < 4 -%}
+              <div class="product-list">
+                <div class="product-image">
+                  <a href="{{ product.url }}"><img src="{{ product.featured_image | image_url }}"></a>
+                </div>
+                <div class="product-content">
+                  <a href="{{ product.url }}">
+                    <h2>{{ product.title }}</h2>
+                  </a>
+                  <p>{{ product.price | money }}</p>
+                  <form method="post" action="/cart/add">
+                    <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+                    <button type="submit">Buy Now</button>
+                  </form>
+                </div>
+              </div>
+              {%- assign product_count = product_count | plus: 1 -%}
+            {%- else -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        <div class="view-all-button">
+          <a href="{{ section.settings.collection.url }}">View All</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% comment %}
+  {% if blog.handle != 'careers' and section.blocks.size > 0 %}
+    <div class="ad-block-parent-wrapper" style="display: none;">
+      {% for block in section.blocks %}
+        {% if block.settings.image != blank %}
+          <div class="ad-block-child-wrapper ad-block-child-wrapper-{{ forloop.index }}">
+            <a
+              href="{% if block.settings.button_link != blank %}{{ block.settings.button_link }}{% else %}javascript:void(0);{% endif %}"
+              class="image-wrapper ad-block-image-wrapper"
+            >
+              <img
+                class="image"
+                src="{{ block.settings.image | image_url }}"
+                alt="{{ block.settings.image.alt }}"
+                width="auto"
+                height="auto"
+              >
+            </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if blog.handle != 'careers' and section.blocks.size > 0 %}
+    <script>
+    $(document).ready(function () {
+      var pTagCount = $('article .article__body p').length;
+      var part1 = Math.abs(pTagCount * 0.33);
+      part1 = Math.round(part1);
+      var part2 = Math.abs(pTagCount * 0.66);
+      part2 = Math.round(part2);
+      var part3 = Math.abs(pTagCount * 0.90);
+      part3 = Math.round(part3);
+
+      var first_block = $('.ad-block-parent-wrapper .ad-block-child-wrapper-1').html();
+      $(`article .article__body p:eq(${part1})`).after(first_block);
+      var second_block = $('.ad-block-parent-wrapper .ad-block-child-wrapper-2').html();
+      $(`article .article__body p:eq(${part2})`).after(second_block);
+      var third_block = $('.ad-block-parent-wrapper .ad-block-child-wrapper-3').html();
+      $(`article .article__body p:eq(${part3})`).after(third_block);
+
+      console.log('Number of <p> tags:', pTagCount);
+      console.log('33%:', part1);
+      console.log('66%:', part2);
+      console.log('90%:', part3);
+    });
+    </script>
+  {% endif %}
+{% endcomment %}
+{% comment %}
+  {% if section.blocks.size > 0 %}
+    <div class="ad-block-parent-wrapper" style="display: none;">
+      {% for block in section.blocks %}
+        {% assign is_careers = false %}
+        {% for tag in article.tags %}
+          {% if tag == 'Careers' %}
+            {% assign is_careers = true %}
+          {% endif %}
+        {% endfor %}
+
+        {% if is_careers and block.settings.careers_image != blank %}
+          <div class="ad-block-child-wrapper ad-block-child-wrapper-{{ forloop.index }}">
+            <a
+              href="{% if block.settings.button_link != blank %}{{ block.settings.button_link }}{% else %}javascript:void(0);{% endif %}"
+              class="image-wrapper ad-block-image-wrapper"
+            >
+              <img
+                class="image"
+                src="{{ block.settings.careers_image | image_url }}"
+                alt="{{ block.settings.careers_image.alt | escape }}"
+                width="auto"
+                height="auto"
+              >
+            </a>
+          </div>
+        {% elsif block.settings.image != blank %}
+          <div class="ad-block-child-wrapper ad-block-child-wrapper-{{ forloop.index }}">
+            <a
+              href="{% if block.settings.button_link != blank %}{{ block.settings.button_link }}{% else %}javascript:void(0);{% endif %}"
+              class="image-wrapper ad-block-image-wrapper"
+            >
+              <img
+                class="image"
+                src="{{ block.settings.image | image_url }}"
+                alt="{{ block.settings.image.alt | escape }}"
+                width="auto"
+                height="auto"
+              >
+            </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endcomment %}
+{% comment %}
+  {% if section.blocks.size > 0 %}
+    <div class="ad-block-parent-wrapper" style="display: none;">
+      {% for block in section.blocks %}
+        {% if block.settings.image != blank %}
+          {% if blog.handle == 'sylvi-career-blogs' %}
+            <div class="ad-block-child-wrapper ad-block-child-wrapper-{{ forloop.index }}">
+              <a
+                href="{% if block.settings.button_link != blank %}{{ block.settings.button_link }}{% else %}javascript:void(0);{% endif %}"
+                class="image-wrapper ad-block-image-wrapper"
+              >
+                <img
+                  class="image"
+                  src="{{ block.settings.careers_image | image_url }}"
+                  alt="{{ block.settings.careers_image.alt | escape }}"
+                  width="auto"
+                  height="auto"
+                >
+              </a>
+            </div>
+          {% else %}
+            <div class="ad-block-parent-wrapper" style="display: none;">
+              {% for block in section.blocks %}
+                {% if block.settings.image != blank %}
+                  <div class="ad-block-child-wrapper ad-block-child-wrapper-{{ forloop.index }}">
+                    <a
+                      href="{% if block.settings.button_link != blank %}{{ block.settings.button_link }}{% else %}javascript:void(0);{% endif %}"
+                      class="image-wrapper ad-block-image-wrapper"
+                    >
+                      <img
+                        class="image"
+                        src="{{ block.settings.image | image_url }}"
+                        alt="{{ block.settings.image.alt }}"
+                        width="auto"
+                        height="auto"
+                      >
+                    </a>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <script>
+    console.log("DEBUG — article.blog.handle:", "{{ article.blog.handle }}");
+    console.log("DEBUG — blog.handle:", "{{ blog.handle }}");
+  </script>
+
+  <script>
+    $(document).ready(function () {
+      var pTagCount = $('article .article__body p').length;
+      // Calculate the values
+
+      var part1 = Math.abs(pTagCount * 0.33);
+      part1 = Math.round(part1);
+      var part2 = Math.abs(pTagCount * 0.66);
+      part2 = Math.round(part2);
+      var part3 = Math.abs(pTagCount * 0.90);
+      part3 = Math.round(part3);
+
+      // Get inner html of blocks
+      var first_block = $('.ad-block-parent-wrapper .ad-block-child-wrapper-1').html();
+      $(`article .article__body p:eq(${part1})`).after(first_block);
+      console.log(first_block)
+      var second_block = $('.ad-block-parent-wrapper .ad-block-child-wrapper-2').html();
+      $(`article .article__body p:eq(${part2})`).after(second_block);
+      var third_block = $('.ad-block-parent-wrapper .ad-block-child-wrapper-3').html();
+      $(`article .article__body p:eq(${part3})`).after(third_block);
+
+      // Log the results
+      console.log('Number of <p> tags:', pTagCount);
+      console.log('33%:', part1);
+      console.log('66%:', part2);
+      console.log('90%:', part3);
+    })
+  </script>
+{% endcomment %}
+{% if section.blocks.size > 0 %}
+  <div class="ad-block-parent-wrapper" style="display: none;">
+    {% for block in section.blocks %}
+      {% if blog.handle == 'careers' -%}
+        {% if block.settings.careers_image != blank %}
+          <div class="ad-block-child-wrapper ad-block-child-wrapper-{{ forloop.index }}">
+            <a
+              href="{% if block.settings.career_button_link != blank %}{{ block.settings.career_button_link }}{% else %}javascript:void(0);{% endif %}"
+              class="image-wrapper ad-block-image-wrapper"
+            >
+              <img
+                class="image"
+                src="{{ block.settings.careers_image | image_url }}"
+                alt="{{ block.settings.careers_image.alt | escape }}"
+                width="auto"
+                height="auto"
+              >
+            </a>
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="ad-block-parent-wrapper" style="display: none;">
+          {% for block in section.blocks %}
+            {% if block.settings.image != blank %}
+              <div class="ad-block-child-wrapper ad-block-child-wrapper-{{ forloop.index }}">
+                <a
+                  href="{% if block.settings.button_link != blank %}{{ block.settings.button_link }}{% else %}javascript:void(0);{% endif %}"
+                  class="image-wrapper ad-block-image-wrapper"
+                >
+                  <img
+                    class="image"
+                    src="{{ block.settings.image | image_url }}"
+                    alt="{{ block.settings.image.alt }}"
+                    width="auto"
+                    height="auto"
+                  >
+                </a>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}
+
+<script>
+  console.log("DEBUG — article.blog.handle:", "{{ article.blog.handle }}");
+  console.log("DEBUG — blog.handle:", "{{ blog.handle }}");
+</script>
+<!--
+  <script>
+    // Array of percentages from user settings (default values provided)
+    {% comment %}
+      {% for block in section.blocks %}
+    {% endcomment %}
+      var adInsertPercents = [
+        {{ section.settings.percentage_1 | divided_by: 100.0 }},
+        {{ section.settings.percentage_2 | divided_by: 100.0 }},
+        {{ section.settings.percentage_3 | divided_by: 100.0 }},
+        {{ section.settings.percentage_4 | divided_by: 100.0 }},
+        {{ section.settings.percentage_5 | divided_by: 100.0 }},
+        {{ section.settings.percentage_6 | divided_by: 100.0 }}
+      ];
+     {% comment %}
+      {% endfor %}
+    {% endcomment %}
+    $(document).ready(function () {
+      // Count total paragraphs inside the article body
+      var pTagCount = $('article .article__body p').length;
+
+      // Loop over each percentage to calculate paragraph position
+      adInsertPercents.forEach(function (percent, index) {
+        // Convert percentage to paragraph index (rounding to nearest integer)
+        var position = Math.round(pTagCount * percent);
+
+        // Ad block index starts from 1
+        var blockIndex = index + 1;
+
+        // Get the ad block HTML for this index
+        var blockHtml = $(`.ad-block-parent-wrapper .ad-block-child-wrapper-${blockIndex}`).html();
+
+        // Insert the ad block after the calculated paragraph if position is valid
+        if (blockHtml && pTagCount > position && position > 0) {
+          $(`article .article__body p:eq(${position - 1})`).after(blockHtml);
+        }
+      });
+
+      console.log('Total paragraphs:', pTagCount);
+      console.log('Ad insert percentages:', adInsertPercents);
+    });
+  </script>
+-->
+<!--
+  -----------------------------------------------------------
+                       Start Same Place Add
+  -----------------------------------------------------------
+-->
+<script>
+  $(document).ready(function () {
+    const adBlocks = $('.ad-block-parent-wrapper .ad-block-child-wrapper');
+    const totalBlocks = adBlocks.length;
+    const pTagCount = $('article .article__body p').length;
+
+    const position1 = Math.floor(pTagCount * 0.33);
+    const position2 = Math.floor(pTagCount * 0.70);
+
+    if (totalBlocks >= 2 && pTagCount > 4) {
+      // Collect unique HTML blocks to filter duplicates
+      let uniqueBlocks = [];
+      let blockMap = new Map();
+
+      adBlocks.each(function (i) {
+        const html = $(this).html().trim();
+        if (!blockMap.has(html)) {
+          blockMap.set(html, i); // Save index
+          uniqueBlocks.push({ html, index: i });
+        }
+      });
+
+      // Debug log
+      console.log("✅ Total ad blocks:", totalBlocks);
+      console.log("🧠 Unique ad blocks found:", uniqueBlocks.length);
+      console.log("my Total : ", totalBlocks);
+
+      if (uniqueBlocks.length >= 2) {
+        // Shuffle the unique list
+        uniqueBlocks.sort(() => 0.5 - Math.random());
+
+        const firstAd = $(adBlocks[uniqueBlocks[0].index]).clone(true, true);
+        const secondAd = $(adBlocks[uniqueBlocks[1].index]).clone(true, true);
+
+        $('article .article__body p').eq(position1).after(firstAd);
+        $('article .article__body p').eq(position2).after(secondAd);
+
+        console.log(`✅ Ad ${uniqueBlocks[0].index + 1} inserted at 33%`);
+        console.log(`✅ Ad ${uniqueBlocks[1].index + 1} inserted at 70%`);
+      } else {
+        console.warn("⚠️ All ad blocks have identical content. Please upload different images/links.");
+      }
+    } else {
+      console.warn("⚠️ Not enough paragraphs or ad blocks.");
+    }
+  });
+</script>
+
+<!--
+  -----------------------------------------------------------
+                       End Same Place Add
+  -----------------------------------------------------------
+-->
+<!--
+  -----------------------------------------------------------
+                       Start different Place Add
+  -----------------------------------------------------------
+-->
+<!--
+  <script>
+    $(document).ready(function () {
+      // 1. Collect all hidden ad blocks
+      var adBlocks = $('.ad-block-parent-wrapper .ad-block-child-wrapper');
+      var totalBlocks = adBlocks.length;
+
+      // 2. Count total paragraphs inside the article
+      var pTagCount = $('article .article__body p').length;
+
+      // 3. Calculate 40% position
+      var insertIndex = Math.floor(pTagCount * 0.4);
+
+      // 4. Validate and proceed
+      if (totalBlocks >= 2 && insertIndex < pTagCount) {
+        // 5. Select two different ad blocks
+        var firstIndex = Math.floor(Math.random() * totalBlocks);
+        var secondIndex;
+        do {
+          secondIndex = Math.floor(Math.random() * totalBlocks);
+        } while (secondIndex === firstIndex);
+
+        var firstAd = adBlocks.eq(firstIndex).clone();
+        var secondAd = adBlocks.eq(secondIndex).clone();
+
+        // 6. Insert both after the same paragraph (40% position)
+        var targetParagraph = $('article .article__body p').eq(insertIndex);
+        targetParagraph.after(secondAd); // insert second first (to appear below)
+        targetParagraph.after(firstAd);  // then insert first (so it appears on top)
+
+        console.log('✅ Inserted ads', firstIndex + 1, 'and', secondIndex + 1, 'at paragraph', insertIndex + 1);
+      } else {
+        console.warn('⚠️ Not enough ad blocks or content to insert.');
+      }
+    });
+  </script>
+-->
+
+<!--
+  -----------------------------------------------------------
+                       End different Place Add
+  -----------------------------------------------------------
+-->
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "articleBody": {{ article.content | strip_html | json }},
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": {{ shop.url | append: article.url | json }}
+    },
+    "headline": {{ article.title | json }},
+    {% if article.excerpt != blank %}
+      "description": {{ article.excerpt | strip_html | json }},
+    {% endif %}
+    {% if article.image %}
+      {% assign image_size = article.image.width | append: 'x' %}
+      "image": [
+        {{ article | img_url: image_size | prepend: "https:" | json }}
+      ],
+    {% endif %}
+    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+    "dateModified": {{ article.updated_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+    "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+    "author": {
+      "@type": "Person",
+      "name": {{ article.author | json }}
+    },
+    "publisher": {
+      "@type": "Organization",
+      {% if page_image %}
+        {% assign image_size = page_image.width | append: 'x' %}
+        "logo": {
+          "@type": "ImageObject",
+          "height": {{ page_image.height | json }},
+          "url": {{ page_image | img_url: image_size | prepend: "https:" | json }},
+          "width": {{ page_image.width | json }}
+        },
+      {% endif %}
+      "name": {{ shop.name | json }}
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.article-template.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "blog_show_image",
+      "label": "t:sections.article-template.settings.blog_show_image.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_tags",
+      "label": "t:sections.article-template.settings.blog_show_tags.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_date",
+      "label": "t:sections.article-template.settings.blog_show_date.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_comments",
+      "label": "t:sections.article-template.settings.blog_show_comments.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_author",
+      "label": "t:sections.article-template.settings.blog_show_author.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "social_sharing_blog",
+      "label": "t:sections.article-template.settings.social_sharing_blog.label",
+      "default": true
+    },
+    {
+      "id" : "collection",
+      "type" : "collection",
+      "label" : "Latest watches collection"
+    }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "name": "Ad Block",
+      "type": "slide",
+      "settings": [
+         {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Default Image"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "careers_image",
+          "label": "Careers Image"
+        },
+         {
+          "type": "url",
+          "id": "career_button_link",
+          "label": "Careers Button Link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

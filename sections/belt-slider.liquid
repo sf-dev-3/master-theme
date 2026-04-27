@@ -1,0 +1,339 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+<style>
+    .swiper-wrapper {
+        cursor: e-resize;
+    }
+    img{
+        max-width: 100%;
+    }
+    .swiper-wrapper .swiper-slide{
+        text-align: center;
+        padding: 10px 0;
+    }
+    .watch-slider{
+        padding: 50px 0;
+    }
+    .belt-slider-section .container{
+        max-width: 1600px;
+    }
+    .watch-slider.belt-slider-section .swiper {
+        background-color: #F9F9F9;
+    }
+    .container{
+        max-width: 1400px;
+        padding: 0 15px;
+        display: block;
+        margin: 0 auto;
+        width: 100%;
+    }
+    .watch-slider .swiper .swiper-pagination {
+        position: absolute;
+        left: 20px;
+        bottom: 20px;
+        width: auto;
+    }
+    .watch-product{
+        display: none;
+    }
+    .watch-slider .swiper-slide-active .watch-product{
+        display: block;
+    }
+    .watch-slider .swiper .belt-image {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        bottom: 0;
+        -moz-transform: translateX(-50%) translateY(-50%);
+        -webkit-transform: translateX(-50%) translateY(-50%);
+        -o-transform: translateX(-50%) translateY(-50%);
+        -ms-transform: translateX(-50%) translateY(-50%);
+        transform: translateX(-50%) translateY(-50%);
+        height: 510px;
+    }
+    .watch-slider .swiper .belt-image img {
+        height: 100%;
+        object-fit: contain;
+    }
+    .watch-slider .swiper-button-prev,
+    .watch-slider .swiper-button-next{
+        width: 35px;
+        height: 35px;
+        background-color: #fff;
+        border-radius: 50%;
+    }
+    .watch-slider .swiper-button-prev svg,
+    .watch-slider .swiper-button-next svg{
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+        margin-left: 3px;
+    }
+    .watch-slider .swiper-button-prev {
+        transform: rotate(180deg);
+    }
+    .watch-slider .container img.dial-image {
+        max-width: 15.4%;
+        margin: 0 auto;
+        display: block;
+        position: absolute;
+        left: 0;
+        right: 0;
+        z-index: 2;
+        top: 19px;
+    }
+    .watch-slider .swiper-slide .buy-now-button {
+        margin: 20px 0 0;
+    }
+    .watch-slider .swiper-slide .buy-now-button a {
+        display: inline-block;
+        padding: 15px 30px;
+        background-color: #333;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+    }
+    .watch-slider .belt-slider .swiper-slide img {
+        max-width: 88% !important;
+        margin: 0 auto;
+    }
+    .watch-slider .section-title{
+        margin: 0 0 50px;
+    }
+    .watch-slider .section-title h2{
+        font-size: 27px;
+        font-family: Futura;
+        margin: 0 0 30px;
+        text-align: center;
+    }
+    .watch-slider .section-title p{
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+        padding: 0 15px;
+    }
+    .watch-slider.belt-slider-section .swiper-slide .product-img {
+        position: relative;
+        margin-right: 3px;
+    }
+    .watch-slider.belt-slider-section .swiper-slide .product-img img.dial-image {
+        top: -27px;
+        z-index: 1;
+        right: -11px;
+        max-width: 93%;
+        opacity: 0;
+    }
+    .watch-slider.belt-slider-section .swiper-slide.swiper-slide-active .product-img img.dial-image{
+        opacity: 1;
+    }
+    .watch-slider .swiper-wrapper .swiper-slide .product-img img.round-belt {
+        display: block;
+        max-width: 70%;
+        margin: 0 auto;
+    }
+    .watch-slider .swiper-wrapper .swiper-slide.swiper-slide-active .product-img img.round-belt {
+        display: none;
+    }
+    .watch-slider .swiper-wrapper .swiper-slide .product-img img.simple-belt {
+        display: none;
+    }
+    .watch-slider .swiper-wrapper .swiper-slide.swiper-slide-active .product-img img.simple-belt {
+        display: block;
+    }
+    .belt-slider-section .swiper:after {
+        content: '';
+    }
+    .belt-slider-section .swiper:after,.belt-slider-section .swiper:before {
+        content: '';
+        height: 90%;
+        width: 2px;
+        background-color: #f2f2f2;
+        position: absolute;
+        top: calc(100% - 95%);
+    }
+    .belt-slider-section .swiper:before {
+        left: calc(50% - 139px);
+    }
+    .belt-slider-section .swiper:after {
+        right: calc(50% - 139px);
+    }
+    .belt-slider-section .watch-product-section{
+        padding: 20px 0 0;
+    }
+    @media screen and (max-width: 1700px){
+        .watch-slider .container img.dial-image{
+            max-width: 13.5%;
+            top: 20px !important;
+        }
+        .watch-slider.belt-slider-section .swiper-slide .product-img{
+            margin-top: -11px;
+            margin-right: 3px;
+        }
+    }
+    @media screen and (max-width: 1200px){
+        .watch-slider.belt-slider-section .swiper-slide .product-img img.dial-image{
+            top: -30px;
+            right: -15px;
+        }
+        .belt-slider-section .swiper:before {
+            left: calc(50% - 110px);
+        }
+        .belt-slider-section .swiper:after{
+            right: calc(50% - 110px);
+        }
+    }
+    @media screen and (max-width: 991px){
+        .watch-slider .container img.dial-image{
+            max-width: 25%;
+        }
+        .watch-slider.belt-slider-section .swiper-slide .product-img img.dial-image {
+            top: -20px;
+            right: -9px;
+        }
+        .watch-slider .swiper-wrapper .swiper-slide .product-img img.round-belt{
+            max-width: 100%;
+        }
+        .watch-slider.belt-slider-section .swiper-slide .product-img{
+            margin-right: 3px;
+        }
+    }
+    @media screen and (max-width: 767px){
+        .watch-slider .container img.dial-image{
+            max-width: 39.2%;
+        }
+        .watch-slider.belt-slider-section .swiper-slide .product-img{
+            margin-right: 2px;
+        }
+        .belt-slider-section .swiper:before {
+            left: calc(50% - 100px);
+        }
+        .belt-slider-section .swiper:after{
+            right: calc(50% - 110px);
+        }
+        .watch-slider .container img.dial-image{
+            top: 11px;
+        }
+    }
+    @media screen and (max-width: 420px){
+        .watch-slider .swiper-slide .buy-now-button a{
+            padding: 10px 20px;
+        }
+    }
+</style>
+
+{% if product.metafields.custom.customize_slider_dial_image !=blank %}
+<div class="watch-slider belt-slider-section">
+  <div class="section-title">
+      <h2>{{ section.settings.section_title }}</h2>
+      <p>{{ section.settings.section_details }}</p>
+  </div>
+  <div class="container">
+    <div class="swiper belt-slider">
+        <img class="dial-image" src="{{ product.metafields.custom.customize_slider_dial_image | image_url }}">
+        <div class="swiper-wrapper">
+            {% assign array_of_badges = product.metafields.custom.dial_slider_belt_images.value %}
+            {% assign product_title = product.metafields.custom.dial_product_name_list.value %}
+            {% assign round_belt = product.metafields.custom.round_belt_images.value %}
+
+            {% if array_of_badges %}
+                {% for product_badge in array_of_badges %}
+                  <div class="swiper-slide" title="{{ product_badge.alt }}">
+                        <div class="product-img">
+                            <img class="simple-belt" src="{{ product_badge | image_url }}" width="auto" height="auto">
+                            {% assign loop_index_new = forloop.index %}
+                            {% assign loop_final = loop_index_new | minus: 1 %}
+                            {% for round_belt_imge in round_belt %}
+                              {% if forloop.index == loop_index_new %}
+                                <img class="round-belt" src="{{ round_belt_imge | image_url }}" width="auto" height="auto">
+                              {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div class="watch-product-section">
+                            <div class="watch-product">
+                                <a href="{{ all_products[product_badge.alt].url }}" title="">
+                                    {% assign loop_index = forloop.index %}
+                                    {% assign loop_index_final = loop_index | minus: 1 %}
+                                    {{ product_title[loop_index_final] }}
+                                </a>
+                            </div>
+                        </div>
+                        <div class="buy-now-button">
+                            <a href="{{ all_products[product_badge.alt].url }}" title="">
+                                Buy Now
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            {% comment %}{% for block in section.blocks %}
+                <div class="swiper-slide">
+                    <div class="product-img">
+                        <img src="{{ block.settings.product_img | image_url }}" width="auto" height="auto">
+                    </div>
+                    <div class="watch-product-section">
+                        <div class="watch-product">
+                            <a href="{{ all_products[block.settings.product_slider].url }}" title="">
+                                {{ all_products[block.settings.product_slider].title }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}{% endcomment %}
+        </div>
+        <div class="swiper-button-next"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M 7.75 1.34375 L 6.25 2.65625 L 14.65625 12 L 6.25 21.34375 L 7.75 22.65625 L 16.75 12.65625 L 17.34375 12 L 16.75 11.34375 Z"></path></svg></div>
+        <div class="swiper-button-prev"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M 7.75 1.34375 L 6.25 2.65625 L 14.65625 12 L 6.25 21.34375 L 7.75 22.65625 L 16.75 12.65625 L 17.34375 12 L 16.75 11.34375 Z"></path></svg></div>
+        <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Belt Slider",
+    "settings": [
+        {
+            "id" : "section_title",
+            "type" : "text",
+            "label" : "Section Title"
+        },
+        {
+            "id" : "section_details",
+            "type" : "text",
+            "label" : "Section Details"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Belt Slider",
+            "category": "Image"
+        }
+    ]
+  }
+{% endschema %}
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper(".belt-slider", {
+      slidesPerView: 2,
+      spaceBetween: 30,
+      centeredSlides: true,
+      pagination: {
+          el: ".swiper-pagination",
+          type: "fraction",
+      },
+      navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+      },
+      breakpoints: {
+          768: {
+              slidesPerView: 3,
+              spaceBetween: 40,
+          },
+          1024: {
+              slidesPerView: 5,
+              spaceBetween: 50,
+          },
+      }
+  });
+</script>

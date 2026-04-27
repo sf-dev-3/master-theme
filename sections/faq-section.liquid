@@ -1,0 +1,517 @@
+<style>
+.faq-search-bar form input {
+    width: 100%;
+}
+  .faq-search-bar .site-header__search-input{
+    opacity: 1;
+  }
+.faq-button a.btn:hover {
+    padding-right: 75px !important;
+}
+.faq-search-bar {
+    padding: 30px 0 0;
+}
+.faq-search-bar div#HeaderSearchForms {
+    border: 1px solid #000;
+    border-radius: 5px;
+}
+.faq-search-bar div#HeaderSearchForms .site-header__search-btn {
+    display: flex;
+    align-items: center;
+}
+.mobile-view-select select {
+    width: 100%;
+    border: 1px solid #d0d0d0;
+    background-color: white;
+    border-radius: 2px;
+    height: 40px;
+    padding: 0 8px;
+    position: relative;
+    z-index: 2000;
+}
+.mobile-view-select {
+    width: 100%;
+}
+  @media screen and (min-width: 590px){
+      .faq-search-bar div#HeaderSearchForms{
+          width: 75%;
+          margin: 0 auto;
+      }
+  }
+  @media screen and (min-width: 768px){
+      .mobile-view-select{
+          display: none;
+      }
+  }
+  @media screen and (max-width:767px){
+    .tabs ul{
+      display:none;
+    }
+  }
+</style>
+
+<div class="faq-search-bar">
+    <div class="page-width">
+        <div  id="HeaderSearchForms" class="site-header__search-form" role="search">
+          <input type="hidden" name="type" value="{{ settings.search_type }}">
+          <input type="hidden" name="options[prefix]" value="last">
+          <button type="submit" class="text-link site-header__search-btn">
+            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-search" viewBox="0 0 64 64"><path d="M47.16 28.58A18.58 18.58 0 1 1 28.58 10a18.58 18.58 0 0 1 18.58 18.58zM54 54L41.94 42"/></svg>
+            <span class="icon__fallback-text">{{ 'general.search.submit' | t }}</span>
+          </button>
+          <input type="search" name="q" value="{{ search.terms | escape | replace: '*', '' }}" placeholder="Search Your Query" class="site-header__search-input" aria-label="{{ 'general.search.placeholder' | t }}">
+        </div>
+        <div id="PredictiveWrappers" class="predictive-results hide">
+          <div class="page-width">
+            <div id="PredictiveResultss" class="predictive-result__layout"></div>
+            <div class="text-center predictive-results__footer">
+              <button type="button" class="btn" data-predictive-search-button>
+                <small>
+                  {{ 'general.search.view_more' | t }}
+                </small>
+              </button>
+            </div>
+          </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-width page-content">
+    <div class="grid">
+        <div class="grid__item medium-up--three-quarters medium-up--push-one-eighth">
+            <div class="tabs">
+                <ul>
+                  <li class="tab active" data-target="tab6">Watches & Offers</li>
+                  <li class="tab" data-target="tab1">Ordering & Shipping</li>
+                    <li class="tab" data-target="tab2">Returns & Replacement</li>
+                    <li class="tab" data-target="tab3">Repairs & Warranty</li>
+                  <li class="tab" data-target="tab8">My Account</li>
+                    <li class="tab" data-target="tab4">Payments</li>
+                    <li class="tab" data-target="tab5">Customer Service</li>
+                  <li class="tab" data-target="tab7">Sylvi Brand Inquiries</li>
+
+                </ul>
+                <div class="mobile-view-select">
+                    <select>
+                      <option class="select-value" value="tab6">Watches & Offers</option>
+                      <option class="select-value" value="tab1">Ordering & Shipping</option>
+                      <option class="select-value" value="tab2">Returns & Replacement</option>
+                      <option class="select-value" value="tab3">Repairs & Warranty</option>
+                      <option class="select-value" value="tab8">My Account</option>
+                      <option class="select-value" value="tab4">Payments</option>
+                      <option class="select-value" value="tab5">Customer Service</option>
+                      <option class="select-value" value="tab7">Sylvi Brand Inquiries</option>
+
+                    </select>
+                </div>
+                <div class="right-tabs">
+                    {%- for block in section.blocks -%}
+                        {%- case block.type -%}
+                            {%- when 'ordering_shipping' -%}
+                                <div data-id="tab1" class="tab-content">
+                                    <div class="accordion">
+                                        <button class="accordion-header collapsible-trigger" type="button">
+                                            <span class="collapsible-trigger__icon" role="presentation">
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 20 20"><path fill="#444" d="M17.409 8.929h-6.695V2.258c0-.566-.506-1.029-1.071-1.029s-1.071.463-1.071 1.029v6.671H1.967C1.401 8.929.938 9.435.938 10s.463 1.071 1.029 1.071h6.605V17.7c0 .566.506 1.029 1.071 1.029s1.071-.463 1.071-1.029v-6.629h6.695c.566 0 1.029-.506 1.029-1.071s-.463-1.071-1.029-1.071z"></path></svg>
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 20 20"><path fill="#444" d="M17.543 11.029H2.1A1.032 1.032 0 0 1 1.071 10c0-.566.463-1.029 1.029-1.029h15.443c.566 0 1.029.463 1.029 1.029 0 .566-.463 1.029-1.029 1.029z"></path></svg>
+                                            </span>
+                                            {{ block.settings.accordion_title_1 }}
+                                        </button>
+                                        <div class="accordion-panel">
+                                            {{ block.settings.accordion_text_1 }}
+                                        </div>
+                                    </div>
+                                </div>
+                            {%- when 'return_exchange' -%}
+                                <div data-id="tab2" class="tab-content">
+                                    <div class="accordion">
+                                        <button class="accordion-header collapsible-trigger" type="button">
+                                            <span class="collapsible-trigger__icon" role="presentation">
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 20 20"><path fill="#444" d="M17.409 8.929h-6.695V2.258c0-.566-.506-1.029-1.071-1.029s-1.071.463-1.071 1.029v6.671H1.967C1.401 8.929.938 9.435.938 10s.463 1.071 1.029 1.071h6.605V17.7c0 .566.506 1.029 1.071 1.029s1.071-.463 1.071-1.029v-6.629h6.695c.566 0 1.029-.506 1.029-1.071s-.463-1.071-1.029-1.071z"></path></svg>
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 20 20"><path fill="#444" d="M17.543 11.029H2.1A1.032 1.032 0 0 1 1.071 10c0-.566.463-1.029 1.029-1.029h15.443c.566 0 1.029.463 1.029 1.029 0 .566-.463 1.029-1.029 1.029z"></path></svg>
+                                            </span>
+                                            {{ block.settings.accordion_title_2 }}
+                                        </button>
+                                        <div class="accordion-panel">
+                                            {{ block.settings.accordion_text_2 }}
+                                        </div>
+                                    </div>
+                                </div>
+                            {%- when 'repair_warranty' -%}
+                                <div data-id="tab3" class="tab-content">
+                                    <div class="accordion">
+                                        <button class="accordion-header" type="button">
+                                            <span class="collapsible-trigger__icon" role="presentation">
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 20 20"><path fill="#444" d="M17.409 8.929h-6.695V2.258c0-.566-.506-1.029-1.071-1.029s-1.071.463-1.071 1.029v6.671H1.967C1.401 8.929.938 9.435.938 10s.463 1.071 1.029 1.071h6.605V17.7c0 .566.506 1.029 1.071 1.029s1.071-.463 1.071-1.029v-6.629h6.695c.566 0 1.029-.506 1.029-1.071s-.463-1.071-1.029-1.071z"></path></svg>
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 20 20"><path fill="#444" d="M17.543 11.029H2.1A1.032 1.032 0 0 1 1.071 10c0-.566.463-1.029 1.029-1.029h15.443c.566 0 1.029.463 1.029 1.029 0 .566-.463 1.029-1.029 1.029z"></path></svg>
+                                            </span>
+                                            {{ block.settings.accordion_title_3 }}
+                                        </button>
+                                        <div class="accordion-panel">
+                                            {{ block.settings.accordion_text_3 }}
+                                        </div>
+                                    </div>
+                                </div>
+                            {%- when 'payments' -%}
+                                <div data-id="tab4" class="tab-content">
+                                    <div class="accordion">
+                                        <button class="accordion-header" type="button">
+                                            <span class="collapsible-trigger__icon" role="presentation">
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 20 20"><path fill="#444" d="M17.409 8.929h-6.695V2.258c0-.566-.506-1.029-1.071-1.029s-1.071.463-1.071 1.029v6.671H1.967C1.401 8.929.938 9.435.938 10s.463 1.071 1.029 1.071h6.605V17.7c0 .566.506 1.029 1.071 1.029s1.071-.463 1.071-1.029v-6.629h6.695c.566 0 1.029-.506 1.029-1.071s-.463-1.071-1.029-1.071z"></path></svg>
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 20 20"><path fill="#444" d="M17.543 11.029H2.1A1.032 1.032 0 0 1 1.071 10c0-.566.463-1.029 1.029-1.029h15.443c.566 0 1.029.463 1.029 1.029 0 .566-.463 1.029-1.029 1.029z"></path></svg>
+                                            </span>
+                                            {{ block.settings.accordion_title_4 }}
+                                        </button>
+                                        <div class="accordion-panel">
+                                            {{ block.settings.accordion_text_4 }}
+                                        </div>
+                                    </div>
+                                </div>
+                            {%- when 'customer_service' -%}
+                                <div data-id="tab5" class="tab-content">
+                                    <div class="accordion">
+                                        <button class="accordion-header" type="button">
+                                            <span class="collapsible-trigger__icon" role="presentation">
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 20 20"><path fill="#444" d="M17.409 8.929h-6.695V2.258c0-.566-.506-1.029-1.071-1.029s-1.071.463-1.071 1.029v6.671H1.967C1.401 8.929.938 9.435.938 10s.463 1.071 1.029 1.071h6.605V17.7c0 .566.506 1.029 1.071 1.029s1.071-.463 1.071-1.029v-6.629h6.695c.566 0 1.029-.506 1.029-1.071s-.463-1.071-1.029-1.071z"></path></svg>
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 20 20"><path fill="#444" d="M17.543 11.029H2.1A1.032 1.032 0 0 1 1.071 10c0-.566.463-1.029 1.029-1.029h15.443c.566 0 1.029.463 1.029 1.029 0 .566-.463 1.029-1.029 1.029z"></path></svg>
+                                            </span>
+                                            {{ block.settings.accordion_title_5 }}
+                                        </button>
+                                        <div class="accordion-panel">
+                                            {{ block.settings.accordion_text_5 }}
+                                        </div>
+                                    </div>
+                                </div>
+                             {%- when 'watch_offers' -%}
+                                <div data-id="tab6" class="tab-content active">
+                                    <div class="accordion">
+                                        <button class="accordion-header" type="button">
+                                            <span class="collapsible-trigger__icon" role="presentation">
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 20 20"><path fill="#444" d="M17.409 8.929h-6.695V2.258c0-.566-.506-1.029-1.071-1.029s-1.071.463-1.071 1.029v6.671H1.967C1.401 8.929.938 9.435.938 10s.463 1.071 1.029 1.071h6.605V17.7c0 .566.506 1.029 1.071 1.029s1.071-.463 1.071-1.029v-6.629h6.695c.566 0 1.029-.506 1.029-1.071s-.463-1.071-1.029-1.071z"></path></svg>
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 20 20"><path fill="#444" d="M17.543 11.029H2.1A1.032 1.032 0 0 1 1.071 10c0-.566.463-1.029 1.029-1.029h15.443c.566 0 1.029.463 1.029 1.029 0 .566-.463 1.029-1.029 1.029z"></path></svg>
+                                            </span>
+                                            {{ block.settings.accordion_title_6 }}
+                                        </button>
+                                        <div class="accordion-panel">
+                                            {{ block.settings.accordion_text_6 }}
+                                        </div>
+                                    </div>
+                                </div>
+                            {%- when 'others' -%}
+                                <div data-id="tab7" class="tab-content">
+                                    <div class="accordion">
+                                        <button class="accordion-header" type="button">
+                                            <span class="collapsible-trigger__icon" role="presentation">
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 20 20"><path fill="#444" d="M17.409 8.929h-6.695V2.258c0-.566-.506-1.029-1.071-1.029s-1.071.463-1.071 1.029v6.671H1.967C1.401 8.929.938 9.435.938 10s.463 1.071 1.029 1.071h6.605V17.7c0 .566.506 1.029 1.071 1.029s1.071-.463 1.071-1.029v-6.629h6.695c.566 0 1.029-.506 1.029-1.071s-.463-1.071-1.029-1.071z"></path></svg>
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 20 20"><path fill="#444" d="M17.543 11.029H2.1A1.032 1.032 0 0 1 1.071 10c0-.566.463-1.029 1.029-1.029h15.443c.566 0 1.029.463 1.029 1.029 0 .566-.463 1.029-1.029 1.029z"></path></svg>
+                                            </span>
+                                            {{ block.settings.accordion_title_7 }}
+                                        </button>
+                                        <div class="accordion-panel">
+                                            {{ block.settings.accordion_text_7 }}
+                                        </div>
+                                    </div>
+                                </div>
+                          {%- when 'my_account' -%}
+                                <div data-id="tab8" class="tab-content">
+                                    <div class="accordion">
+                                        <button class="accordion-header" type="button">
+                                            <span class="collapsible-trigger__icon" role="presentation">
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 20 20"><path fill="#444" d="M17.409 8.929h-6.695V2.258c0-.566-.506-1.029-1.071-1.029s-1.071.463-1.071 1.029v6.671H1.967C1.401 8.929.938 9.435.938 10s.463 1.071 1.029 1.071h6.605V17.7c0 .566.506 1.029 1.071 1.029s1.071-.463 1.071-1.029v-6.629h6.695c.566 0 1.029-.506 1.029-1.071s-.463-1.071-1.029-1.071z"></path></svg>
+                                                <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 20 20"><path fill="#444" d="M17.543 11.029H2.1A1.032 1.032 0 0 1 1.071 10c0-.566.463-1.029 1.029-1.029h15.443c.566 0 1.029.463 1.029 1.029 0 .566-.463 1.029-1.029 1.029z"></path></svg>
+                                            </span>
+                                            {{ block.settings.accordion_title_8 }}
+                                        </button>
+                                        <div class="accordion-panel">
+                                            {{ block.settings.accordion_text_8 }}
+                                        </div>
+                                    </div>
+                                </div>
+                        {%- endcase -%}
+                    {%- endfor -%}
+                </div>
+            </div>
+          <div class="faq-button">
+            <a href="{{ section.settings.button_link }}" class="btn">{{ section.settings.button_text }}</a>
+          </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .accordion {
+        width: 100%;
+    }
+    .accordion-header {
+        cursor: pointer;
+        transition: 0.4s;
+        width:100%;
+    }
+    .accordion-panel {
+        padding-bottom: 0;
+/*         max-height: 0; */
+        overflow: hidden;
+        display: none;
+        transition: max-height 0.2s ease-out;
+    }
+    .tabs {
+        width: 100%;
+        display: flex;
+        gap: 30px;
+    }
+    .tabs ul {
+        margin: 0;
+        padding: 0;
+        width: 30%;
+    }
+    .tabs ul li.tab {
+        width: 100%;
+        margin: 0;
+    }
+    .tab {
+        display: inline-block;
+        padding: 10px;
+        cursor: pointer;
+    }
+    .accordion button.accordion-header span.collapsible-trigger__icon {
+        left: 0;
+    }
+    .accordion button.accordion-header {
+        display: flex;
+        align-items: center;
+        font-weight: 700;
+        font-family: Futura,sans-serif;
+        letter-spacing: .025em;
+        line-height: 1.4;
+        font-size: 14px;
+        padding: 11px 0 11px 20px;
+        position: relative;
+        text-align: left;
+    }
+    .accordion button.accordion-header.active span.collapsible-trigger__icon .icon.icon-plus, svg.icon.icon-minus{
+        display:none;
+    }
+    .accordion button.accordion-header.active span.collapsible-trigger__icon .icon.icon-minus{
+        display:block;
+    }
+    .tab.active {
+        background-color: #ccc;
+    }
+    .tab-content {
+        display: none;
+    }
+    .tab-content.active {
+        display: block;
+    }
+    .right-tabs {
+        width: 70%;
+        display: inline-block;
+    }
+    .tabs {
+        width: 100%;
+        display: flex;
+        gap: 30px;
+    }
+    .grid__item .faq-button {
+        width: 100%;
+        text-align: center;
+        padding: 50px 0 0;
+    }
+    @media screen and (max-width: 767px){
+        .right-tabs,.tabs ul{
+            width: 100%;
+        }
+        .tabs{
+            flex-wrap: wrap;
+        }
+    }
+
+</style>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script>
+$( document ).ready(function() {
+
+    const fAQTabing = (targate,this_) =>{
+      this_ && $(this_).addClass("active").siblings().removeClass("active");
+      $(".tab-content").removeClass("active");
+      $("div[data-id='"+targate+"']").addClass("active");
+    }
+
+    $(document).on("click",".tab",function(e){
+      let targate = $(this).data("target");
+      fAQTabing(targate,this)
+    });
+
+    $(document).on("change",".mobile-view-select select",function(e){
+      let targate = $(this).val();
+      fAQTabing(targate);
+    });
+
+    $(document).on("click",".tab-content button",function(){
+      $(this).toggleClass("active").parents(".tab-content").siblings().find("button").removeClass("active");
+      $(this).next().slideToggle(200).parents(".tab-content").siblings().find(".accordion-panel").slideUp(200);
+    });
+
+    $(".faq-search-bar .site-header__search-input").on("keyup", function() {
+      $(".right-tabs .tab-content").addClass("active")
+      var value = $(this).val().toLowerCase();
+      $(".right-tabs .accordion button").filter(function() {
+        $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+      });
+      if(value == ""){
+        let targe_t = $(".tab.active").data("target");
+        $(".tab-content").removeClass("active");
+        $("div[data-id='"+targe_t+"']").addClass("active");
+      }
+    });
+
+});
+</script>
+{% schema %}
+  {
+    "name": "Faq List",
+    "settings": [
+      {
+        "id" : "button_text",
+        "type" : "text",
+        "label" : "Button Text"
+      },
+      {
+        "id" : "button_link",
+        "type" : "url",
+        "label" : "Button Link"
+      }
+    ],
+  "blocks": [
+    {
+      "type": "ordering_shipping",
+      "name": "Ordering & Shipping",
+      "settings": [
+        {
+          "type": "text",
+          "id": "accordion_title_1",
+          "label": "Ordering & Shipping Title"
+        },
+        {
+          "type": "richtext",
+          "id": "accordion_text_1",
+          "label": "Ordering & Shipping Content"
+        }
+      ]
+    },
+    {
+      "type": "return_exchange",
+      "name": "Returns & Replacement",
+      "settings": [
+        {
+          "type": "text",
+          "id": "accordion_title_2",
+          "label": "Returns & Replacement Title"
+        },
+        {
+          "type": "richtext",
+          "id": "accordion_text_2",
+          "label": "Returns & Replacement Content"
+        }
+      ]
+    },
+    {
+      "type": "repair_warranty",
+      "name": "Repairs & Warranty",
+      "settings": [
+        {
+          "type": "text",
+          "id": "accordion_title_3",
+          "label": "Repairs & Warranty Title"
+        },
+        {
+          "type": "richtext",
+          "id": "accordion_text_3",
+          "label": "Repairs & Warranty Content"
+        }
+      ]
+    },
+    {
+      "type": "payments",
+      "name": "Payments",
+      "settings": [
+        {
+          "type": "text",
+          "id": "accordion_title_4",
+          "label": "Payments Title"
+        },
+        {
+          "type": "richtext",
+          "id": "accordion_text_4",
+          "label": "Payments Content"
+        }
+      ]
+    },
+    {
+      "type": "customer_service",
+      "name": "Customer Service",
+      "settings": [
+        {
+          "type": "text",
+          "id": "accordion_title_5",
+          "label": "Customer Service Title"
+        },
+        {
+          "type": "richtext",
+          "id": "accordion_text_5",
+          "label": "Customer Service Content"
+        }
+      ]
+    },
+    {
+      "type": "watch_offers",
+      "name": "Watches & Offers",
+      "settings": [
+        {
+          "type": "text",
+          "id": "accordion_title_6",
+          "label": "Watches & Offers Title"
+        },
+        {
+          "type": "richtext",
+          "id": "accordion_text_6",
+          "label": "Watches & Offers Content"
+        }
+      ]
+    },
+    {
+      "type": "others",
+      "name": "Sylvi Brand Inquiries",
+      "settings": [
+        {
+          "type": "text",
+          "id": "accordion_title_7",
+          "label": "Sylvi Brand Inquiries Title"
+        },
+        {
+          "type": "richtext",
+          "id": "accordion_text_7",
+          "label": "Sylvi Brand Inquiries Content"
+        }
+      ]
+    },
+    {
+      "type": "my_account",
+      "name": "My Account",
+      "settings": [
+        {
+          "type": "text",
+          "id": "accordion_title_8",
+          "label": "My Account Title"
+        },
+        {
+          "type": "richtext",
+          "id": "accordion_text_8",
+          "label": "My Account Content"
+        }
+      ]
+    }
+  ]
+  }
+{% endschema %}

@@ -1,0 +1,146 @@
+{% style %}
+  .pt_main_cont{
+    width: 100%;
+    background-color:{{ section.settings.bg_color }};
+    margin: 50px 0;
+  }
+  .pt_container {
+  margin: 0 auto;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.pt_item {
+  display: flex;
+  background-color: {{ section.settings.pt_in_bg_color }};
+  border-radius: 10px;
+}
+
+.pt_in_container {
+  display: grid;
+  grid-template-columns: 30% 70%;
+}
+
+.pt_in_item {
+  padding: 20px;
+}
+
+.pt_in_item:nth-child(1) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+}
+
+.pt_in_item img {
+  max-width: 100%;
+}
+
+.pt_in_item h3 {
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .pt_main_cont{
+    margin: 25px auto;
+  }
+  .pt_in_container {
+    grid-template-columns: 1fr;
+  }
+  .pt_container {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 0 10px;
+  }
+  .pt_in_container {
+    text-align: center;
+    padding: 20px 0;
+  }
+  .pt_in_item {
+    padding: 0 20px;
+  }
+  .pt_in_item img {
+    max-width: 100px;
+  }
+}
+
+{% endstyle %}
+<div class="pt_main_cont">
+<center><h2>{{ section.settings.pt_heading }}</h2></center>
+<div class="pt_container">
+{%- for block in section.blocks -%}
+  <div class="pt_item">
+    <div class="pt_in_container">
+      <div class="pt_in_item"><img src="{{ block.settings.pt_in_img | img_url }}" alt="{{ block.settings.pt_in_img.alt }}"/></div>
+      <div class="pt_in_item">
+        <h3>{{ block.settings.pt_in_heading }}</h3>
+        <p>{{ block.settings.pt_in_desc }}</p>
+      </div>
+    </div>
+  </div>
+{%- endfor -%}
+
+</div>
+</div>
+{%- if section.settings.divider -%}<hr class="footer_hr">{%- endif -%}
+{% schema %}
+{
+  "name": "Prototype Benefits",
+  "settings": [
+    {
+      "type": "text",
+      "label" : "Title",
+      "id": "pt_heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Divider",
+      "default": false
+      },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Outer Background Color",
+      "default": "#d2d2d2"
+      },
+    {
+      "type": "color",
+      "label" : "Inner Background Color",
+      "id": "pt_in_bg_color",
+      "default": "#fff"
+      },
+
+  ],
+  "blocks": [
+    {
+      "name": "Benefit",
+      "type" : "block",
+      "settings": [
+        {
+          "type": "text",
+          "label" : "Heading",
+          "id": "pt_in_heading"
+        },
+        {
+          "type": "text",
+          "label" : "Description",
+          "id": "pt_in_desc"
+        },
+        {
+          "type": "image_picker",
+          "label" : "Icon Image",
+          "id": "pt_in_img"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Prototype Benefits"
+    }
+  ]
+}
+{% endschema %}

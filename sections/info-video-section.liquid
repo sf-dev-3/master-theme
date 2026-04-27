@@ -1,0 +1,144 @@
+<div
+  class="page-width"
+  {% if section.settings.fullwidth %}
+    style="max-width: 100%!important;margin: 0;padding:0px"
+  {% endif %}
+>
+  {% if section.settings.video_url.type == 'youtube' %}
+    <div
+      class="video-container"
+      {% if section.settings.fullwidth %}
+        style="width: 100%;"
+      {% endif %}
+    >
+      <iframe
+        src="https://www.youtube.com/embed/{{ section.settings.video_url.id }}{% if section.settings.autoplay %}?autoplay=1&mute=1{% endif %}{% if section.settings.controller == false %}&controls=0{% endif %}{% if section.settings.loop %}&loop=1&playlist={{ section.settings.video_url.id }}{% endif %}&modestbranding=1"
+        class="youtube"
+        width="100%"
+        height="600px"
+      ></iframe>
+    </div>
+  {% elsif section.settings.video_url.type == 'vimeo' %}
+    <div class="video-container">
+      <video
+        src="https://player.vimeo.com/video/{{ section.settings.video_url.id }}{% if section.settings.autoplay %}?autoplay=1&mute=1{% endif %}{% if section.settings.loop %}&loop=1{% endif %}"
+        class="vimeo"
+        {% if section.settings.fullwidth %}
+          style="width: 100%;"
+        {% endif %}
+      ></video>
+    </div>
+  {% elsif section.settings.self_hosted_video %}
+    <div
+      class="video-container"
+      {% if section.settings.fullwidth %}
+        style="width: 100%;"
+      {% endif %}
+    >
+      {{
+        section.settings.self_hosted_video
+        | video_tag:
+          controls: section.settings.controller,
+          autoplay: section.settings.autoplay,
+          loop: section.settings.loop,
+          width: '100%'
+      }}
+    </div>
+  {% endif %}
+</div>
+{% if section.settings.fullwidth %}
+  <style>
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: {{ section.settings.video_size }}%;
+      height: 0;
+      overflow: hidden;
+    }
+    .video-container iframe,
+    .video-container video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+{% endif %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var videos = document.querySelectorAll('.youtube, .vimeo');
+    function playPauseVideos() {
+      videos.forEach(function (video) {
+        if (section.settings.autoplay) {
+          video.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+        } else {
+          video.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+        }
+      });
+    }
+    playPauseVideos();
+    document.getElementById('section_autoplay').addEventListener('change', function () {
+      section.settings.autoplay = this.checked;
+      playPauseVideos();
+    });
+  });
+</script>
+{% schema %}
+{
+  "name": "Video Section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "fullwidth",
+      "label": "Make Full Width"
+    },
+    {
+      "type": "range",
+      "id": "video_size",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Video Height",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay video",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "controller",
+      "label": "Enable Controls",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Loop Video",
+      "default": false
+    },
+    {
+      "type": "video",
+      "id": "self_hosted_video",
+      "label": "Select Video"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "accept": ["youtube", "vimeo"],
+      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+      "label": "URL",
+      "info": "Video plays on the page."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Section"
+    }
+  ]
+}
+{% endschema %}

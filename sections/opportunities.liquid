@@ -1,0 +1,89 @@
+<style>
+    .opportunities-block {
+        position: relative;
+    }
+    .opportunities-block .opportunities-text {
+        position: absolute;
+        top: 50%;
+        left: 18%;
+        transform: translate(0, -50%);
+        color: #fff;
+    }
+    .opportunities-bg-img img {
+        vertical-align: top;
+    }
+    .opportunities-block .opportunities-text h2 {
+        font-size: 24px;
+        margin: 0 0 24px;
+        text-transform: uppercase;
+    }
+    .opportunities-block .opportunities-text p {
+        font-size: 21px;
+        max-width: 560px;
+        letter-spacing: 0;
+        margin: 0;
+    }
+    @media screen and (max-width: 767px){
+        .opportunities-block .opportunities-bg-img {
+            height: 220px;
+        }
+        .opportunities-block .opportunities-bg-img img {
+            height: 100%;
+            object-fit: cover;
+            object-position: 80%;
+        }
+        .opportunities-block .opportunities-text{
+            left: 20px;
+        }
+        .opportunities-block .opportunities-text h2{
+            font-size: 16px;
+            margin: 0 0 10px;
+        }
+        .opportunities-block .opportunities-text p {
+            font-size: 14px;
+            max-width: 260px;
+        }
+    }
+</style>
+
+<section class="opportunities">
+    <div class="opportunities-block">
+        <div class="opportunities-bg-img">
+            <img src="{{ section.settings.opportunities_img | img_url: 'master' }}" alt="{{ section.settings.opportunities_img.alt }}">
+        </div>
+        <div class="opportunities-text">
+            <h2>{{section.settings.section_title}}</h2>
+            <p>{{section.settings.section_text}}</p>
+        </div>
+    </div>
+</section>
+{% schema %}
+  {
+    "name": "Opportunities",
+    "settings":
+        [
+            {
+                "type": "image_picker",
+                "id": "opportunities_img",
+                "label": "Image"
+            },
+            {
+                "type": "text",
+                "id": "section_title",
+                "label": "Title"
+            },
+            {
+                "type": "text",
+                "id": "section_text",
+                "label": "Text"
+            }
+       ],
+
+    "presets": [
+    {
+      "name": "Opportunities",
+      "category": "Text"
+    }
+  ]
+  }
+{% endschema %}

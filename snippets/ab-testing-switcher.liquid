@@ -1,0 +1,46 @@
+{% comment %}
+  A/B Testing System Snippet
+  Place in: snippets/ab-testing-switcher.liquid
+
+  Usage:
+  {% render 'ab-testing-switcher', page_type: 'homepage' %}
+
+  page_type options: homepage, collection, product
+{% endcomment %}
+
+{%- liquid
+  assign active_theme = settings.ab_test_active_theme | default: 'live'
+  assign page_type = page_type | default: 'homepage'
+
+  case page_type
+  when 'homepage'
+    assign live_template = 'index.live'
+    assign version_template = 'index.version'
+    assign default_template = 'index'
+  when 'collection'
+    assign live_template = 'collection.live'
+    assign version_template = 'collection.version'
+    assign default_template = 'collection'
+  when 'product'
+    assign live_template = 'product.live'
+    assign version_template = 'product.version'
+    assign default_template = 'product'
+  endcase
+
+  if active_theme == 'live'
+    assign target_template = live_template
+  else
+    assign target_template = version_template
+  endif
+-%}
+
+<script>
+  window.themeAB = window.themeAB || {};
+  window.themeAB.activeTheme = {{ active_theme | json }};
+  window.themeAB.pageType = {{ page_type | json }};
+  window.themeAB.liveTemplate = {{ live_template | json }};
+  window.themeAB.versionTemplate = {{ version_template | json }};
+</script>
+
+{% comment %} Expose the target template for use in redirects {% endcomment %}
+{{ target_template }}

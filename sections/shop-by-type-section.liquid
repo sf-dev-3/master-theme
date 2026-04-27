@@ -1,0 +1,94 @@
+<style>
+.shop-by-type{
+    padding: 50px 0;
+}
+.shop-by-type .section-title h2{
+    font-size: 27px;
+    font-family: Futura;
+    margin: 0 0 30px;
+    text-align: center;
+}
+.shop-by-type .section-images .image{
+    margin: 0 0 30px;
+}
+@media screen and (min-width: 768px){
+    .shop-by-type .section-images .image .mobile-image{
+        display: none;
+    }
+}
+@media screen and (max-width: 767px){
+    .shop-by-type .section-images .image .desktop-image{
+        display: none;
+    }
+}
+</style>
+
+<section class="shop-by-type">
+    <div class="container">
+        <div class="section-content">
+            <div class="section-title">
+                <h2>{{ section.settings.section_title }}</h2>
+            </div>
+            <div class="section-images">
+                {% for block in section.blocks %}
+                    <div class="image">
+                        <a href="{{ block.settings.section_image_link }}">
+                            <img class="desktop-image" src="{{ block.settings.section_desktop_image | img_url: 'master' }}">
+                            <img class="mobile-image" src="{{ block.settings.section_mobile_image | img_url: 'master' }}">
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{%- if section.settings.divider -%}<hr class="footer_hr">{%- endif -%}
+{% schema %}
+    {
+        "name": "Shop By Type",
+        "settings": [
+            {
+                "id" : "section_title",
+                "type" : "text",
+                "label" : "Section Title"
+            },
+          {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Divider",
+      "default": false
+      }
+
+        ],
+        "blocks": [
+            {
+                "type": "image",
+                "name": "Image",
+                "settings": [
+                    {
+                        "id" : "section_desktop_image",
+                        "type" : "image_picker",
+                        "label" : "Section Desktop Image"
+                    },
+                    {
+                        "id" : "section_mobile_image",
+                        "type" : "image_picker",
+                        "label" : "Section Mobile Image"
+                    },
+                    {
+                        "id" : "section_image_link",
+                        "type" : "url",
+                        "label" : "Section Image Link"
+                    }
+                ]
+            }
+        ],
+        "presets": [
+            {
+                "name": "Shop By Type",
+                "category": "Image"
+            }
+        ]
+    }
+
+{% endschema %}

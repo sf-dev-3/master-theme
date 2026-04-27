@@ -1,0 +1,109 @@
+<style>
+section.faq-banner {
+    position: relative;
+    height: 550px;
+    display: inline-block;
+    width: 100%;
+    overflow: hidden;
+}
+section.faq-banner img {
+    width: 100%;
+    vertical-align: top;
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    font-family: "object-fit: cover";
+}
+.faq-banner .banner-content{
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    z-index: 1;
+}
+.banner-content .page-width {
+    width: 100%;
+}
+.banner-content .section-content {
+    display: inline-block;
+    width: 50%;
+    margin: 0;
+    background: #fff;
+    color: #000;
+    text-align: left;
+    padding: 32px;
+}
+.section-content h1 {
+    font-size: 30px;
+    margin: 0;
+    text-align: center;
+}
+@media screen and (max-width: 991px){
+    .banner-content .section-content{
+        width: 100%;
+        padding: 30px 15px;
+    }
+}
+@media screen and (max-width:768px){
+    section.faq-banner{
+        height: 330px;
+    }
+}
+@media screen and (max-width: 767px){
+    .faq-banner .banner-content{
+        align-items: center;
+        position: relative;
+    }
+    .section-content h1 {
+        font-size: 32px;
+    }
+    .banner-content .page-width{
+        padding: 0;
+    }
+    section.faq-banner{
+        height: auto;
+    }
+}
+  @media screen and (min-width: 590px){
+      .faq-banner .banner-content{
+          padding: 32px;
+      }
+  }
+</style>
+
+<section class="faq-banner">
+    <img src="{{ section.settings.banner_background_image | img_url: 'master' }}" alt="{{ section.settings.faq_banner_alt }}">
+    <div class="banner-content">
+        <div class="page-width">
+            <div class="section-content">
+                <h1>{{ section.settings.faq_title }}</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "FAQ Banner",
+    "settings": [
+        {
+            "id" : "banner_background_image",
+            "type" : "image_picker",
+            "label" : "Banner Background Image"
+        },
+        {
+            "id" : "faq_title",
+            "type" : "text",
+            "label" : "Faq Title"
+        },
+       {
+            "id" : "faq_banner_alt",
+            "type" : "text",
+            "label" : "Faq Banner Image ALT Text"
+        }
+    ]
+}
+{% endschema %}

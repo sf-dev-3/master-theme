@@ -1,0 +1,537 @@
+<style>
+.dotd_grid_container::-webkit-scrollbar {
+    display: none;
+}
+</style>
+
+<div class="dotd">
+  <div class="cd">
+    <h2>{{ section.settings.dotd_main_heading }} </h2>
+    {% if section.settings.dotd_main_desc %}
+    <p style="text-align:center">{{ section.settings.dotd_main_desc }}</p>
+      {% endif %}
+  {% if section.settings.cdtimer_checkbox == true %}
+  <p id="cdtimer_date_time" cdtimer-date-time="{{ section.settings.cdtimer_date_time }}" hidden></p>
+  <div class="cd_inner">
+    <div class="inner_circle day">
+      <p id="cd_timer_day"></p>
+      <p>Days</p>
+    </div>
+    <span class="cd_colon">:</span>
+    <div class="inner_circle hour">
+      <p id="cd_timer_hour"></p>
+      <p>Hours</p>
+    </div>
+    <span class="cd_colon">:</span>
+    <div class="inner_circle minute">
+      <p id="cd_timer_minute"></p>
+      <p>Minutes</p>
+    </div>
+    <span class="cd_colon">:</span>
+    <div class="inner_circle second">
+      <p id="cd_timer_second"></p>
+      <p>Seconds</p>
+    </div>
+  </div>
+    {% endif %}
+  </div>
+   <div class="dotd_grid_container">
+    {% for block in section.blocks %}
+    {% assign product = all_products[block.settings.product] %}
+
+    <div class="dotd_grid_item">
+      <a href="{{ product.url }}" title="{{ product.title }} Buy Now">
+      <div class="dotd_image_container">
+        {% if block.settings.dotd_image %}
+        <img src="{{ block.settings.dotd_image | img_url: 'original'}}" alt="{{ product.title }}" />
+          {% else %}
+        <img src="{{ product.images[0] | img_url: 'original'}}" alt="{{ product.title }}" />
+        {% endif %}
+        {% if section.settings.dotd_show_discount == true %}
+        <div class="dotd_discount_badge dotd_left">
+          <span class="dotd_disc_perc_item" data-fin-price="{%- if block.settings.dotd_discounted_price == '' -%}{{ product.price | money_without_currency }}{%- else -%}{{ block.settings.dotd_discounted_price }}{% endif %}" data-mrp="{{ product.compare_at_price | money_without_currency }}">
+            <span class="dotd_disc_perc"></span>
+          </span>
+        </div>
+        {% endif %}
+        {%- if section.settings.dotd_show_dotd_badge == true -%}
+        <div class="dotd_discount_badge dotd_right">
+          <img loading="lazy" src="{{ section.settings.dotd_badge_img | img_url: 'original'}}" alt="Sylvi Deal of the Day - Best Discounts on Men's Watches" />
+        </div>
+        {%- endif -%}
+      </div>
+      {%- if block.settings.show_dotd_rating == true -%}
+      <div class="dotd_rating" data-rating="{{ block.settings.dotd_rating }}">
+        <div id="star_rating" class="star_rating"></div>
+      </div>
+      {%- endif -%}
+      <div class="dotd_footer">
+        <h3 class="dotd_footer_inner dotd_footer_inner_left">{{ product.title }}</h3>
+        <div class="dotd_footer_inner dotd_footer_inner_right">
+          {%- if block.settings.dotd_discounted_price == '' -%}
+          <span class="dotd_fin_price">₹ {{ product.price | money_without_currency }}</span>
+          {%- else -%}
+          <span class="dotd_fin_price">₹ {{ block.settings.dotd_discounted_price }}</span>
+          {% endif %}
+          <span class="dotd_mrp"><span class="dotd_mrp_inner">₹ {{ product.compare_at_price | money_without_currency }}</span></span>
+        </div>
+      </div>
+      </a>
+      <div class="product-block">
+          {% assign show_dynamic_checkout = block.settings.show_dynamic_checkout %}
+         {% assign current_variant = product.selected_or_first_available_variant %}
+
+          {%- render 'product-form',
+            form_id: form_id,
+            section_id: section_id,
+            product: product,
+            show_dynamic_checkout: show_dynamic_checkout,
+             show_atc: false,
+            current_variant: current_variant,
+            sticky_atc: false
+          -%}
+        </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Deal of the Day",
+  "class": "index-section",
+  "settings": [
+    {
+      "type": "text",
+      "label" : "Title",
+      "id": "dotd_main_heading",
+      "default": "Deal of the Day"
+    },
+    {
+      "type": "text",
+      "label" : "Description",
+      "id": "dotd_main_desc",
+      "default": "Deal Applied at Final Checkout"
+    },
+    {
+        "type": "checkbox",
+        "label" : "Show Discount Percentage?",
+        "id": "dotd_show_discount",
+        "default": false
+        },
+    {
+        "type": "checkbox",
+        "label" : "Show DOTD Badge?",
+        "id": "dotd_show_dotd_badge",
+        "default": false
+        },
+    {
+          "type": "image_picker",
+          "label" : "DOTD Badge Image",
+          "id": "dotd_badge_img"
+        },
+    {
+      "type": "checkbox",
+      "label" : "Show Countdown?",
+      "id": "cdtimer_checkbox",
+      "default": false
+    },
+    {
+      "type": "text",
+      "label" : "Target Date & Time",
+      "id": "cdtimer_date_time",
+      "info": "Demo: July 25, 2023 10:10:00"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Product",
+      "type" : "block",
+      "settings": [
+        {
+          "type": "product",
+          "label" : "Product",
+          "id": "product"
+        },
+         {
+          "type": "image_picker",
+          "label" : "Image",
+          "id": "dotd_image"
+        },
+        {
+          "type": "text",
+          "label" : "Discounted Price",
+          "id": "dotd_discounted_price"
+        },
+         {
+        "type": "checkbox",
+        "label" : "Show Product Rating?",
+        "id": "show_dotd_rating",
+        "default": false
+        },
+        {
+      "type": "select",
+      "id": "dotd_rating",
+      "label": "Star Rating",
+      "default": "5",
+      "options": [
+        {
+          "value": "5",
+          "label": "5"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Deal of the Day"
+    }
+  ]
+}
+{% endschema %}
+
+{% style %}
+ .dotd {
+  margin: 0 auto;
+  max-width: 1300px;
+}
+
+.dotd_grid_container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  align-items: stretch;
+}
+
+.dotd_grid_item {
+  text-align: center;
+  position: relative;
+  /* border: 2px solid #afafaf; */
+}
+
+.dotd_grid_item img {
+  width: auto;
+  max-height: 100%;
+}
+
+.dotd_image_container {
+  position: relative;
+  display: inline-block;
+}
+
+.dotd_discount_badge {
+  position: absolute;
+  top: 0;
+}
+
+.dotd_left {
+  left: 0;
+  background-color: #ff6600;
+  color: #ffffff;
+  padding: 0.2em 0.3em;
+  font-size: 1em;
+  font-weight: bold;
+}
+
+.dotd_right {
+  right: 0;
+  width: 40%;
+}
+
+.dotd_fin_price {
+  font-size: 1.4em;
+  color: red;
+  font-weight: bold;
+}
+
+.dotd_mrp {
+  font-size: 0.75em;
+  color: red;
+  text-decoration: line-through;
+}
+
+.dotd_mrp_inner {
+  color: #afafaf;
+}
+
+.dotd_rating {
+  margin-bottom: 0.5em;
+  color: gold;
+  font-size: 24px;
+}
+
+.dotd_grid_item .product-block{
+  margin-bottom: 0;
+  position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.dotd_buy_btn {
+  border: none;
+  padding: 0.5em 1em;
+  color: #fff;
+  background-color: #000;
+  white-space: nowrap;
+}
+
+.dotd_buy_btn:hover {
+  cursor: pointer;
+}
+
+.dotd_footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  position: relative;
+  margin-bottom: 4em;
+}
+
+.dotd_footer_inner {
+  padding: 0;
+  margin: 0 auto;
+}
+
+.dotd_footer_inner_left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1.2em;
+}
+
+.dotd_footer_inner_right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.dotd_footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0.1px;
+  background-color: #000;
+}
+
+.dotd_footer_button {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 550px) {
+  .dotd_grid_container {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .dotd_grid_item {
+    margin: 0.3em;
+    flex: 0 0 60%; /* Set a fixed flex basis to maintain width */
+  }
+
+  .dotd_footer {
+    white-space: wrap;
+    margin-bottom: 3.5em;
+  }
+
+  .dotd_footer_inner_left{
+    font-size: 1.2em;
+    padding: 0 5px;
+  }
+
+  .dotd_grid_container::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+    background-color: #f5f5f5;
+  }
+
+  .dotd_grid_container::-webkit-scrollbar {
+    height: 5px;
+    background-color: #f5f5f5;
+  }
+
+  .dotd_grid_container::-webkit-scrollbar-thumb {
+    background-color: #000000;
+  }
+}
+
+/* Countdown */
+.cd h2 {
+  text-align: center;
+}
+.cd {
+  margin: 0 ;
+  display: grid;
+  text-align: center;
+  justify-content: center;
+}
+
+.cd_inner {
+  max-width: 100%;
+  margin: 1em auto 30px;
+  display: flex;
+  align-items: center;
+}
+
+.cd_inner .inner_circle {
+  width: 5em;
+  height: 5em;
+  background-color: #f1f1f1;
+  color: #333333;
+  border-radius: 2px;
+  display: grid;
+  place-content: center;
+}
+.inner_circle p {
+  font-size: 0.8em;
+  margin: 0;
+}
+#cd_timer_day,
+#cd_timer_hour,
+#cd_timer_minute,
+#cd_timer_second {
+  font-size: 2em;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+.cd_inner > .cd_colon {
+  margin: 0.5em;
+}
+
+@media screen and (max-width: 600px) {
+  .cd_inner .inner_circle {
+    width: 4em;
+    height: 4em;
+  }
+  #cd_timer_day,
+  #cd_timer_hour,
+  #cd_timer_minute,
+  #cd_timer_second {
+    font-size: 1.5em;
+    margin-bottom: 0.5em;
+  }
+
+  .cd_inner > .cd_colon {
+    margin: 0.5em;
+  }
+  .inner_circle p {
+    font-size: 0.6em;
+  }
+}
+
+@media screen and (max-width: 350px) {
+  .cd_inner .inner_circle {
+    width: 3em;
+    height: 3em;
+  }
+  #cd_timer_day,
+  #cd_timer_hour,
+  #cd_timer_minute,
+  #cd_timer_second {
+    font-size: 1.2em;
+  }
+
+  .cd_inner > .cd_colon {
+    margin: 0.2em;
+  }
+  .inner_circle p {
+    font-size: 0.6em;
+  }
+}
+
+
+{% endstyle %}
+
+{% javascript %}
+  /* Rating */
+  const ratingElements = document.querySelectorAll(".dotd_rating");
+
+ratingElements.forEach((ratingElement, index) => {
+  const rating = parseFloat(ratingElement.getAttribute("data-rating"));
+  const targetEle = ratingElement.querySelector(`#star_rating`);
+  generateStarRating(rating, targetEle);
+});
+
+function generateStarRating(ratingValue, targetEle) {
+  const fullStars = Math.floor(ratingValue);
+  const hasHalfStar = ratingValue % 1 !== 0;
+  let starsHTML = "";
+  for (let i = 1; i <= 5; i++) {
+    if (i <= fullStars) {
+      starsHTML += '<span class="star">&#9733;</span>';
+    } else if (hasHalfStar && i === fullStars + 1) {
+      starsHTML += '<span class="star">&#9733;</span>';
+    } else {
+      starsHTML += '<span class="star">&#9734;</span>';
+    }
+  }
+  targetEle.innerHTML = starsHTML;
+}
+
+
+/* Discount Percentage */
+
+const itemElements = document.querySelectorAll(".dotd_disc_perc_item");
+
+itemElements.forEach((itemElement) => {
+  const finPrice = itemElement.getAttribute("data-fin-price");
+  const mrp = itemElement.getAttribute("data-mrp");
+  const targetElement = itemElement.querySelector(".dotd_disc_perc");
+  updateDiscountPercentage(finPrice, mrp, targetElement);
+});
+
+  function updateDiscountPercentage(finPrice, mrp, targetElement) {
+  const finPriceValue = parseFloat(finPrice.replace(/[^\d.]/g, ""));
+  const mrpValue = parseFloat(mrp.replace(/[^\d.]/g, ""));
+  const discountAmount = mrpValue - finPriceValue;
+  const discountPercentage = (discountAmount / mrpValue) * 100;
+  targetElement.innerText = `${discountPercentage.toFixed(2)}% off`;
+}
+
+const targetTimeP = document.getElementById("cdtimer_date_time");
+const targetTimePvalueID = targetTimeP.getAttribute("cdtimer-date-time");
+
+function updateCountdown() {
+  const now = new Date();
+  const targetDate = new Date(targetTimePvalueID);
+  const timeDifference = targetDate - now;
+  const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor(
+    (timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+  );
+  const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+
+  // Pad single-digit values with a leading zero
+  const paddedDays = days.toString().padStart(2, '0');
+  const paddedHours = hours.toString().padStart(2, '0');
+  const paddedMinutes = minutes.toString().padStart(2, '0');
+  const paddedSeconds = seconds.toString().padStart(2, '0');
+
+  // Update the countdown elements with padded values
+  document.getElementById("cd_timer_day").textContent = paddedDays;
+  document.getElementById("cd_timer_hour").textContent = paddedHours;
+  document.getElementById("cd_timer_minute").textContent = paddedMinutes;
+  document.getElementById("cd_timer_second").textContent = paddedSeconds;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+{% endjavascript %}

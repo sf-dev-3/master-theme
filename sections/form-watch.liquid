@@ -1,0 +1,543 @@
+<style>
+.form-watch-section {
+  margin: 50px 0;
+}
+
+.form-top-content p {
+  color: rgba(0, 0, 0, 1);
+  font-weight: 400;
+  font-size: 16px;
+  max-width: 815px;
+  margin: 0 auto;
+  text-align: center;
+  line-height: 24px;
+}
+
+.block-title h2 {
+  text-align: center;
+  color: rgba(0, 0, 0, 1);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 36px;
+  margin-bottom: 20px;
+}
+
+.content--box {
+  position: relative;
+  max-width: 30%;
+  width: 100%;
+}
+
+.slider-block {
+  width: 100%;
+  max-width: 100%;
+}
+
+.first-slider,
+.second-slider {
+  position: relative;
+  padding-bottom: 44%;
+}
+
+.first-slider img,
+.second-slider img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.slider-wrapper {
+  max-width: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 50px 0 0 0;
+}
+
+.form-watch-section h2 {
+  color: rgba(0, 0, 0, 1);
+  font-weight: 400;
+  font-style: normal;
+  text-align: center;
+}
+
+.form-watch-section .slider-block img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.form-watch-section button.slick-prev.slick-arrow,
+.form-watch-section button.slick-next.slick-arrow {
+  position: absolute;
+  height: 84%;
+  width: 50%;
+  background: transparent;
+  z-index: 10;
+  font-size: 0;
+  bottom: 0;
+  transform: translate(0, -0%);
+}
+
+.form-watch-section button.slick-prev.slick-arrow {
+  cursor: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%3E%3Cpath%20d%3D%22M15.293%203.293%206.586%2012l8.707%208.707%201.414-1.414L9.414%2012l7.293-7.293-1.414-1.414z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E') 24 24,
+      auto;
+}
+
+.form-watch-section button.slick-next.slick-arrow {
+  cursor: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%3E%3Cpath%20d%3D%22M7.293%204.707%2014.586%2012l-7.293%207.293%201.414%201.414L17.414%2012%208.707%203.293%207.293%204.707z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E') 24 24,
+      auto;
+}
+
+.form-watch-section .slick-prev.slick-arrow {
+  left: 0;
+}
+
+.form-watch-section .slick-next.slick-arrow {
+  right: 0;
+}
+
+.plus-image {
+  position: relative;
+  text-align:center;
+}
+
+.form-watch-section .image-content-box h2 {
+  color: #fff;
+}
+
+.modal-content {
+  margin: auto;
+}
+
+button.form-overlay-btn {
+  position: absolute;
+  top: 10px;
+  left: auto;
+  right: 10px;
+  z-index: 11;
+}
+
+.form-watch-section .image-content-box {
+  position: absolute;
+  transition: opacity 0.3s ease;
+  background: #000;
+  color: #fff;
+  width: 100%;
+  transition: 0.3s all;
+  left: 50%;
+  bottom: 100%;
+  opacity: 0;
+  max-width: 270px;
+  padding: 10px;
+  z-index: 11;
+  transform: translateX(-50%);
+  text-align:left;
+}
+
+.modal {
+  overflow-y: auto;
+}
+
+.form-watch-section.modal-content {
+  position: relative;
+  max-width: 80%;
+  max-height: 80%;
+  text-align: center;
+}
+
+.form-watch-section .modal-content img {
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  max-width: 100%;
+}
+
+.modal.modal-open {
+  display: grid !important;
+  place-content: center;
+}
+
+@media screen and (max-width: 767px) {
+  .form-watch-section{
+    margin: 25px 0;
+  }
+  .slider-wrapper {
+    margin: 30px 0 !important;
+  }
+  .content--box {
+    max-width: 80%;
+  }
+  .form-top-content p{
+    font-size: 12px;
+    line-height:normal;
+  }
+  .slider-wrapper {
+    flex-direction: column;
+  }
+}
+</style>
+
+<div class="form-watch-section form-watch-section-{{ section.id }}">
+  <div class="page-width">
+    <div class="form-top-content">
+      {{ section.settings.paragraph }}
+    </div>
+
+    <div class="main-inner-block">
+      <div class="slider-wrapper">
+        <div class="first--box content--box">
+          <h2>{{ section.settings.first_title }}</h2>
+          <div class="slider-block slider-block-one slider-{{ section.id }}">
+            {% for block in section.blocks %}
+              {% if block.type == 'first' %}
+                <div class="first-slider block-{{ block.id }}">
+                  <img src="{{ block.settings.first_image | image_url }}" alt="" height="auto" width="auto">
+                  <!-- Small button at the top-right corner -->
+                  <button class="form-overlay-btn" data-index="{{ forloop.index }}">
+                      <svg
+                        class="fullscreen-off"
+                        width="17px"
+                        height="17px"
+                        viewBox="0 0 17 17"
+                        version="1.1"
+                        xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        style="fill: rgb(204, 204, 204);"
+                        >
+                          <g id="Page-1" stroke="none" stroke-width="0.1" fill="none" fill-rule="evenodd">
+                              <g id="full-screen" transform="translate(-12.000000, -12.000000)" fill="#F4F4F4" fill-rule="nonzero" style="fill: rgb(204, 204, 204);">
+                                  <g id="Arrows" transform="translate(12.000000, 12.000000)">
+                                      <path d="M12.7571068,4.74264069 L10.2571068,7.24264069 C9.86658249,7.63316498 9.23341751,7.63316498 8.84289322,7.24264069 C8.45236893,6.8521164 8.45236893,6.21895142 8.84289322,5.82842712 L11.3428932,3.32842712 L9.72157288,1.70710678 C9.33104858,1.31658249 9.33104858,0.683417511 9.72157288,0.292893219 C9.90910925,0.10535684 10.1634632,-2.93098879e-14 10.4286797,-2.93098879e-14 L15.0144661,-2.93098879e-14 C15.5667508,-2.93098879e-14 16.0144661,0.44771525 16.0144661,1 L16.0144661,5.58578644 C16.0144661,6.13807119 15.5667508,6.58578644 15.0144661,6.58578644 C14.7492496,6.58578644 14.4948957,6.4804296 14.3073593,6.29289322 L12.7571068,4.74264069 Z" id="Combined-Shape" style="stroke: rgb(204, 204, 204);"></path>
+                                      <path d="M4.20710669,13.2426408 L1.70710669,15.7426408 C1.3165824,16.1331651 0.683417421,16.1331651 0.292893129,15.7426408 C-0.097631163,15.3521165 -0.097631163,14.7189515 0.292893129,14.3284272 L2.79289313,11.8284272 L1.17157279,10.2071069 C0.781048494,9.81658256 0.781048494,9.18341758 1.17157279,8.79289329 C1.35910916,8.60535691 1.61346308,8.50000007 1.87867957,8.50000007 L6.464466,8.50000007 C7.01675075,8.50000007 7.464466,8.94771532 7.464466,9.50000007 L7.464466,14.0857865 C7.464466,14.6380713 7.01675075,15.0857865 6.464466,15.0857865 C6.19924951,15.0857865 5.9448956,14.9804297 5.75735922,14.7928933 L4.20710669,13.2426408 Z" id="Combined-Shape" transform="translate(3.732233, 12.267767) rotate(180.000000) translate(-3.732233, -12.267767) " style="stroke: rgb(204, 204, 204);"></path>
+                                  </g>
+                              </g>
+                          </g>
+                        </svg>
+                  </button>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="plus-image plus-image-{{ section.id }}">
+            <svg
+              style="fill: {{ section.settings.text_color }};"
+              xmlns="http://www.w3.org/2000/svg"
+              version="1.0"
+              width="40px"
+              height="40px"
+              viewBox="0 0 60.000000 60.000000"
+              preserveAspectRatio="xMidYMid meet"
+            >
+              <g transform="translate(0.000000,60.000000) scale(0.100000,-0.100000)" stroke="none">
+                <path d="M262 588 c-8 -8 -12 -50 -12 -125 l0 -113 -113 0 c-122 0 -137 -6 -137 -50 0 -44 15 -50 137 -50 l113 0 0 -113 c0 -122 6 -137 50 -137 44 0 50 15 50 137 l0 113 113 0 c122 0 137 6 137 50 0 44 -15 50 -137 50 l-113 0 0 113 c0 122 -6 137 -50 137 -14 0 -31 -5 -38 -12z"></path>
+              </g>
+            </svg>
+            <div class="overlay"></div>
+            <div
+              class="image-content-box"
+              style="
+                {% if section.settings.first_box_title and section.settings.first_box_content  %}
+                  padding: 20px;
+                {% else %}
+                  padding: 0;
+                  height: 0;
+                {% endif %}
+              "
+            >
+              <div class="content-title">
+                <h2>{{ section.settings.first_box_title }}</h2>
+                <div style="margin-top:10px;">{{ section.settings.first_box_content }}</div>
+                {% if section.settings.first_box_button_text and section.settings.first_box_button_url %}
+                  <a href="{{ section.settings.first_box_button_url }}">{{ section.settings.first_box_button_text }}</a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="second--box content--box">
+          <h2>{{ section.settings.second_title }}</h2>
+          <div class="slider-block slider-block-two slider-{{ section.id }}">
+            {% for block in section.blocks %}
+              {% if block.type == 'second' %}
+                <div class="second-slider block-{{ block.id }}">
+                  <img src="{{ block.settings.secound_image | image_url }}" alt="" height="auto" width="auto">
+                  <!-- Small button at the top-right corner -->
+                  <button class="form-overlay-btn" data-index="{{ forloop.index }}">
+                      <svg
+                        class="fullscreen-off"
+                        width="17px"
+                        height="17px"
+                        viewBox="0 0 17 17"
+                        version="1.1"
+                        xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        style="fill: rgb(204, 204, 204);"
+                      >
+                        <g id="Page-1" stroke="none" stroke-width="0.1" fill="none" fill-rule="evenodd">
+                            <g id="full-screen" transform="translate(-12.000000, -12.000000)" fill="#F4F4F4" fill-rule="nonzero" style="fill: rgb(204, 204, 204);">
+                                <g id="Arrows" transform="translate(12.000000, 12.000000)">
+                                    <path d="M12.7571068,4.74264069 L10.2571068,7.24264069 C9.86658249,7.63316498 9.23341751,7.63316498 8.84289322,7.24264069 C8.45236893,6.8521164 8.45236893,6.21895142 8.84289322,5.82842712 L11.3428932,3.32842712 L9.72157288,1.70710678 C9.33104858,1.31658249 9.33104858,0.683417511 9.72157288,0.292893219 C9.90910925,0.10535684 10.1634632,-2.93098879e-14 10.4286797,-2.93098879e-14 L15.0144661,-2.93098879e-14 C15.5667508,-2.93098879e-14 16.0144661,0.44771525 16.0144661,1 L16.0144661,5.58578644 C16.0144661,6.13807119 15.5667508,6.58578644 15.0144661,6.58578644 C14.7492496,6.58578644 14.4948957,6.4804296 14.3073593,6.29289322 L12.7571068,4.74264069 Z" id="Combined-Shape" style="stroke: rgb(204, 204, 204);"></path>
+                                    <path d="M4.20710669,13.2426408 L1.70710669,15.7426408 C1.3165824,16.1331651 0.683417421,16.1331651 0.292893129,15.7426408 C-0.097631163,15.3521165 -0.097631163,14.7189515 0.292893129,14.3284272 L2.79289313,11.8284272 L1.17157279,10.2071069 C0.781048494,9.81658256 0.781048494,9.18341758 1.17157279,8.79289329 C1.35910916,8.60535691 1.61346308,8.50000007 1.87867957,8.50000007 L6.464466,8.50000007 C7.01675075,8.50000007 7.464466,8.94771532 7.464466,9.50000007 L7.464466,14.0857865 C7.464466,14.6380713 7.01675075,15.0857865 6.464466,15.0857865 C6.19924951,15.0857865 5.9448956,14.9804297 5.75735922,14.7928933 L4.20710669,13.2426408 Z" id="Combined-Shape" transform="translate(3.732233, 12.267767) rotate(180.000000) translate(-3.732233, -12.267767) " style="stroke: rgb(204, 204, 204);"></path>
+                                </g>
+                            </g>
+                        </g>
+                      </svg>
+                  </button>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="plus-image plus-image-{{ section.id }}">
+            <svg
+              style="fill: {{ section.settings.text_color }};"
+              xmlns="http://www.w3.org/2000/svg"
+              version="1.0"
+              width="40px"
+              height="40px"
+              viewBox="0 0 60.000000 60.000000"
+              preserveAspectRatio="xMidYMid meet"
+            >
+              <g transform="translate(0.000000,60.000000) scale(0.100000,-0.100000)" stroke="none">
+                <path d="M262 588 c-8 -8 -12 -50 -12 -125 l0 -113 -113 0 c-122 0 -137 -6 -137 -50 0 -44 15 -50 137 -50 l113 0 0 -113 c0 -122 6 -137 50 -137 44 0 50 15 50 137 l0 113 113 0 c122 0 137 6 137 50 0 44 -15 50 -137 50 l-113 0 0 113 c0 122 -6 137 -50 137 -14 0 -31 -5 -38 -12z"></path>
+              </g>
+            </svg>
+            <div class="overlay"></div>
+            <div
+              class="image-content-box"
+              style="
+                {% if section.settings.secound_box_title and section.settings.secound_box_content  %}
+                  padding: 20px;
+                {% else %}
+                  padding: 0;
+                  height: 0;
+                {% endif %}
+              "
+            >
+              <div class="content-title">
+                <h2>{{ section.settings.secound_box_title }}</h2>
+                <div style="margin-top:10px;">{{ section.settings.secound_box_content }}</div>
+                {% if section.settings.secound_box_button_text and section.settings.secound_box_button_url %}
+                  <a href="{{ section.settings.secound_box_button_url }}">
+                    {{- section.settings.secound_box_button_text -}}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal modal-{{ section.id }}">
+          <span class="modal-close">
+            <svg
+                  class="fullscreen-on"
+                  width="18px"
+                  height="18px"
+                  viewBox="0 0 18 18"
+                  version="1.1"
+                  xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  style="fill: rgb(204, 204, 204);"
+                >
+                  <g id="Page-1" stroke="none" stroke-width="0.1" fill="none" fill-rule="evenodd">
+			<g id="full-screen" transform="translate(-11.000000, -11.000000)" fill="#F4F4F4" fill-rule="nonzero" style="fill: rgb(204, 204, 204);">
+				<g id="Arrows" transform="translate(11.000000, 11.000000)">
+					<path d="M14.2071067,5.24264078 L11.7071067,7.74264078 C11.3165824,8.13316507 10.6834174,8.13316507 10.2928931,7.74264078 C9.90236883,7.35211649 9.90236883,6.71895151 10.2928931,6.32842721 L12.7928931,3.82842721 L11.1715728,2.20710687 C10.7810485,1.81658258 10.7810485,1.1834176 11.1715728,0.792893312 C11.3591092,0.605356933 11.6134631,0.500000093 11.8786796,0.500000093 L16.464466,0.500000093 C17.0167507,0.500000093 17.464466,0.947715343 17.464466,1.50000009 L17.464466,6.08578653 C17.464466,6.63807128 17.0167507,7.08578653 16.464466,7.08578653 C16.1992495,7.08578653 15.9448956,6.98042969 15.7573592,6.79289331 L14.2071067,5.24264078 Z" id="Combined-Shape" transform="translate(13.732233, 4.267767) rotate(180.000000) translate(-13.732233, -4.267767) " style="stroke: rgb(204, 204, 204);"></path>
+					<path d="M4.70710678,14.7426407 L2.20710678,17.2426407 C1.81658249,17.633165 1.18341751,17.633165 0.792893219,17.2426407 C0.402368927,16.8521164 0.402368927,16.2189514 0.792893219,15.8284271 L3.29289322,13.3284271 L1.67157288,11.7071068 C1.28104858,11.3165825 1.28104858,10.6834175 1.67157288,10.2928932 C1.85910925,10.1053568 2.11346317,10 2.37867966,10 L6.96446609,10 C7.51675084,10 7.96446609,10.4477153 7.96446609,11 L7.96446609,15.5857864 C7.96446609,16.1380712 7.51675084,16.5857864 6.96446609,16.5857864 C6.6992496,16.5857864 6.44489569,16.4804296 6.25735931,16.2928932 L4.70710678,14.7426407 Z" id="Combined-Shape" style="stroke: rgb(204, 204, 204);"></path>
+				</g>
+			</g>
+                  </g>
+                </svg>
+          </span>
+          <span class="modal-nav modal-prev">&#10094;</span>
+          <span class="modal-nav modal-next">&#10095;</span>
+          <div class="modal-content">
+            <img src="" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  $(document).ready(function () {
+    $(document).on('click', '.form-overlay-btn', function () {
+      var $mainInnerBlock = $(this).closest('.main-inner-block');
+      var index = $(this).data('index') - 1;
+      var $images = $mainInnerBlock.find('.slider-block img');
+      var imageSources = $images
+        .map(function () {
+          return $(this).attr('src');
+        })
+        .get();
+
+      var $modal = $mainInnerBlock.find('.modal');
+      $modal.data('imageSources', imageSources);
+      $modal.data('currentIndex', index);
+
+      updateModalImage($modal, imageSources, index);
+      $modal.addClass('modal-open'); // Add class when modal opens
+      $modal.fadeIn();
+    });
+
+    function updateModalImage($modal, imageSources, index) {
+      var $modalImage = $modal.find('.modal-content img');
+
+      // Apply the fade-out class and wait for it to finish before updating the src
+      $modalImage.removeClass('fade-in').fadeOut(300, function () {
+        $(this).attr('src', imageSources[index]).fadeIn(300).addClass('fade-in');
+      });
+    }
+
+    $(document).on('click', '.modal-close', function () {
+      var $modal = $(this).closest('.modal');
+      $modal.fadeOut(function () {
+        $modal.removeClass('modal-open'); // Remove class when modal closes
+      });
+    });
+
+    $(document).on('click', '.modal-prev', function () {
+      var $modal = $(this).closest('.modal');
+      var imageSources = $modal.data('imageSources');
+      var currentIndex = $modal.data('currentIndex');
+      var prevIndex = (currentIndex - 1 + imageSources.length) % imageSources.length;
+      updateModalImage($modal, imageSources, prevIndex);
+      $modal.data('currentIndex', prevIndex);
+    });
+
+    $(document).on('click', '.modal-next', function () {
+      var $modal = $(this).closest('.modal');
+      var imageSources = $modal.data('imageSources');
+      var currentIndex = $modal.data('currentIndex');
+      var nextIndex = (currentIndex + 1) % imageSources.length;
+      updateModalImage($modal, imageSources, nextIndex);
+      $modal.data('currentIndex', nextIndex);
+    });
+
+    $('.slider-block-one, .slider-block-two').slick({
+      arrows: true,
+      fade: true,
+      dots: false,
+    });
+
+    $('.plus-image').on('click', function () {
+      var contentBox = $(this).find('.image-content-box');
+      contentBox.toggleClass('active');
+
+      if (contentBox.hasClass('active')) {
+        contentBox.css({
+          opacity: 1,
+          visibility: 'visible',
+        });
+      } else {
+        contentBox.css({
+          opacity: 0,
+          visibility: 'hidden',
+        });
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Form Watch Text",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "paragraph",
+      "label": "Add Paragraph",
+      "default": "<p>Your paragraph text here</p>"
+    },
+    {
+      "type": "text",
+      "id": "first_title",
+      "label": "First Title",
+      "default": "First Block Title"
+    },
+    {
+      "type": "text",
+      "id": "second_title",
+      "label": "Second Title",
+      "default": "Second Block Title"
+    },
+    {
+      "type": "text",
+      "id": "first_box_title",
+      "label": "First Box Title"
+    },
+    {
+      "type": "richtext",
+      "id": "first_box_content",
+      "label": "First Box Content"
+    },
+    {
+      "type": "text",
+      "id": "first_box_button_text",
+      "label": "First Box Link Title"
+    },
+    {
+      "type": "url",
+      "id": "first_box_button_url",
+      "label": "First Box Link"
+    },
+
+    {
+      "type": "text",
+      "id": "secound_box_title",
+      "label": "Secound Box Title"
+    },
+    {
+      "type": "richtext",
+      "id": "secound_box_content",
+      "label": "Secound Box Content"
+    },
+    {
+      "type": "text",
+      "id": "secound_box_button_text",
+      "label": "Secound Box Link Title"
+    },
+    {
+      "type": "url",
+      "id": "secound_box_button_url",
+      "label": "Secound Box Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "first",
+      "name": "First Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "first_image",
+          "label": "First Block Image"
+        }
+      ]
+    },
+    {
+      "type": "second",
+      "name": "Second Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "secound_image",
+          "label": "Second Block Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Form Watch Text"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,342 @@
+<style>
+      :root {
+        --rotate-change-hour: 30deg;
+        --rotate-change-minute: 60deg;
+        --rotate-change-second: 300deg;
+        --rotate-change-date: 0deg;
+        --rotate-change-week: 90deg;
+        --rotate-change-week8113: 90deg;
+        --rotate-change-ampm1541: 0deg;
+        --rotate-change-hourbased: 90deg;
+        --static-hour: 30deg;
+        --static-minute: 60deg;
+        --static-second: 300deg;
+        --static-date: 0deg;
+        --static-change-week8113: 90deg;
+        --static-change-week: 90deg;
+        --static-ampm1541: 0deg;
+        --static-hourbased: 90deg;
+      }
+      .dial {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .dial img {
+        max-width: 90%;
+        opacity: 1 !important;
+      }
+
+      .dial .hand{
+        display: none;
+      }
+
+      .hand.hour-hand {
+        right: {{product.metafields.realtime.hour_position_right}}%;
+        position: absolute;
+        top: {{product.metafields.realtime.hour_position_top}}%;
+        width: {{product.metafields.realtime.hour_width}}%;
+        height: auto;
+        z-index: 10;
+        transform-origin: {{product.metafields.realtime.hour_transform_origin}}%;
+        transform: rotate(var(--static-hour));
+        animation: hourMove 2s;
+      }
+
+      .hand.min-hand {
+        right: {{product.metafields.realtime.minute_position_right}}%;
+        position: absolute;
+        top: {{product.metafields.realtime.minute_position_top}}%;
+        height: auto;
+        width: {{product.metafields.realtime.minute_width}}%;
+        z-index: 11;
+        transform-origin: {{product.metafields.realtime.minute_transform_origin}}%;
+        transform: rotate(var(--static-minute));
+        animation: minuteMove 2s;
+      }
+
+      .hand.second-hand {
+        right: {{product.metafields.realtime.second_position_right}}%;
+        position: absolute;
+        top: {{product.metafields.realtime.second_position_top}}%;
+        width: {{product.metafields.realtime.second_width}}%;
+        height: auto;
+        z-index: 12;
+        transform-origin: {{product.metafields.realtime.second_transform_origin}}%;
+        transform: rotate(var(--static-second));
+        animation: secondMove 2s;
+      }
+
+      .date-window {
+        top:{{ product.metafields.realtime.date_position_top }}%;
+        left:{{ product.metafields.realtime.date_position_left }}%;
+        position: absolute;
+        z-index: 1;
+        clip-path: {{ product.metafields.realtime.date_clip_path}} ;
+        width: {{product.metafields.custom.realtime_date_width}}%;
+      }
+
+    {% if product.metafields.realtime.date_rotate_degree %}
+      .date-window{
+        transform: rotate({{product.metafields.realtime.date_rotate_degree}}deg);
+      }
+    {% endif %}
+      .date-window img {
+        background-color: transparent;
+        width: 100%;
+        height: 100%;
+        transform: rotate(var(--static-date));
+        animation: dateMove 2s;
+      }
+
+      .week-window {
+        top: {{ product.metafields.realtime.day_position_top }}%;
+        left: {{ product.metafields.realtime.day_positioj_left }}%;
+        position: absolute;
+        z-index: 1;
+        clip-path: {{ product.metafields.realtime.day_clippath }};
+        width: 20%;
+      }
+
+      {% if product.metafields.realtime.day_width %}
+        .week-window{
+          width: {{ product.metafields.realtime.day_width }}% !important;
+        }
+      {% endif %}
+      .week-window img {
+        background-color: transparent;
+        width: 100%;
+        height: 100%;
+        transform: rotate(var(--static-change-week));
+        animation: dayMove 2s;
+      }
+      @keyframes hourMove {
+        0% {transform: rotate(var(--static-hour));}
+        100% {transform: rotate(var(--rotate-change-hour));}
+      }
+      @keyframes secondMove {
+        0% {transform: rotate(var(--static-second));}
+        100% {transform: rotate(var(--rotate-change-second));}
+      }
+      @keyframes minuteMove {
+        0% {transform: rotate(var(--static-minute));}
+        100% {transform: rotate(var(--rotate-change-minute));}
+      }
+      @keyframes  {
+        0% {transform: rotate(var(--static-second));}
+        100% {transform: rotate(var(--rotate-change-second));}
+      }
+      @keyframes dateMove {
+        0% {transform: rotate(var(--static-date));}
+        100% {transform: rotate(var(--rotate-change-date));}
+      }
+      @keyframes dayMove {
+        0% {transform: rotate(var(--static-change-week));}
+        100% {transform: rotate(var(--rotate-change-week));}
+      }
+    @keyframes secondhourMove {
+      0% {transform: rotate(var(--static-second));}
+      100% {transform: rotate(var(--rotate-change-second));}
+    }
+
+      /* Working Chrono Start */
+    {% if product.metafields.realtime.enable_chrono %}
+    #buttonA,
+    #buttonB {
+      width: 6%;
+      height: 5%;
+      position: absolute;
+      cursor: pointer;
+      z-index: 0;
+    }
+      #buttonA {
+      background-image: url({{product.metafields.realtime.chrono_button_a_image | image_url }});
+      background-repeat: no-repeat;
+      top: {{product.metafields.realtime.chrono_button_a_position_top}}%;
+      right: {{product.metafields.realtime.chrono_button_a_position_right}}%;
+      transform: translate(0px) rotate(0deg);
+      transition: transform 0.05s linear;
+      animation: buttonChrono 0.5s;
+    }
+    {% if product.metafields.realtime.bt_a_bg_size %}
+      #buttonA{
+        background-size: {{ product.metafields.realtime.bt_a_bg_size }}%;
+      }
+    {% else %}
+      #buttonA{
+        background-size: 80%;
+      }
+    {% endif %}
+    #buttonB {
+      background-image: url({{product.metafields.realtime.chrono_button_b_image | image_url }});
+      background-repeat: no-repeat;
+      transform: translate(0px) rotate(0deg);
+      top: {{product.metafields.realtime.chrono_button_b_position_top}}%;
+      right: {{product.metafields.realtime.chrono_button_b_position_right}}%;
+      transition: transform 0.05s linear;
+    }
+    {% if product.metafields.realtime.bt_b_bg_size %}
+      #buttonB{
+        background-size: {{ product.metafields.realtime.bt_b_bg_size }}%;
+      }
+    {% else %}
+      #buttonB{
+        background-size: 80%;
+      }
+    {% endif %}
+    #chrono_mili_second {
+      width:auto;
+      position: absolute;
+      transition: transform 0.1s linear;
+      transform-origin: {% if product.metafields.realtime.chrono_mili_center_transform.value == true %}center{% else %}{% endif %} {{product.metafields.realtime.chrono_mili_transform_origin}}%;
+      height: {{product.metafields.realtime.chrono_mili_height}}%;
+      top: {{product.metafields.realtime.chrono_mili_position_top}}%;
+      left: {{product.metafields.realtime.chrono_mili_position_left}}%;
+      animation: chronoMiliMove 2s;
+    }
+
+    #chrono_second {
+      width:auto;
+      position: absolute;
+      transition: transform 0.1s linear;
+      transform-origin: {% if product.metafields.realtime.chrono_second_center_transform.value == true %}center{% else %}{% endif %} {{product.metafields.realtime.chrono_second_transform_origin}}%;
+      height: {{product.metafields.realtime.chrono_second_height}}%;
+      top: {{product.metafields.realtime.chrono_second_position_top}}%;
+      left: {{product.metafields.realtime.chrono_second_position_left}}%;
+      animation: chronoSecMove 2s;
+    }
+
+    #chrono_minute {
+      width:auto;
+      position: absolute;
+      transition: transform 0.1s linear;
+      transform-origin: {% if product.metafields.realtime.chrono_minute_center_transform.value == true %}center{% else %}{% endif %} {{product.metafields.realtime.chrono_minute_transform_origin}}%;
+      height: {{product.metafields.realtime.chrono_minute_height}}%;
+      top: {{product.metafields.realtime.chrono_minute_position_top}}%;
+      left: {{product.metafields.realtime.chrono_minute_position_left}}%;
+      animation: chronoMinMove 2s;
+    }
+     @keyframes chronoMiliMove {
+        0% {transform: rotate(0deg);}
+        100% {transform: rotate(1080deg);}
+      }
+      @keyframes chronoSecMove {
+        0% {transform: rotate(0deg);}
+        100% {transform: rotate(720deg);}
+      }
+      @keyframes chronoMinMove {
+        0% {transform: rotate(0deg);}
+        100% {transform: rotate(360deg);}
+      }
+     {% endif %}
+       /* Working Chrono End */
+
+      /* Working Week Gazedoom Hand Start */
+      {% if product.metafields.realtime.working_week_8113_6h %}
+      #chrono_week_hand {
+      width:auto;
+      position: absolute;
+      transform-origin: {% if product.metafields.realtime.working_week_8113_6h_hand_center_transform.value == true %}center{% else %}{% endif %} {{product.metafields.realtime.working_week_8113_6h_hand_transform}}%;
+      height: {{product.metafields.realtime.working_week_8113_6h_hand_height}}%;
+      top: {{product.metafields.realtime.working_week_8113_6h_hand_position_top}}%;
+      left: {{product.metafields.realtime.working_week_8113_6h_hand_position_left}}%;
+      transform: rotate(var(--static-change-week8113));
+      animation: chronoWeekMove 2s;
+    }
+      @keyframes chronoWeekMove {
+        0% {transform: rotate(var(--static-change-week8113));}
+        100% {transform: rotate(var(--rotate-change-week8113));}
+      }
+      {% endif %}
+       /* Working Week Gazedoom Hand End */
+      /* Automatic MoonStone Start */
+      #chrono_inner_1541 {
+        right: {{product.metafields.realtime.automatic_1541_inner_pos_right}}%;
+        position: absolute;
+        top: {{product.metafields.realtime.automatic_1541_inner_pos_top}}%;
+        width: {{product.metafields.realtime.automatic_1541_inner_width}}%;
+        height: auto;
+        z-index: 5;
+        transform-origin: {{product.metafields.realtime.automatic_1541_inner_transform}}%;
+        animation: swing 0.3s infinite ease-in-out;
+      }
+      @keyframes swing {
+            0%, 100% {
+                transform: rotate(-90deg);
+            }
+            50% {
+                transform: rotate(90deg);
+            }
+        }
+
+      #chrono_outer_1541 {
+        right: {{product.metafields.realtime.automatic_1541_outer_pos_right}}%;
+        position: absolute;
+        top: {{product.metafields.realtime.automatic_1541_outer_pos_top}}%;
+        width: {{product.metafields.realtime.automatic_1541_outer_width}}%;
+        height: auto;
+        z-index: 5;
+      }
+
+      #sunmoon_inner_1541 {
+        right: {{product.metafields.realtime.automatic_ampm_1541_inner_pos_right}}%;
+        position: absolute;
+        top: {{product.metafields.realtime.automatic_ampm_1541_inner_pos_top}}%;
+        width: {{product.metafields.realtime.automatic_ampm_1541_inner_width}}%;
+        height: auto;
+        z-index: 5;
+        transform-origin: {{product.metafields.realtime.automatic_ampm_1541_inner_transform}}%;
+        transform: rotate(var(--static-ampm1541));
+        animation: sunMoonMove 2s;
+      }
+      @keyframes sunMoonMove {
+        0% {transform: rotate(var(--static-ampm1541));}
+        100% {transform: rotate(var(--rotate-change-ampm1541));}
+      }
+      @keyframes sunMoonHandMove {
+        0% {transform: rotate(var(--static-hourbased));}
+        100% {transform: rotate(var(--rotate-change-hourbased));}
+      }
+      #sunmoon_outer_1541 {
+        right: {{product.metafields.realtime.automatic_ampm_1541_outer_pos_right}}%;
+        position: absolute;
+        top: {{product.metafields.realtime.automatic_ampm_1541_outer_pos_top}}%;
+        width: {{product.metafields.realtime.automatic_ampm_1541_outer_width}}%;
+        height: auto;
+        z-index: 5;
+      }
+      /* Automatic MoonStone End */
+
+  /* Urbane Moon Start */
+    #day_night_inner_image {
+        right: {{product.metafields.realtime.day_night_inner_image_right}}%;
+        position: absolute;
+        top: {{product.metafields.realtime.day_night_inner_image_top}}%;
+        width: {{product.metafields.realtime.day_night_inner_image_width}}%;
+        height: auto;
+        z-index: 5;
+        transform-origin: {{product.metafields.realtime.day_night_inner_image_transform}}%;
+        transform: rotate(var(--static-ampm1541));
+        animation: sunMoonMove 2s;
+      }
+    #day_night_outer_image {
+        right: {{product.metafields.realtime.day_night_outer_image_right}}%;
+        position: absolute;
+        top: {{product.metafields.realtime.day_night_outer_image_top}}%;
+        width: {{product.metafields.realtime.day_night_outer_image_width}}%;
+        height: auto;
+        z-index: 5;
+      }
+    #day_night_second_hand {
+        right: {{product.metafields.realtime.day_night_second_hand_right}}%;
+        position: absolute;
+        top: {{product.metafields.realtime.day_night_second_hand_top}}%;
+        width: {{product.metafields.realtime.day_night_second_hand_width}}%;
+        height: auto;
+        z-index: 5;
+        transform-origin: {{product.metafields.realtime.day_night_second_hand_transform}}%;
+        animation: sunMoonHandMove 2s;
+
+      }
+  /* Urbane Moon End */
+</style>

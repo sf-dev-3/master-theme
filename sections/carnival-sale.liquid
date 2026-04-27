@@ -1,0 +1,136 @@
+<style>
+section.biggest-sale {
+    padding: 50px 0 100px;
+}
+.biggest-sale .container{
+    max-width: 828px;
+}
+.big-sale-row {
+    background: #015095;
+    display: flex;
+    align-items: center;
+}
+div#shopify-section-template--15772803727569__50d276b6-9fe9-4f48-9fc5-a0a4dfc9f6c1 .big-sale-row {
+    background: #00bfd2;
+}
+.big-sale-row .col-left {
+    width: 32%;
+}
+.big-sale-row .col-right {
+    width: 68%;
+    text-align: center;
+}
+.big-sale-row h2 {
+    font-size: 48px;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    margin: 0;
+    line-height: 1;
+}
+.big-sale-row p {
+    margin: 0;
+    color: #fff;
+    font-size: 24px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+.big-sale-row .col-right {
+   text-align: center;
+}
+.big-sale-row .col-left img {
+    vertical-align: top;
+    margin: -70px 0 -83px;
+}
+div#shopify-section-template--15772803727569__f1fc61c5-0ff4-42ab-a84e-5433cdf7f07e .big-sale-row h2 {
+    font-size: 36px;
+}
+@media screen and (max-width: 767px){
+    section.biggest-sale {
+        padding: 50px 0 70px;
+    }
+    section.biggest-sale .container {
+        padding: 0 20px;
+    }
+    .big-sale-row h2{
+        font-size: 42px;
+    }
+    .big-sale-row p{
+        font-size: 20px;
+    }
+    div#shopify-section-template--15772803727569__f1fc61c5-0ff4-42ab-a84e-5433cdf7f07e .big-sale-raw h2 {
+        font-size: 30px;
+    }
+    div#shopify-section-template--15772803727569__f1fc61c5-0ff4-42ab-a84e-5433cdf7f07e .big-sale-raw {
+        padding: 10px 0;
+    }
+}
+@media screen and (max-width: 480px){
+    .big-sale-row {
+        flex-direction: column;
+    }
+    .big-sale-row .col-left {
+        width: 100%;
+        text-align: center;
+    }
+    .big-sale-row .col-left img {
+        margin: -70px 0 -20px;
+    }
+    .big-sale-row .col-right {
+        width: 100%;
+        padding: 0 0 20px;
+    }
+    .big-sale-row p {
+        padding: 5px 0 0;
+    }
+    div#shopify-section-template--15772803727569__f1fc61c5-0ff4-42ab-a84e-5433cdf7f07e .big-sale-raw {
+        padding: 0;
+    }
+    div#shopify-section-template--15772803727569__50d276b6-9fe9-4f48-9fc5-a0a4dfc9f6c1 .big-sale-row h2 {
+        font-size: 36px;
+    }
+}
+</style>
+
+<section class="biggest-sale">
+    <div class="container">
+        <div class="big-sale-row">
+            <div class="col-left">
+                <img src="{{ section.settings.sale_img | img_url: 'master' }}" alt="">
+            </div>
+            <div class="col-right">
+                <h2>{{ section.settings.title }}</h2>
+                <p>{{ section.settings.sub_text }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "Biggest Sale",
+    "settings": [
+        {
+            "id": "sale_img",
+            "type": "image_picker",
+            "label": "Sale Image"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Section Title"
+        },
+        {
+            "type": "text",
+            "id": "sub_text",
+            "label": "Section Text"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Biggest Sale",
+            "category": "Image"
+        }
+    ]
+}
+{% endschema %}

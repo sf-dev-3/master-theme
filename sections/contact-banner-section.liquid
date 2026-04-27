@@ -1,0 +1,63 @@
+<style>
+.contact-banner-section{
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    padding: 200px 0;
+}
+.contact-banner-section .section-content{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+.contact-banner-section .section-content h1{
+    font-size: 50px;
+    line-height: 60px;
+    color: #fff;
+    margin: 0 0 10px;
+}
+.contact-banner-section .section-content p{
+    margin: 0;
+    font-size: 16px;
+    line-height: 26px;
+    color: #fff;
+}
+</style>
+
+<section class="contact-banner-section" style="background-image: url({{ section.settings.section_background_image | img_url: 'master' }});">
+    <div class="section-content">
+        <h1>{{ section.settings.section_title }}</h1>
+        {% if section.settings.section_details !=blank %}
+            <p>{{ section.settings.section_details }}</p>
+        {% endif %}
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "Contact Banner Section",
+    "settings": [
+        {
+            "id" : "section_background_image",
+            "type" : "image_picker",
+            "label" : "Section Background Image"
+        },
+        {
+            "id" : "section_title",
+            "type" : "text",
+            "label" : "Section Title"
+        },
+        {
+            "id" : "section_details",
+            "type" : "text",
+            "label" : "Section Details"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Contact Banner Section",
+            "category": "Text"
+        }
+    ]
+}
+{% endschema %}

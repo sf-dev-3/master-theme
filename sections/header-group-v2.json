@@ -1,0 +1,31 @@
+{
+  "type": "header",
+  "name": "t:sections.header-group.name",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar-v2",
+      "settings": {
+        "announcement_text": "Free shipping and returns over $50",
+        "announcement_link": "",
+        "announcement_closable": false
+      }
+    },
+    "header": {
+      "type": "header-v2",
+      "settings": {
+        "desktop_logo_width": 100,
+        "mobile_logo_width": 80,
+        "main_menu_link_list": "mega-menu-core-x",
+        "hover_menu": true,
+        "main_menu_alignment": "left-center",
+        "header_sticky": true,
+        "sticky_index": true,
+        "sticky_collection": true
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

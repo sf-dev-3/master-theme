@@ -1,0 +1,423 @@
+<style>
+  .triangle-icon-wrapper {
+    position: relative;
+    /* width: 395px; */
+    /* height: 400px; */
+    width: 455px;
+    height: 460px;
+    margin: 50px auto;
+  }
+
+  .ring-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    opacity: 0.5;
+  }
+
+  .circle-center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    z-index: 2;
+    line-height: 1.4;
+  }
+
+  .triangle-icon-item {
+    position: absolute;
+    width: 80px;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0.5;
+    transition: opacity 0.3s ease-in-out;
+    cursor: pointer;
+    z-index: 3;
+  }
+
+  .triangle-icon-item img {
+    width: 40px;
+    height: 40px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .triangle-icon-item.item-1 {
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .triangle-icon-item.item-2 {
+    /* bottom: 105px;
+    right: -7%; */
+    bottom: 125px;
+    right: -6%;
+  }
+
+  .triangle-icon-item.item-3 {
+    /* bottom: 105px;
+    left: -7%; */
+    bottom: 125px;
+    left: -5%;
+  }
+
+  .triangle-icon-item.is-active {
+    opacity: 1 !important;
+  }
+
+  .triangle-highlight-section{
+    margin-top:-80vh;
+  }
+  @media(max-width: 2560px){
+    .section-certified-imperfect .page-width{
+      margin-top: 390px !important;
+    }
+  }
+  @media(max-width:1920px){
+    .section-certified-imperfect .page-width {
+        margin-top: 160px !important;
+    }
+  }
+  @media (max-width: 1440px) {
+    .section-certified-imperfect .page-width {
+        margin-top: 90px !important;
+    }
+  }
+  @media(max-width: 1024px){
+    .section-certified-imperfect .page-width {
+        {% comment %} margin-top: 10px !important; {% endcomment %}
+    }
+    .triangle-icon-wrapper{
+      width: 415px;
+      height: 415px;
+    }
+    .triangle-icon-item.item-2 {
+      bottom: 112px;
+      right: -5%;
+    }
+    .triangle-icon-item.item-3 {
+      bottom: 111px;
+      left: -5%;
+    }
+  }
+    @media (max-width: 768px) {
+    #HeroEnv .triangle-highlight-section { margin-top: 0; }
+    .triangle-icon-wrapper {
+      width: 270px;
+      height: 270px;
+      margin: 30px auto;
+    }
+
+    .triangle-icon-item.item-2{
+      bottom: 108px;
+      right: -7%;
+    }
+
+    .triangle-icon-item.item-3 {
+      bottom: 102px;
+      left: -5%;
+    }
+
+    .triangle-icon-item.item-1{
+      top: -23px;
+    }
+
+    .triangle-icon-item {
+      font-size: 10px;
+    }
+
+    .circle-center-text {
+      width: 160px;
+      font-size: 14px;
+    }
+
+    .triangle-icon-item {
+      width: 60px;
+    }
+
+    .triangle-icon-item img{
+      width: 20px;
+      height: 20px;
+    }
+  }
+  @media(max-width: 768px) {
+      .section-certified-imperfect .page-width{
+        margin-top: 260px !important;
+      }
+      .triangle-icon-wrapper{
+        width: 380px;
+        height: 380px;
+      }
+    }
+  @media( max-width: 480px){
+    .section-certified-imperfect .page-width{
+      margin-top: 400px !important;
+    }
+
+    .triangle-icon-wrapper{
+      margin: 30px auto 0 auto;
+    }
+
+    .ring-image{
+      width: 90%;
+      height: 90%;
+      right: 0;
+      margin: auto;
+    }
+
+    .triangle-icon-item.item-3 {
+      bottom: 85px;
+      left: -3%;
+    }
+
+    .triangle-icon-item.item-2 {
+      bottom: 90px;
+      right: -1%;
+    }
+
+   .circle-center-text {
+        top: 32%;
+    }
+  }
+  @media( max-width: 425px){
+        .section-certified-imperfect .page-width {
+        margin-top: 260px !important;
+    }
+    .ring-image {
+        width: 70%;
+        height: 70%;
+        right: 0;
+        margin: auto;
+    }
+    .triangle-icon-item.item-2 {
+        bottom: 180px;
+        right: 9%;
+    }
+     .triangle-icon-item.item-3 {
+        bottom: 185px;
+        left: 10%;
+    }
+  }
+
+    @media( max-width:375px){
+      .circle-center-text {
+        top: 31%;
+        font-size: 11px;
+      }
+      .triangle-icon-item .circle-title{
+        font-size:8px;
+      }
+      .triangle-icon-item.item-3 {
+        bottom: 246px;
+        left: 14%;
+      }
+      .triangle-icon-item.item-2 {
+        bottom: 246px;
+        right: 13%;
+      }
+      .triangle-icon-item.item-1 {
+        top: -5px;
+      }
+      .ring-image{
+        width: 60%;
+        height: 60%;
+      }
+       .triangle-icon-wrapper {
+        width: 365px;
+        height: 430px;
+        {% comment %} margin: 30px auto; {% endcomment %}
+      }
+      #HeroEnv .block-photo_7tqGDJ .hero-product-inner{
+        transform: translate(-14%, 49%) !important;
+      }
+      #HeroEnv .block-photo_eKAWdi .hero-product-inner {
+        transform: translate(-7%, 8%) !important;
+      }
+      .section-certified-imperfect .page-width{
+        margin-top: 220px !important;
+      }
+    }
+
+    @media(max-width:320px){
+      .ring-image {
+        width: 80%;
+        height: 57%;
+      }
+      #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(2),
+      #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(2) {
+        top: 25%;
+        right: -119px;
+        transform: scalex(-1);
+      }
+      .triangle-icon-item.item-3 {
+        bottom: 225px;
+        left: 10%;
+      }
+      .triangle-icon-item.item-2 {
+        bottom: 225px;
+        right: 10%;
+      }
+      .triangle-icon-item.item-1{
+        top: -16px;
+      }
+      .triangle-icon-wrapper {
+        width: 320px;
+        height: 390px;
+      }
+      .circle-center-text {
+        top: 30%;
+      }
+      #HeroEnv .iblock-illustration_pHEydX .hero-product-inner {
+        transform: translate(-13%, 49%) !important;
+      }
+      .section-certified-imperfect .page-width{
+        margin-top: 270px !important;
+      }
+  }
+</style>
+<section
+  class="triangle-highlight-section"
+  id="triangle-loop-{{ section.id }}"
+
+  data-autoplay="{{ section.settings.autoplay_enabled }}"
+>
+  <div class="triangle-icon-wrapper">
+    {% if section.settings.ring_bg %}
+      <img src="{{ section.settings.ring_bg | img_url: 'master' }}" class="ring-image" alt="Ring Background">
+    {% endif %}
+
+    <div class="circle-center-text">
+      {{ section.settings.center_text }}
+    </div>
+
+    {% for block in section.blocks limit: 3 %}
+      <div class="triangle-icon-item item-{{ forloop.index }}">
+        {% if block.settings.icon %}
+          <img src="{{ block.settings.icon | img_url: '60x60' }}" alt="{{ block.settings.title }}">
+        {% endif %}
+        <div class="circle-title">{{ block.settings.title }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const container = document.getElementById("triangle-loop-{{ section.id }}");
+    const autoplayEnabled = container.dataset.autoplay === "true";
+    const items = container.querySelectorAll(".triangle-icon-item");
+    let currentIndex = 0;
+    let isPaused = false;
+    let isClicked = false;
+    let interval;
+
+    function updateOpacity() {
+      items.forEach((item, index) => {
+        item.classList.remove("is-active");
+        item.style.opacity = index === currentIndex ? "1" : "0.5";
+      });
+    }
+
+    function startLoop() {
+      interval = setInterval(() => {
+        if (!isPaused && !isClicked) {
+          currentIndex = (currentIndex + 1) % items.length;
+          updateOpacity();
+        }
+      }, 3000);
+    }
+
+    items.forEach((item, index) => {
+      item.addEventListener("mouseenter", () => {
+        isPaused = true;
+        if (!isClicked) {
+          currentIndex = index;
+          updateOpacity();
+        }
+      });
+
+      item.addEventListener("mouseleave", () => {
+        isPaused = false;
+      });
+
+      item.addEventListener("click", () => {
+        isClicked = true;
+        clearInterval(interval);
+        items.forEach(el => {
+          el.classList.remove("is-active");
+          el.style.opacity = "0.5";
+        });
+        item.classList.add("is-active");
+        item.style.opacity = "1";
+      });
+    });
+
+    if (autoplayEnabled) {
+      updateOpacity();
+      startLoop();
+    } else {
+      items.forEach((el, i) => {
+        el.style.opacity = i === 0 ? "1" : "0.5";
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Triangle Icon Section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "ring_bg",
+      "label": "Ring Background Image"
+    },
+    {
+      "type": "text",
+      "id": "center_text",
+      "label": "Center Text",
+      "default": "OUR SUSTAINABILITY PROMISE"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_enabled",
+      "label": "Enable Auto Play",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "triangle_icon",
+      "name": "Triangle Icon",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Sample"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Triangle Icons",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,512 @@
+<style>
+  section.offer-card-section {
+      padding: 50px 0;
+  }
+  section.offer-card-section .container {
+      max-width: 1230px;
+      margin: 0 auto;
+      padding: 0 15px;
+  }
+  section.offer-card-section .card-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+  }
+  section.offer-card-section .card-list .front-part {
+      border-radius: 30px;
+      padding: 50px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+  }
+  section.offer-card-section .card-list .front-part .left-content h3 {
+      font-size: 31px;
+      font-weight: 400;
+      text-transform: uppercase;
+      margin: 0;
+      line-height: 31px;
+  }
+  section.offer-card-section .card-list .front-part .left-content h2 {
+      font-size: 38px;
+      text-transform: uppercase;
+      margin: 0;
+      line-height: 38px;
+  }
+  section.offer-card-section .card-list .front-part .left-content p {
+      margin: 18px 0 28px;
+      color: #000000;
+      max-width: 350px;
+  }
+  section.offer-card-section .card-list .front-part .left-content a {
+      /* font-size: 32px; */
+      text-transform: uppercase;
+      font-weight: bold;
+      color: #fff;
+      background-color: #000;
+      line-height: 32px;
+      padding: 2% 4%;
+      display: inline-block;
+  }
+  section.offer-card-section .card-list .front-part .right-content {
+      width: 173px;
+  }
+  section.offer-card-section .card-list .front-part .right-content .use-code-info {
+      background-color: #fff;
+      text-align: center;
+      border: 1px solid #000;
+      cursor: pointer;
+  }
+  section.offer-card-section .card-list .front-part .right-content .use-code-info h3 {
+      text-transform: uppercase;
+      font-size: 34px;
+      max-width: 90%;
+      margin: 0 auto;
+      line-height: 44px;
+      font-weight: 900;
+      padding: 10px 0;
+  }
+  .use-code-info .code-text {
+      background-color: #000;
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+  }
+  .use-code-info .code-text:after {
+      content: '';
+      background-image: url(https://cdn.shopify.com/s/files/1/0571/6223/6113/files/Untitled-3_8756e18b-91d2-48ed-ab8b-667d29a5d149.png?v=1707939139);
+      width: 63px;
+      height: 30px;
+      position: absolute;
+      top: -15px;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+  }
+  .use-code-info .code-text span {
+      font-size: 23px;
+      color: #fff;
+      font-weight: bold;
+      line-height: 32px;
+  }
+  .use-code-info .code-text svg {
+      fill: #fff;
+  }
+  .use-code-info .code-text button {
+      padding: 0;
+  }
+  .card-list .card-box {
+      position: relative;
+      transition: transform 1.5s;
+      transform-style: preserve-3d;
+  }
+  .card-list .card-box.active {
+      transform: rotateY(180deg);
+  }
+  .card-list .card-box .back-part {
+      border-radius: 30px;
+      padding: 2% 5%;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      transform: rotateY(180deg);
+      transition: transform 1.5s;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      display:none;
+  }
+  .card-list .card-box.active .back-part {
+      display: block;
+  }
+  .card-list .card-box .back-part .content {
+      overflow-y: scroll;
+      height: 100%;
+  }
+  .card-list .card-box .back-part .content h2 {
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0 0 25px;
+  }
+  .card-list .card-box .back-part .content h2 span {
+      font-weight: 400;
+  }
+  .card-list .card-box .back-part .content p {
+      margin: 0 0 5px;
+      font-size: 16px;
+  }
+  .card-list .card-box .back-part .content ul li {
+      font-size: 16px;
+      line-height: 26px;
+  }
+  .card-list .card-box .back-part a.flip-front {
+      display: inline-block;
+      position: absolute;
+      right: 40px;
+      bottom: 10px;
+  }
+  .card-list .card-box .back-part a.flip-front svg {
+      width: 30px;
+      height: 30px;
+  }
+  section.offer-card-section .card-list .front-part .right-content .countdown {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 0 15px;
+      gap: 15px;
+  }
+  section.offer-card-section .card-list .front-part .right-content .countdown div span {
+      font-size: 24px;
+      font-weight: bold;
+      position: relative;
+  }
+  section.offer-card-section .card-list .front-part .right-content .countdown div span:after {
+      content: ':';
+      position: absolute;
+      right: -10px;
+      top: -1px;
+  }
+  section.offer-card-section .card-list .front-part .right-content .countdown div:last-child span:after {
+      display: none;
+  }
+  section.offer-card-section .card-list .front-part .right-content .countdown div span:empty {
+      display: none;
+  }
+  .card-list .card-box .back-part .content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .card-list .card-box .back-part .content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+  .card-list .card-box .back-part .content::-webkit-scrollbar-thumb {
+      border: 2px solid rgb(55 55 55 / 70%);
+      padding: 2px;
+      border-radius: 8px;
+  }
+  .use-code-info .code-text span.tooltip {
+      position: absolute;
+      bottom: -10px;
+      font-size: 15px;
+      right: -20px;
+      padding: 5px;
+      line-height: 15px;
+      background-color: #fff;
+      color: #000;
+      border-radius: 5px;
+      z-index: 1;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.5s all;
+  }
+  .use-code-info .code-text button.active ~ span.tooltip,
+  .use-code-info.active .code-text button ~ span.tooltip{
+      opacity: 1;
+      visibility: visible;
+  }
+  .use-code-info .code-text span.tooltip:after {
+      content: '';
+      border: solid #fff;
+      border-width: 0 3px 3px 0;
+      display: inline-block;
+      padding: 4px;
+      transform: rotate(-135deg);
+      -webkit-transform: rotate(-135deg);
+      position: absolute;
+      top: -2px;
+      left: calc(50% - 0.5px);
+  }
+  @media screen and (max-width: 1024px){
+      section.offer-card-section .card-list .front-part .left-content h3{
+          font-size: 20px;
+          line-height: 30px;
+      }
+      section.offer-card-section .card-list .front-part .left-content h2{
+          font-size: 28px;
+          line-height: 28px;
+      }
+      section.offer-card-section .card-list .front-part .left-content a{
+          font-size: 18px;
+          line-height: 28px;
+          padding: 10px 30px;
+      }
+      section.offer-card-section .card-list .front-part .left-content p{
+          font-size: 16px;
+          line-height: 26px;
+      }
+  }
+  @media screen and (max-width: 991px){
+      .offer-banner-section{
+          padding: 200px 0;
+      }
+      section.offer-card-section .card-list{
+          grid-template-columns: repeat(1, 1fr);
+          gap: 50px;
+      }
+      section.offer-card-section .card-list .front-part .right-content .countdown div span{
+          font-size: 18px;
+      }
+  }
+  @media screen and (max-width: 767px){
+      .offer-banner-section {
+          padding: 70px 0;
+      }
+      section.offer-card-section .card-list .front-part{
+          padding: 30px 10px;
+      }
+      section.offer-card-section .card-list .front-part .right-content{
+          width: 150px;
+      }
+      section.offer-card-section .card-list .front-part .right-content .use-code-info h3{
+          font-size: 24px;
+      }
+      .use-code-info .code-text span{
+          font-size: 18px;
+      }
+      section.offer-card-section .card-list .front-part .left-content p{
+          margin: 8px 0 28px;
+      }
+  }
+</style>
+
+<section class="offer-card-section">
+  <div class="container">
+    <div class="card-list">
+      {% for block in section.blocks %}
+        <div class="card-box">
+          <div
+            class="front-part"
+            style="{% if block.settings.card_background_color !=blank %}background-color: {{ block.settings.card_background_color }};{% endif %}{% if block.settings.card_background_image !=blank %}background-image: url({{ block.settings.card_background_image | img_url: 'master' }});{% endif %}"
+          >
+            <div class="left-content">
+              <h3>{{ block.settings.section_subtitle }}</h3>
+              <h2>{{ block.settings.section_title }}</h2>
+              <p>{{ block.settings.section_details }}</p>
+              <a href="javascript:;" class="flip-back">{{ block.settings.button_text }}</a>
+            </div>
+            <div class="right-content">
+              {% if block.settings.full_date != blank or block.settings.date_hours != blank %}
+                <div class="countdown">
+                  <div>
+                    <span class="number days"></span>
+                  </div>
+                  <div>
+                    <span class="number hours"></span>
+                  </div>
+                  <div>
+                    <span class="number minutes"></span>
+                  </div>
+                  <div>
+                    <span class="number seconds"></span>
+                  </div>
+                </div>
+                <script>
+                                const newDate = new Date(`{{ block.settings.full_date }} {{ block.settings.date_hours }}:59`).getTime()
+                                const countdown = setInterval(() => {
+
+                                  const date = new Date().getTime()
+                                  const diff = newDate - date
+                                  // console.log(diff)
+
+                                  const month =  Math.floor((diff % (1000 * 60 * 60 * 24 * (365.25 / 12) * 365)) / (1000 * 60 * 60 * 24 * (365.25 / 12)))
+                                  const days = Math.floor(diff % (1000 * 60 * 60 * 24 * (365.25 / 12)) / (1000 * 60 * 60 * 24))
+                                  const hours =  Math.floor(diff % (1000 * 60 * 60 * 24) / (1000 * 60 * 60))
+                                  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))
+                                  const seconds = Math.floor((diff % (1000 * 60)) / 1000)
+
+                                  // console.log(month, days, hours, minutes, seconds)
+
+                                  document.querySelector(".seconds").innerHTML = seconds < 10 ? '0' + seconds * 1 : seconds
+                                  document.querySelector(".minutes").innerHTML = minutes < 10 ? '0' + minutes * 1 :minutes
+                                  document.querySelector(".hours").innerHTML = hours < 10 ? '0' + hours * 1 : hours
+                                  document.querySelector(".days").innerHTML = days < 10 ? '0' + days * 1 : days
+                                  document.querySelector(".months").innerHTML = month < 10 ? '0' + month * 1 : month
+
+                                  if(diff === 0){
+                                    clearInterval(countdown)
+                                    document.querySelector(".countdown").innerHTML = 'Offer Running....'
+                                  }
+                                }, 1000)
+                </script>
+              {% endif %}
+              <div class="use-code-info" onclick="copyText(this)">
+                <h3>{{ block.settings.use_code_title }}</h3>
+                <div class="code-text">
+                  <span class="textToCopy">{{ block.settings.code_text }}</span>
+                  <button type="button">
+                    <svg
+                      id="Layer_1"
+                      enable-background="new 0 0 24 24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <g><g><g><path d="m15.7 20.1h-9.4c-1 0-1.8-.8-1.8-1.8v-11.3c0-.1.1-.2.1-.3l4.8-4.8c.1-.1.2-.1.4-.1h5.9c1 0 1.8.8 1.8 1.8v14.7c0 1-.8 1.8-1.8 1.8zm-10.3-12.9v11.1c0 .5.4.9.9.9h9.4c.5 0 .9-.4.9-.9v-14.7c0-.5-.4-.9-.9-.9h-5.8z"/></g><g><path d="m8.4 7.5h-3.5c-.2 0-.3-.1-.4-.3 0-.2 0-.4.1-.5l4.8-4.8c.1-.1.4-.2.5-.1.2.1.3.2.3.4v3.5c0 1-.8 1.8-1.8 1.8zm-2.4-.9h2.4c.5 0 .9-.4.9-.9v-2.4z"/></g></g><g><path d="m18.9 23.4h-9.3c-1 0-1.8-.8-1.8-1.8v-1.9c0-.2.2-.4.5-.4h7.5c.5 0 .9-.4.9-.9v-12.9c0-.2.2-.4.5-.4h1.9c1 0 1.8.8 1.8 1.8v14.7c-.1 1-1 1.8-2 1.8zm-10.2-3.3v1.5c0 .5.4.9.9.9h9.4c.5 0 .9-.4.9-.9v-14.7c0-.5-.4-.9-.9-.9h-1.5v12.3c0 1-.8 1.8-1.8 1.8z"/></g></g>
+                    </svg>
+                  </button>
+                  <span class="tooltip">Code Copied</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="back-part"
+            style="{% if block.settings.card_background_color !=blank %}background-color: {{ block.settings.card_background_color }};{% endif %}{% if block.settings.card_background_image !=blank %}background-image: url({{ block.settings.card_background_image | img_url: 'master' }});{% endif %}"
+          >
+            <div class="content">
+              <h2>
+                {{ block.settings.validity_title -}}
+                <span>{{ block.settings.offer_date }}</span>
+              </h2>
+              {{ block.settings.offer_content }}
+            </div>
+            <a href="javascript:;" class="flip-front">
+              <svg
+                fill="#000000"
+                version="1.1"
+                id="Capa_1"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                width="800px"
+                height="800px"
+                viewBox="0 0 400.004 400.004"
+                xml:space="preserve"
+              >
+                <g> <path d="M382.688,182.686H59.116l77.209-77.214c6.764-6.76,6.764-17.726,0-24.485c-6.764-6.764-17.73-6.764-24.484,0L5.073,187.757 c-6.764,6.76-6.764,17.727,0,24.485l106.768,106.775c3.381,3.383,7.812,5.072,12.242,5.072c4.43,0,8.861-1.689,12.242-5.072 c6.764-6.76,6.764-17.726,0-24.484l-77.209-77.218h323.572c9.562,0,17.316-7.753,17.316-17.315 C400.004,190.438,392.251,182.686,382.688,182.686z"/> </g>
+              </svg>
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+  function copyText(button) {
+    var box = button.parentNode;
+    var spanText = box.querySelector(".textToCopy").innerText;
+    var tempTextArea = document.createElement("textarea");
+    tempTextArea.value = spanText;
+    document.body.appendChild(tempTextArea);
+    tempTextArea.select();
+    document.execCommand("copy");
+    document.body.removeChild(tempTextArea);
+  }
+  $('.flip-back').click(function(e){
+      e.preventDefault();
+      $(this).closest('.card-box').siblings().removeClass('active');
+      $(this).closest('.card-box').addClass('active');
+      return false;
+  });
+  $('.flip-front').click(function(e){
+      e.preventDefault();
+      $(this).closest('.card-box').removeClass('active');
+      return false;
+  });
+  $(".code-text button, .use-code-info").click(function(){
+      $(this).addClass("active");
+      setTimeout(function(){
+          $(".code-text button, .use-code-info").removeClass("active");
+      }, 1000);
+  });
+</script>
+
+{% schema %}
+{
+    "name": "Offer Card Section",
+    "settings": [],
+    "blocks": [
+        {
+            "type": "offer_card",
+            "name": "Offer Card",
+            "settings": [
+                {
+                    "id" : "card_background_color",
+                    "type" : "color",
+                    "label" : "Card Background Color"
+                },
+                {
+                    "id" : "card_background_image",
+                    "type" : "image_picker",
+                    "label" : "Card Background Image"
+                },
+                {
+                    "id" : "section_subtitle",
+                    "type" : "text",
+                    "label" : "Section Subtitle"
+                },
+                {
+                    "id" : "section_title",
+                    "type" : "text",
+                    "label" : "Section Title"
+                },
+                {
+                    "id" : "section_details",
+                    "type" : "text",
+                    "label" : "Section Details"
+                },
+                {
+                    "id" : "button_text",
+                    "type" : "text",
+                    "label" : "Button Text"
+                },
+                {
+                    "id" : "use_code_title",
+                    "type" : "text",
+                    "label" : "Use Code Title"
+                },
+                {
+                    "id" : "code_text",
+                    "type" : "text",
+                    "label" : "Code Text"
+                },
+                {
+                    "type" : "header",
+                    "content" : "Card Back Content"
+                },
+                {
+                    "id" : "validity_title",
+                    "type" : "text",
+                    "label"  : "Validity Title"
+                },
+                {
+                    "id" : "offer_date",
+                    "type" : "text",
+                    "label"  : "Offer Date"
+                },
+                {
+                    "id" : "offer_content",
+                    "type" : "richtext",
+                    "label"  : "Offer Content"
+                },
+                {
+                    "type": "text",
+                    "id": "full_date",
+                    "label": "Date",
+                    "default": "September 14, 2025",
+                    "info": "Add date format like: January 1, 2023"
+                },
+                {
+                    "type": "text",
+                    "id": "date_hours",
+                    "label": "Hours",
+                    "info": "Add date format like: 23:59 (Format on 24 hours.)"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Offer Card Section"
+        }
+    ]
+}
+{% endschema %}

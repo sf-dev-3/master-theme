@@ -1,0 +1,154 @@
+<!--/* snippets/index-info-popup CODE Start*/-->
+<style>
+  .popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+  }
+  #prototype-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 20px 10px 40px 20px;
+    border-radius: 5px;
+    width: 94%;
+    max-width: 400px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    z-index: 999;
+    height: auto;
+    max-height: 90vh;
+    display: none;
+  }
+  .popup-content {
+    height: 100%;
+    overflow: auto;
+  }
+  .prototype-content {
+    padding-right: 15px;
+  }
+  .prototype-content ul {
+    margin-left: 22px;
+  }
+  .close-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-weight: 900;
+    font-size: 22px;
+    cursor: pointer;
+    line-height: 22px;
+    vertical-align: top;
+    background: #000;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    text-align: center;
+    border-radius: 50px;
+  }
+  .prototype-popup-active .popup-overlay, .prototype-popup-active #prototype-popup{
+    display: block;
+  }
+  .prototype-popup-active {
+    overflow: hidden;
+  }
+  .prototype-content h2 {
+    text-align: center;
+  }
+  .popup-content::-webkit-scrollbar {
+    width: 6px;
+  }
+  .popup-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  .popup-content::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+  }
+  .popup-content::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+
+  button.js-close-button {
+    background: #000;
+    color: #fff;
+    padding: 5px 20px;
+    text-align: center;
+    display: block;
+    border-radius: 4px;
+    width: 100%;
+    max-width: 100px;
+    margin: 0 auto;
+
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, -30%);
+  }
+
+  @media screen and (max-height: 630px){
+    .popup-content {
+      /* overflow-y: scroll; */
+    }
+  }
+  @media screen and (max-width: 991px){
+    .popup-content {
+      /* overflow-y: scroll; */
+    }
+  }
+  @media screen and (max-width: 767px){
+    #prototype-popup{
+      max-height: 720px;
+    }
+    .prototype-content ul {
+      margin-left: 25px;
+    }
+  }
+  @media screen and (max-width: 575px){
+    .close-btn{
+      top: -12px;
+      right: -5px;
+    }
+  }
+</style>
+
+<div class="popup-overlay"></div>
+<div id="prototype-popup">
+  <div class="popup-content">
+    <span class="close-btn js-close-button">&times;</span>
+    <div class="prototype-content">
+      {{ settings.index_popup_content }}
+      <button class="js-close-button">Ok</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  $(document).ready(function() {
+    var $popup = $('#prototype-popup');
+    var $closeBtn = $('.js-close-button');
+    var $body = $('body');
+    if ($popup.length) {
+      setTimeout(function() {
+        $body.addClass('prototype-popup-active');
+        $closeBtn.on('click', function() {
+          $popup.hide();
+          $body.removeClass('prototype-popup-active');
+        });
+        $(window).on('click', function(event) {
+          if ($(event.target).is($popup)) {
+            $popup.hide();
+            $body.removeClass('prototype-popup-active');
+          }
+        });
+      }, 1500);
+    }
+  });
+</script>
+<!--/* snippets/index-info-popup CODE End */-->

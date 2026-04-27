@@ -1,0 +1,224 @@
+{% if product.has_only_default_variant %}
+  {%- else -%}
+<style>
+  .faq_tab-control .metafield-rich_text_field li strong {
+    display: none;
+  }
+  .product_specification .custom-content {
+    display: none;
+  }
+  .product_specification .custom-content > * {
+    width: 50%;
+    margin: 0;
+  }
+  .product_specification img {
+    opacity: 1 !important;
+  }
+  .product_specification{
+    margin-bottom: 0;
+  }
+  .product_specification .faq_d-display{
+    padding: 0;
+  }
+  .product_specification .faq_main_div {
+    margin: 10px 0 20px!important;
+  }
+
+  @media (max-width: 767px){
+    .product_specification .custom-content > *{
+      width: 100%;
+    }
+    .product_specification .custom-content {
+        flex-direction: column-reverse;
+        gap: 30px;
+    }
+    .product_specification .faq_d-details {
+      max-width: 100%;
+    }
+    .product_specification {
+      margin-bottom: -80px;
+    }
+  }
+</style>
+
+{%- if section.settings.space_around -%}
+  <div class="product_specification {{ product.type }}">
+{%- endif -%}
+  {%- unless section.settings.full_width -%}
+    <div class="page-width">
+  {%- endunless -%}
+
+    {% for variant in product.variants %}
+      <div class="custom-content" data-element="{{ variant.title | handle  }}_{{ variant.id }}">
+        <div class="custom__item align--center">
+          <div class="custom__item-inner">
+            <div class="rte">
+                <h2 style="text-transform: uppercase;">{{ section.settings.section_title }} </h2>
+              <div class="faq_main_div">
+                <div class="faq_d-display">
+                  <div class="faq_d-details">
+
+                    {% if product.type != 'Strap' %}
+                      <details class="faq_tab-control">
+                        <summary>{{ section.settings.case_sepcifactiion }}</summary>
+                        {% comment %}{{ variant.metafields.custom.variant_case_details_tab_description | metafield_tag }}{% endcomment %}
+
+                          <ul class="spec_ul">
+                            <li data-tooltip="Case height is the measurement of its length from the one lug to another, indicating its overall length.">Case Height: {{ variant.metafields.custom.variant_case_height }} mm </li>
+                            <li data-tooltip="Case width is the measurement of its horizontal size, indicating the distance between the two sides of the case.">Case Width: {{ variant.metafields.custom.variant_case_diameter }} mm </li>
+                            <li data-tooltip="Case color refers to the color of the watch's outer casing">Case Color: {{ variant.metafields.custom.variant_case_color }}</li>
+                            <li data-tooltip="Case thickness indicates how slim or thick the watch is when viewed from the side.">Case Thickness: {{ variant.metafields.custom.variant_case_thickness }} mm</li>
+                            <li data-tooltip="Case material refers to the substance used for the outer casing.">Case Material: {{ variant.metafields.custom.variant_case_material }}</li>
+                            <li data-tooltip="Case shape refers to the overall form of the watch's casing, such as round, or square.">Case Shape: {{ variant.metafields.custom.variant_case_shape }}</li>
+                            <li data-tooltip="Water resistance refers to its ability to withstand exposure to water.">Water Resistance: {{ variant.metafields.custom.variant_water_resistance }}</li>
+                            <li data-tooltip="Case back refers to the rear portion of the watch's casing that covers the movement.">Case Back: {{ variant.metafields.custom.variant_case_back }}</li>
+                            <li data-tooltip="Bezel refers to the ring or outer edge surrounding the watch dial.">Bezel: {{ variant.metafields.custom.variant_bezel }}</li>
+                          </ul>
+                      </details>
+                    {% endif %}
+
+                    <details class="faq_tab-control"{% if product.type == 'Strap' %} open{% endif %}>
+                      <summary>{{ section.settings.strap_sepcifactiion }}</summary>
+                     {% comment %} {{ variant.metafields.custom.variant_strap_details_tab_description | metafield_tag }}{% endcomment %}
+                      <ul class="spec_ul">
+                        <li data-tooltip="Strap color refers to the color or hue of the material used for the watch's strap or band.">Strap Color : {{ variant.metafields.custom.variant_strap_color }}</li>
+                        <li data-tooltip="Strap material refers to the substance used for the watch's band or strap.">Strap Material : {{ variant.metafields.custom.variant_strap_material }}</li>
+                        <li data-tooltip="Strap width refers to the measurement of the band's width.">Strap Width : {{ variant.metafields.custom.variant_strap_width }} mm</li>
+                        <li data-tooltip="Strap length refers to the measurement of the band's overall length.">Strap Length : {{ variant.metafields.custom.variant_strap_length }} cm</li>
+                        <li data-tooltip="Strap thickness refers to the measurement of the band's thickness or depth, indicating its overall bulkiness.">Strap Thickness : {{ variant.metafields.custom.variant_strap_thickness }} mm</li>
+                        <li data-tooltip="Strap finishing refers to the detailing applied to the strap material for aesthetic.">Finishing : {{ variant.metafields.custom.variant_strap_finishing }}</li>
+                        <li data-tooltip="Buckle refers to the pin used to fasten and secure the strap around the wrist.">Buckle : {{ variant.metafields.custom.variant_buckle }}</li>
+                      </ul>
+                    </details>
+
+                    {% if product.type != 'Strap' %}
+                      <details class="faq_tab-control">
+                        <summary>{{ section.settings.dial_sepcifactiion }}</summary>
+                        {% comment %}{{ variant.metafields.custom.variant_dial_details_tab_description | metafield_tag }}{% endcomment %}
+                        <ul class="spec_ul">
+                          <li data-tooltip="Dial diameter refers to the measurement of the circular area on the watch face.">Dial Diameter : {{ variant.metafields.custom.variant_dial_diameter }} mm</li>
+                          <li data-tooltip="Dial color refers to the color or hue of the watch face, available in a wide range of shades.">Dial Color : {{ variant.metafields.custom.variant_dial_color }}</li>
+                          <li data-tooltip="Dial finishing refers to the surface treatment or detailing applied to the watch face.">Finishing : {{ variant.metafields.custom.variant_dial_finishing }}</li>
+                          <li data-tooltip="Index refers to the hour markers or numerals on the dial indicating the time.">Index : {{ variant.metafields.custom.variant_index }}</li>
+                        </ul>
+                      </details>
+                    {% endif %}
+
+                    {% if product.type != 'Strap' %}
+                      <details class="faq_tab-control">
+                        <summary>{{ section.settings.movement_sepcifactiion }}</summary>
+                       {% comment %}{{ variant.metafields.custom.variant_movement_tab_description | metafield_tag }}{% endcomment %}
+                         <ul class="spec_ul">
+                          <li data-tooltip="Movement in a wristwatch refers to the mechanism that powers and regulates the watch's timekeeping.">Movement : {{ variant.metafields.custom.variant_movement }}</li>
+                          <li data-tooltip="Functions refer to additional features beyond basic timekeeping, such as chronograph, date display.">Functions : {{ variant.metafields.custom.variant_functions }}</li>
+                        </ul>
+                      </details>
+                    {% endif %}
+
+                    {% if product.type != 'Strap' %}
+                      <details class="faq_tab-control">
+                        <summary>{{ section.settings.other_sepcifactiion }}</summary>
+                        {% comment %}{{ variant.metafields.custom.variant_other_details_tab_description | metafield_tag }}{% endcomment %}
+                        <ul class="spec_ul">
+                          <li data-tooltip="Weight refers to the mass or heaviness of the watch.">Weight : {{ variant.metafields.custom.variant_weight }} gm</li>
+                          <li data-tooltip="Display type refers to how the time and information are presented on the watch face, such as analog or digital.">Display Type : {{ variant.metafields.custom.variant_display_type }}</li>
+                          <li data-tooltip="Model number is a unique identifier assigned to a specific watch model.">Model Number : {{ variant.metafields.custom.variant_model_number }}</li>
+                        </ul>
+                      </details>
+                    {% endif %}
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="custom__item align--center">
+          <div class="custom__item-inner">
+           <div class="aos-animate">
+                  {%- if variant.metafields.custom.variant_specification_image -%}
+                    <div class="image-wrap" style="height: 0; padding-bottom: 62.5%;">
+                      <img src="{{ variant.metafields.custom.variant_specification_image | img_url:'master' }}" alt="{{ variant.metafields.custom.variant_specification_image.alt }}" />
+                      <noscript>
+                        <img class="lazyloaded" src="{{ variant.metafields.custom.variant_specification_image | img_url: '400x' }}" alt="{{ variant.metafields.custom.variant_specification_image.alt }}">
+                      </noscript>
+                    </div>
+                    {%- else -%}
+                      <div class="image-wrap">
+                        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                      </div>
+                  {%- endif -%}
+                </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+
+  {%- unless section.settings.full_width -%}
+    </div>
+  {%- endunless -%}
+{%- if section.settings.space_around -%}
+  </div>
+{%- endif -%}
+{%- endif -%}
+{% schema %}
+  {
+    "name": "Product Specifications",
+    "class": "left-image-right-faq",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "t:sections.advanced-content.settings.full_width.label",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "space_around",
+        "label": "t:sections.advanced-content.settings.space_around.label",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "section_title",
+        "label": "Section Heading"
+      },
+      {
+        "type": "text",
+        "id": "case_sepcifactiion",
+        "label": "Case Specification Tab Heading",
+        "default": "Case Details"
+      },
+      {
+        "type": "text",
+        "id": "strap_sepcifactiion",
+        "label": "Strap Specification Tab Heading",
+        "default": "Strap Details"
+      },
+      {
+        "type": "text",
+        "id": "dial_sepcifactiion",
+        "label": "Dial Specification Tab Heading",
+        "default": "Dial Details"
+      },
+      {
+        "type": "text",
+        "id": "movement_sepcifactiion",
+        "label": "Movement Specification Tab Heading",
+        "default": "Movement"
+      },
+      {
+        "type": "text",
+        "id": "other_sepcifactiion",
+        "label": "Other Details Specification Tab Heading",
+        "default": "Other Details"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Product Specifications"
+      }
+    ]
+  }
+{% endschema %}

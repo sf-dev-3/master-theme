@@ -1,0 +1,213 @@
+<style>
+section.logo-text-sylvi .container {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: block;
+    width: 100%;
+    padding: 0 15px;
+}
+section.logo-text-sylvi .logo-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 100px;
+}
+section.logo-text-sylvi .logo-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+section.logo-text-sylvi .sylvi-image img {
+    height: 80px;
+    width: 80px;
+}
+section.logo-text-sylvi .sylvi-details h3 {
+    font-family: 'Futura' , sans-serif;
+    text-transform: capitalize;
+    font-size: 20px;
+    line-height: 28px;
+    color: #000;
+    font-weight: 800;
+    margin: 0;
+}
+section.logo-text-sylvi .sylvi-details p {
+    font-family: 'Futura' , sans-serif;
+    font-size: 16px;
+    color: #000;
+    font-weight: 400;
+    margin: 0;
+}
+section.logo-text-sylvi {
+    background-color:{{section.settings.bg_color}};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    border-top: 2px solid #EDEDED;
+    border-bottom: 2px solid #EDEDED;
+    margin-bottom: 15px;
+}
+@media screen and (max-width: 1024px) {
+  section.logo-text-sylvi {
+    padding-top: {{ section.settings.padding_top_tablet }}px;
+    padding-bottom: {{ section.settings.padding_bottom_tablet }}px;
+  }
+  section.logo-text-sylvi .logo-details {
+    gap: 30px;
+  }
+  section.logo-text-sylvi .logo-content {
+    flex-direction: column;
+  }
+  .sylvi-details {
+    text-align: center;
+  }
+}
+@media screen and (max-width: 767px) {
+  section.logo-text-sylvi {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+  section.logo-text-sylvi .logo-details {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0;
+  }
+  section.logo-text-sylvi .logo-content {
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+</style>
+
+<section class="logo-text-sylvi">
+  <div class="container">
+    <div class="logo-details">
+     {% for block in section.blocks %}
+       <div class="logo-content">
+         <div class="sylvi-image">
+           {%- if block.settings.logo_img != blank -%}
+            <img src="{{ block.settings.logo_img | img_url:'master' }}">
+           {% endif %}
+         </div>
+         <div class="sylvi-details">
+           <h3>{{ block.settings.logo_title }}</h3>
+           {{ block.settings.logo_info }}
+         </div>
+       </div>
+     {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Logo Text Sylvi",
+    "settings": [
+      {
+            "id" : "bg_color",
+            "type" : "color",
+            "label" : "Background color"
+      },
+      {
+            "type" : "header",
+            "content" : "Desktop Section Padding"
+      },
+      {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 5,
+            "unit": "px",
+            "label": "Padding Top",
+            "default": 70
+      },
+      {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 5,
+            "unit": "px",
+            "label": "Padding Bottom",
+            "default": 70
+      },
+      {
+            "type" : "header",
+            "content" : "Tablet Section Padding"
+      },
+      {
+            "type": "range",
+            "id": "padding_top_tablet",
+            "min": 0,
+            "max": 200,
+            "step": 5,
+            "unit": "px",
+            "label": "Padding Top",
+            "default": 25
+      },
+      {
+            "type": "range",
+            "id": "padding_bottom_tablet",
+            "min": 0,
+            "max": 200,
+            "step": 5,
+            "unit": "px",
+            "label": "Padding Bottom",
+            "default": 25
+      },
+      {
+            "type" : "header",
+            "content" : "Mobile Section Padding"
+      },
+      {
+            "type": "range",
+            "id": "padding_top_mobile",
+            "min": 0,
+            "max": 200,
+            "step": 5,
+            "unit": "px",
+            "label": "Padding Top",
+            "default": 25
+      },
+      {
+            "type": "range",
+            "id": "padding_bottom_mobile",
+            "min": 0,
+            "max": 200,
+            "step": 5,
+            "unit": "px",
+            "label": "Padding Bottom",
+            "default": 25
+      }
+    ],
+    "blocks": [
+    {
+      "type": "text",
+      "name": "benefits",
+      "settings": [
+        {
+          "id" : "logo_img",
+          "type" : "image_picker",
+          "label" : "Logo Image"
+        },
+        {
+          "id" : "logo_title",
+          "type" : "text",
+          "label" : "Logo Title"
+        },
+        {
+          "id" : "logo_info",
+          "type" : "richtext",
+          "label" : "Logo Info"
+        }
+      ]
+    }
+  ],
+     "presets": [
+    {
+      "name": "Logo Text Sylvi"
+    }
+  ]
+}
+{% endschema %}

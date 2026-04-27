@@ -1,0 +1,285 @@
+{%- liquid
+  assign isEmpty = true
+
+  if section.blocks.size > 0
+    assign isEmpty = false
+  endif
+-%}
+
+{%- if section.settings.divider -%}<div class="section--divider">{%- endif -%}
+<div id="{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="slider-section">
+  {% if section.settings.view_fullWidth == false %}
+  <div class="page-width">
+  {% endif %}
+    {%- if section.settings.title != blank -%}
+    <div class="section-header">
+      <h2 class="section-header__title">{{ section.settings.title }}</h2>
+    </div>
+    {% endif %}
+
+    <div class="slider" id="slider_{{ section.id }}">
+
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign collection = collections[block.settings.collection]
+          assign background_image = block.settings.collection_image
+          assign collections_title = block.settings.collections_title
+        -%}
+
+        <div class="slider__item">
+          <a href="{{ collection.url }}">
+            {%- assign img_url = background_image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                <img class="lazyload"
+                  src="{{ background_image | img_url: '300x' }}"
+                  data-src="{{ img_url }}"
+                  data-aspectratio="{{ background_image.aspect_ratio }}"
+                  data-sizes="auto"
+                  alt="{{ collections_title }}">
+
+                <noscript>
+                  <img class="lazyloaded"
+                    src="{{ background_image | img_url: '400x' }}"
+                    alt="{{ collections_title }}">
+                </noscript>
+            <h2>{{ collections_title }}</h2>
+          </a>
+        </div>
+      {%- endfor -%}
+
+      {% if isEmpty %}
+        <div class="page-width">
+          <div class="grid">
+            <div class="grid__item">
+              <div class="rte">
+                {{ 'home_page.onboarding.no_content' | t }}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+
+    </div>
+  {% if section.settings.view_fullWidth == false %}
+  </div>
+  {% endif %}
+</div>
+
+{%- if section.settings.divider -%}</div>{%- endif -%}
+
+{% schema %}
+{
+  "name": "Home Collection Slider",
+  "class": "index-section",
+  "max_blocks": 15,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.featured-collections.settings.title.label",
+      "default": "Collection list"
+    },
+    {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "t:sections.featured-collections.settings.divider.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "view_fullWidth",
+      "label": "Full Width Slider?",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Slider Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "slider_arrow",
+      "label": "Show Slider Arrows?",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "slider_dots",
+      "label": "Show Slider Dots?",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "slider_autoplay",
+      "label": "Show Slider Autoplay?",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "slider_slidesToShow",
+      "label": "Slides to Show",
+      "default": 4,
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "slider_speed",
+      "label": "Speed",
+      "default": 300,
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "unit": "ms"
+    },
+    {
+      "type": "range",
+      "id": "slider_autoplaySpeed",
+      "label": "Auto Play Speed",
+      "default": 3000,
+      "min": 1000,
+      "max": 9000,
+      "step": 1000,
+      "unit": "ms"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.featured-collections.presets.collection_list.name",
+      "blocks": [
+        {
+          "type": "collection",
+          "settings": {
+            "size": "wide"
+          }
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "t:sections.featured-collections.blocks.collection.name",
+      "settings": [
+        {
+          "id": "collection",
+          "type": "collection",
+          "label": "t:sections.featured-collections.blocks.collection.settings.collection.label"
+        },
+        {
+          "id": "collection_image",
+          "type": "image_picker",
+          "label": "Collection image"
+        },
+        {
+          "id": "collections_title",
+          "type": "text",
+          "label": "Collection Title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Collection Slider"
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+  .slick-slider {
+    min-width: 0;
+  }
+  .slick-list {
+    overflow: hidden;
+  }
+  .slick-track {
+    display: flex;
+    align-items: flex-start;
+  }
+  .slider {
+    position: relative;
+    padding: 5px;
+  }
+  @media (max-width: 767px) {
+    .slider {
+      padding: 5px;
+    }
+  }
+  .slider__item {
+    padding: 0px 3px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .slider__item img {
+    max-width: 100%;
+    border-radius: 10px;
+  }
+  .slider__item h2 {
+    text-align:center;
+    color: #333333;
+    font-weight: bold;
+    font-family: var(--typeHeaderPrimary),var(--typeHeaderFallback);
+    font-weight: var(--typeHeaderWeight);
+    letter-spacing: var(--typeHeaderSpacing);
+    line-height: var(--typeHeaderLineHeight);
+  }
+{% endstylesheet %}
+{% comment %}
+  https://shopify.dev/docs/themes/architecture/sections/section-assets#javascript
+  - Refer here to update data attributes.
+  - Remove Script tag and update the code to javascript block
+{% endcomment %}
+<script>
+  jQuery(document).ready(function($) {
+    $("#slider_{{ section.id }}").slick({
+      arrows: {{section.settings.slider_arrow}},
+      dots: {{section.settings.slider_dots}},
+      autoplay: {{section.settings.slider_autoplay}},
+      swipeToSlide: true,
+      slidesToShow: {{ section.settings.slider_slidesToShow }},
+      speed: {{section.settings.slider_speed}},
+      autoplaySpeed: {{section.settings.slider_autoplaySpeed}},
+      responsive: [{
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 2
+          }
+        },
+        {
+          breakpoint: 960,
+          settings: {
+            slidesToShow: 3
+          }
+        },
+        {
+          breakpoint: 320,
+          settings: {
+            slidesToShow: 2,
+            swipeToSlide: true
+          }
+        }
+      ]
+    });
+  });
+</script>
+{% javascript %}
+{% endjavascript %}

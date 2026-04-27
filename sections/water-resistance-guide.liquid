@@ -1,0 +1,145 @@
+<style>
+
+  .resistance-title h2{
+    text-align:center;
+    text-transform: uppercase;
+    margin: 0;
+    padding: 50px 0 60px 0;
+  }
+  .water-resistance-guide .water-resistance-content {
+    width: 100%;
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(4,1fr);
+}
+  {% if product.metafields.custom.water_resistant_depth == 3 or product.metafields.custom.water_resistant_depth == blank %}.water-resistance-part:nth-child(1)
+      {% else if product.metafields.custom.water_resistant_depth == 5 %} .water-resistance-part:nth-child(2)
+      {% else if product.metafields.custom.water_resistant_depth == 10 %} .water-resistance-part:nth-child(3)
+      {% else if product.metafields.custom.water_resistant_depth == 20 %} .water-resistance-part:nth-child(4)
+    {% endif %}
+  {
+    background: #000000;
+    background: -moz-linear-gradient(top,  #000000 2%, #333333 100%);
+    background: -webkit-linear-gradient(top,  #000000 2%,#333333 100%);
+    background: linear-gradient(to bottom,  #000000 2%,#333333 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#000000', endColorstr='#333333',GradientType=0 );
+    padding-bottom:30px;
+}
+  {% if product.metafields.custom.water_resistant_depth == 3 or product.metafields.custom.water_resistant_depth == blank %}.water-resistance-part:nth-child(1) h3, .water-resistance-part:nth-child(1) p
+     {% else if product.metafields.custom.water_resistant_depth == 5 %}.water-resistance-part:nth-child(2) h3, .water-resistance-part:nth-child(2) p
+     {% else if product.metafields.custom.water_resistant_depth == 10 %}.water-resistance-part:nth-child(3) h3, .water-resistance-part:nth-child(3) p
+     {% else if product.metafields.custom.water_resistant_depth == 20 %}.water-resistance-part:nth-child(4) h3, .water-resistance-part:nth-child(4) p
+   {% endif %}
+   {
+    color:#fff;
+  }
+  .water-resistance-guide .water-resistance-content img{
+    width:100%;
+  }
+  .water-resistance-part .details-content {
+    margin-top: 6%;
+    line-height: normal;
+    height: auto;
+    padding-left: 8%;
+    color: rgba(0,0,0,1);
+    font-size: 22px;
+}
+  .water-resistance-part p.meter-text {
+    margin: 0;
+    padding-bottom: 16px;
+    font-weight: bolder;
+}
+  .water-resistance-part p.details {
+    margin: 0;
+    padding-bottom: 16px;
+}
+   .water-resistance-guide img {
+    max-width: 100%;
+  }
+   @media screen and (max-width: 1024px){
+     .resistance-title h2 {
+    font-size: 25px;
+    line-height: 35px;
+    padding: 25px 0 30px 0;
+  }
+   }
+  @media screen and (max-width:767px){
+    .water-resistance-guide .water-resistance-content {
+    grid-template-columns: repeat(2,1fr);
+      margin:0 0 25px;
+}
+  }
+</style>
+<section class="water-resistance-guide">
+  <div class="resistance-title">
+    <h2>{{ section.settings.title }}</h2>
+  </div>
+    <div class="water-resistance-content">
+      {% for block in section.blocks %}
+          <div class="water-resistance-part">
+            <a href="{{ block.settings.link }}">
+            <div class="image-content">
+              <img src="{{ block.settings.images | img_url: 'master' }}" alt="{{ block.settings.atm_text }}">
+            </div>
+            <div class="details-content">
+              <h3 class="atm-text">{{ block.settings.atm_text }}</h3>
+              <p class="meter-text">{{ block.settings.meter_text }}</p>
+              <p class="details">{{ block.settings.details }}</p>
+            </div>
+            </a>
+          </div>
+      {% endfor %}
+    </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Water Resistance Guide",
+    "settings": [
+      {
+        "id":"title",
+        "type":"text",
+        "label":"Title"
+      }
+    ],
+    "blocks":[
+      {
+        "name":"Service",
+        "type":"service",
+              "settings":[
+               {
+                  "id" : "images",
+			  "type" : "image_picker",
+			  "label" : "Image"
+                },
+                {
+                  "id" : "atm_text",
+			  "type" : "text",
+			  "label" : "Text"
+                },
+                {
+                  "id" : "meter_text",
+			  "type" : "text",
+			  "label" : "Meter Text"
+                },
+                {
+                  "id" : "details",
+			  "type" : "text",
+			  "label" : "Details"
+                },
+                {
+                  "id" : "link",
+			  "type" : "url",
+			  "label" : "Link"
+                }
+              ]
+          }
+       ],
+     "presets" :[
+      {
+        "name":"Water Resistance Guide",
+        "category" : "text"
+      }
+    ]
+  }
+{% endschema %}

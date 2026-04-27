@@ -1,0 +1,240 @@
+<style>
+  section.career-activity {
+    margin: 50px auto;
+    /* padding-bottom: 50px; */
+  }
+  section.career-activity p.section-text {
+      text-align: center;
+      margin: 0 0 50px;
+  }
+  .career-activity-section .image-wrapper {
+    padding-bottom: 132%;
+    background: #ccc;
+  }
+  .career-activity-section h3 {
+    font-size: 16px;
+    margin: 0;
+    text-transform: capitalize;
+    font-weight: 400;
+  }
+  .swiper.career-activity-swiper {
+      background: #ADBEC8;
+      padding: 50px 0 40px;
+  }
+  .career-activity-swiper .swiper-slide {
+      background: #fff;
+      height: auto;
+      border-radius: 40px;
+      padding: 30px 15px;
+  }
+  .career-activity-swiper .activity-block {
+      text-align: center;
+  }
+  .career-activity-swiper .activity-block h3 {
+      color: #07428b;
+      font-size: 18px;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+  }
+  .career-activity-swiper .activity-block p {
+      color: #313132;
+      font-size: 15px;
+      margin: 0;
+  }
+  .career-activity-arrow .slide-arrow::after{
+    display: none;
+  }
+  .career-activity-arrow {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0 0;
+    gap: 20px;
+  }
+  .career-activity-arrow .slide-arrow {
+    position: static;
+    height: auto;
+    display: flex;
+    margin: 0;
+  }
+  .career-activity-arrow .slide-arrow img {
+    vertical-align: top;
+    width: 27px;
+  }
+  .career-activity-arrow .slide-arrow img.left-arrow {
+    transform: rotate(180deg);
+  }
+  .career-activity-arrow .slide-arrow.swiper-button-disabled {
+    opacity: 0.35;
+  }
+  @media screen and (max-width: 1400px){
+    .swiper.career-activity-swiper {
+        padding: 50px 20px 40px;
+    }
+  }
+  @media screen and (max-width: 767px){
+    section.career-activity{
+      margin: 25px auto;
+    }
+    .career-activity .section-title-box{
+        padding: 0 15px;
+    }
+    section.career-activity .section-heading {
+        /* padding: 20px 0px 10px; */
+      margin: 25px auto;
+    }
+    section.career-activity p.section-text {
+        text-align: center;
+        margin: 0 0 20px;
+    }
+    .swiper.career-activity-swiper {
+        background: #ADBEC8;
+        padding: 30px 15px;
+    }
+    .career-activity-arrow{
+        margin: 25px auto;
+    }
+    .career-activity-swiper .swiper-slide {
+        border-radius: 10px;
+        padding: 15px;
+    }
+    .career-activity-swiper .activity-block h3{
+        font-size: 18px;
+        line-height: 24px;
+    }
+    .career-activity-swiper .activity-block p{
+        font-size: 13px;
+    }
+  }
+</style>
+
+
+
+<section class="career-activity">
+  <div class="container">
+    <div class="section-title-box">
+        {% if section.settings.section_title != blank %}
+          <div class="section-heading">
+          <h2>{{ section.settings.section_title }}</h2>
+          <p class="section-text">{{ section.settings.section_text }}</p>
+          </div>
+        {% endif %}
+    </div>
+
+    <div class="career-activity-box">
+        <!-- Swiper -->
+        <div class="swiper career-activity-swiper">
+          <div class="swiper-wrapper">
+              {% for block in section.blocks %}
+                <div class="swiper-slide">
+                  <div class="activity-block">
+                      <div class="activity-icon">
+                        {% if block.settings.activity_icon != blank %}
+                          <img class="image" src="{{ block.settings.activity_icon | image_url }}" width="auto" height="auto" alt="{{ block.settings.activity_icon.alt }}" />
+                        {% else %}
+                          {{ 'product-5' | placeholder_svg_tag: 'image' }}
+                        {% endif %}
+                      </div>
+                      <div class="activity-text">
+                          <h3>{{ block.settings.activity_title }}</h3>
+                          <p>{{ block.settings.activity_text }}</p>
+                      </div>
+                  </div>
+                </div>
+              {% endfor %}
+          </div>
+          <!-- <div class="swiper-pagination"></div> -->
+        </div>
+        <div class="career-activity-arrow">
+            <div class="activity-button-prev slide-arrow"><img class="left-arrow" src="https://cdn.shopify.com/s/files/1/0571/6223/6113/files/next.png?v=1703270337" alt="Next Slide Arrow"></div>
+            <div class="activity-button-next slide-arrow"><img class="right-arrow" src="https://cdn.shopify.com/s/files/1/0571/6223/6113/files/next.png?v=1703270337" alt="Previous Slide Arrow"></div>
+        </div>
+    </div>
+
+
+  </div>
+</section>
+{%- if section.settings.divider -%}<hr class="footer_hr">{%- endif -%}
+<script>
+    var swiper = new Swiper(".career-activity-swiper", {
+      slidesPerView: 2,
+      spaceBetween: 20,
+      navigation: {
+        nextEl: ".activity-button-next",
+        prevEl: ".activity-button-prev",
+      },
+      breakpoints: {
+        768: {
+          slidesPerView: 3,
+          spaceBetween: 20,
+        },
+        1080: {
+          slidesPerView: 4,
+          spaceBetween: 20,
+        },
+        1400: {
+          slidesPerView: 5,
+          spaceBetween: 30,
+        },
+      },
+    });
+  </script>
+
+
+{% schema %}
+  {
+    "name": "Career Activity",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section_title",
+        "label": "Section Heading",
+        "default": "Opportunities at sylvi"
+      },
+      {
+        "type": "text",
+        "id": "section_text",
+        "label": "Section Sub Text"
+      },
+      {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Divider",
+      "default": false
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Slide",
+        "type": "slide",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "activity_icon",
+            "label": "Image"
+          },
+          {
+            "type": "text",
+            "id": "activity_title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "activity_text",
+            "label": "Text"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Career Activity"
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

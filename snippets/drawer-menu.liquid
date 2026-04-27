@@ -1,0 +1,451 @@
+{%- liquid
+  assign animation_row = 2
+  assign drawer_position = 'right'
+  if logo_alignment == 'center'
+    assign drawer_position = 'left'
+  endif
+-%}
+
+<div id="NavDrawer" class="drawer drawer--{{ drawer_position }}">
+  <div class="drawer__contents">
+    <div class="drawer__fixed-header">
+      <div class="drawer__header appear-animation appear-delay-{{ animation_row }}">
+        <div class="drawer__title">Menu</div>
+        <div class="drawer__close">
+          <button type="button" class="drawer__close-button js-drawer-close">
+            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64">
+              <path d="M19 17.61l27.12 27.13m0-27.12L19 44.74"/>
+            </svg>
+            <span class="icon__fallback-text">{{ 'general.drawers.close_menu' | t }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer__scrollable">
+      <ul class="mobile-nav" role="navigation" aria-label="Primary">
+        {%- for link in main_menu.links -%}
+          {%- liquid
+            assign animation_row = animation_row | plus: 1
+            assign child_list_handle = link.url | handleize | append: forloop.index
+            assign has_dropdown = false
+            assign is_megamenu = false
+            assign has_mega_image = false
+
+            # Check if submenu links exist
+            if link.links != blank
+              assign has_dropdown = true
+            endif
+
+            # Check if there is a mega menu block and images
+            for block in section.blocks
+              if link.title == block.settings.menu_item
+                assign is_megamenu = true
+
+                assign promo_image_1 = block.settings.promo_image_1
+                assign promo_heading_1 = block.settings.promo_heading_1
+                assign promo_text_1 = block.settings.promo_text_1
+                assign promo_url_1 = block.settings.promo_url_1
+                assign promo_image_2 = block.settings.promo_image_2
+                assign promo_heading_2 = block.settings.promo_heading_2
+                assign promo_text_2 = block.settings.promo_text_2
+                assign promo_url_2 = block.settings.promo_url_2
+
+                assign promo_image_3 = block.settings.promo_image_3
+                assign promo_heading_3 = block.settings.promo_heading_3
+                assign promo_text_3 = block.settings.promo_text_3
+                assign promo_url_3 = block.settings.promo_url_3
+
+                assign promo_image_4 = block.settings.promo_image_4
+                assign promo_heading_4 = block.settings.promo_heading_4
+                assign promo_text_4 = block.settings.promo_text_4
+                assign promo_url_4 = block.settings.promo_url_4
+
+                assign promo_image_5 = block.settings.promo_image_5
+                assign promo_heading_5 = block.settings.promo_heading_5
+                assign promo_text_5 = block.settings.promo_text_5
+                assign promo_url_5 = block.settings.promo_url_5
+
+                if promo_image_1 != blank or promo_image_2 != blank or promo_image_3 != blank or promo_image_4 != blank or promo_image_5 != blank
+                  assign has_mega_image = true
+                  assign has_dropdown = true
+                endif
+
+                break
+              endif
+            endfor
+          -%}
+
+          <li class="mobile-nav__item appear-animation appear-delay-{{ animation_row }}">
+            {%- if has_dropdown -%}
+              <div class="mobile-nav__has-sublist">
+                <button
+                  type="button"
+                  class="mobile-nav__link--button collapsible-trigger collapsible--auto-height"
+                  aria-controls="Linklist-{{ child_list_handle }}"
+                >
+                  <span class="mobile-nav__faux-link">{{ link.title }}</span>
+                  <div class="mobile-nav__toggle">
+                    <span>{%- render 'collapsible-icons' -%}</span>
+                  </div>
+                </button>
+              </div>
+            {%- else -%}
+              <a href="{{ link.url }}" class="mobile-nav__link">{{ link.title }}</a>
+            {%- endif -%}
+
+            {%- if has_dropdown -%}
+              <div
+                id="Linklist-{{ child_list_handle }}"
+                class="mobile-nav__sublist collapsible-content collapsible-content--all"
+              >
+                <div class="collapsible-content__inner">
+                  <ul class="mobile-nav__sublist">
+                    {%- for childlink in link.links -%}
+                      {%- assign has_sub_dropdown = false -%}
+                      {%- assign grand_child_list_handle = childlink.url | handleize | append: forloop.index -%}
+                      {%- if childlink.links != blank -%}
+                        {%- assign has_sub_dropdown = true -%}
+                      {%- endif -%}
+                      <li class="mobile-nav__item{% unless template == 'index' %}{% if childlink.active %} mobile-nav__item--active{% endif %}{% endunless %}">
+                        <div class="mobile-nav__child-item">
+                          {%- assign trigger_link = false -%}
+                          {%- if childlink.url == '#' or childlink.url == childlink.links.first.url -%}
+                            {%- assign trigger_link = true -%}
+                          {%- endif -%}
+
+                          {%- if trigger_link and has_sub_dropdown -%}
+                            <button
+                              type="button"
+                              class="mobile-nav__link--button mobile-nav__link--button-small collapsible-trigger"
+                              aria-controls="Sublinklist-{{ child_list_handle }}-{{ grand_child_list_handle }}"
+                            >
+                              <span class="mobile-nav__faux-link">{{ childlink.title | escape }}</span>
+                              <div class="mobile-nav__toggle">
+                                <span>
+                                  {%- render 'collapsible-icons-alt' -%}
+                                </span>
+                              </div>
+                            </button>
+                          {%- else -%}
+                            <a
+                              href="{{ childlink.url }}"
+                              class="mobile-nav__link"
+                              id="Sublabel-{{ grand_child_list_handle }}"
+                            >
+                              {{ childlink.title | escape }}
+                            </a>
+                          {%- endif -%}
+                          {%- if trigger_link == false and has_sub_dropdown -%}
+                            <button
+                              type="button"
+                              class="collapsible-trigger"
+                              aria-controls="Sublinklist-{{ child_list_handle }}-{{ grand_child_list_handle }}"
+                              aria-labelledby="Sublabel-{{ grand_child_list_handle }}"
+                            >
+                              {%- render 'collapsible-icons-alt' -%}
+                            </button>
+                          {%- endif -%}
+                        </div>
+
+                        {%- if has_sub_dropdown -%}
+                          <div
+                            id="Sublinklist-{{ child_list_handle }}-{{ grand_child_list_handle }}"
+                            class="mobile-nav__sublist collapsible-content collapsible-content--all"
+                            aria-labelledby="Sublabel-{{ grand_child_list_handle }}"
+                          >
+                            <div class="collapsible-content__inner">
+                              <ul class="mobile-nav__grandchildlist">
+                                {%- for grandchildlink in childlink.links -%}
+                                  <li class="mobile-nav__item{% unless template == 'index' %}{% if grandchildlink.active %} mobile-nav__item--active{% endif %}{% endunless %}">
+                                    <a
+                                      href="{{ grandchildlink.url }}"
+                                      class="site-nav__dropdown-link {% if grandchildlink.url contains 'collections' %}nav-collection{% endif %} mobile-nav__link"
+                                    >
+                                      {% unless grandchildlink.url contains 'collections/all' %}
+                                        {% if grandchildlink.url contains 'collections' %}
+                                          {% assign handle = grandchildlink.url | split: '/' | last | split:'?' | first | split:'#' | first %}
+                                          {% assign coll = collections[handle] %}
+
+                                          {% assign rendered = false %}
+
+                                          {%- comment -%} 1) Try PRODUCT first image (only if enabled in settings) {%- endcomment -%}
+                                          {% if settings.nav_show_product_first_image and coll %}
+                                            {% assign menu_prod_raw = coll.metafields.custom.menu_product_featured_image.value %}
+                                            {% assign menu_prod = menu_prod_raw | first | default: menu_prod_raw %}
+
+                                            {%- comment -%}
+                                              Decide if we should skip the product image and FALL BACK to collection image when:
+                                              - product is missing
+                                              - product has no available inventory OR total inventory <= 0
+                                              - product is draft/unpublished (published_at blank)
+                                              - product is archived (status != 'active' when available)
+                                            {%- endcomment -%}
+                                            {% assign should_fallback_to_collection = false %}
+
+                                            {% if menu_prod == nil %}
+                                              {% assign should_fallback_to_collection = true %}
+                                            {% else %}
+                                              {%- comment -%} compute total inventory {%- endcomment -%}
+                                              {% assign total_inv = 0 %}
+                                              {% if menu_prod.variants %}
+                                                {% for v in menu_prod.variants %}
+                                                  {% if v.inventory_management == 'shopify' %}
+                                                    {% assign total_inv = total_inv | plus: v.inventory_quantity %}
+                                                  {% endif %}
+                                                {% endfor %}
+                                              {% endif %}
+
+                                              {%- comment -%} conditions: out of stock / not available {%- endcomment -%}
+                                              {% if menu_prod.available == false or total_inv <= 0 %}
+                                                {% assign should_fallback_to_collection = true %}
+                                              {% endif %}
+
+                                              {%- comment -%} draft/unpublished product {%- endcomment -%}
+                                              {% if menu_prod.published_at == blank %}
+                                                {% assign should_fallback_to_collection = true %}
+                                              {% endif %}
+
+                                              {%- comment -%} archived (if status exists and not active) {%- endcomment -%}
+                                              {% if menu_prod.status and menu_prod.status != 'active' %}
+                                                {% assign should_fallback_to_collection = true %}
+                                              {% endif %}
+                                            {% endif %}
+
+                                            {% if should_fallback_to_collection == false and menu_prod %}
+                                              {% assign first_image = blank %}
+
+                                              {% if menu_prod.media and menu_prod.media.size > 0 %}
+                                                {% for m in menu_prod.media %}
+                                                  {% if m.media_type == 'image' %}
+                                                    {% assign first_image = m.preview_image %}
+                                                    {% break %}
+                                                  {% endif %}
+                                                {% endfor %}
+                                              {% endif %}
+
+                                              {% if first_image == blank and menu_prod.images and menu_prod.images.size > 0 %}
+                                                {% assign first_image = menu_prod.images.first %}
+                                              {% endif %}
+                                              {% if first_image == blank and menu_prod.featured_image %}
+                                                {% assign first_image = menu_prod.featured_image %}
+                                              {% endif %}
+
+                                              {% if first_image %}
+                                                <div class="nav-collection-image">
+                                                  <img
+                                                    src="{{ first_image | img_url: '40x40' }}"
+                                                    alt="{{ grandchildlink.title | escape }}"
+                                                  >
+                                                </div>
+                                                {% assign rendered = true %}
+                                              {% endif %}
+                                            {% endif %}
+                                          {% endif %}
+                                          {%- comment -%}
+                                            2) Fallback to COLLECTION menu image:
+                                              - not rendered yet
+                                              - setting enabled
+                                              - collection metafield present
+                                              - Also used when product is 0 stock / draft / archived (handled above)
+                                          {%- endcomment -%}
+                                          {% if rendered == false and settings.nav_show_menu_image and coll and coll.metafields.custom.menu_image != blank %}
+                                            <div class="nav-collection-image">
+                                              <img
+                                                src="{{ coll.metafields.custom.menu_image | img_url: '40x40' }}"
+                                                {% assign array_of_badges = coll.metafields.custom.menu_image.value %}
+                                                alt="{{ array_of_badges.alt }}"
+                                              >
+                                            </div>
+                                            {% assign rendered = true %}
+                                          {% endif %}
+                                        {% endif %}
+                                      {% endunless %}
+                                      {{ grandchildlink.title }}
+                                    </a>
+
+                                  </li>
+                                {%- endfor -%}
+                              </ul>
+                            </div>
+                          </div>
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+
+                  {%- if is_megamenu and has_mega_image -%}
+                    <div class="megamenu__promo megamenu__promo--mobile">
+                      {%- if promo_image_1 -%}
+                        <div class="megamenu__promo-image">
+                          <a href="{{ promo_url_1 }}">
+                            <!--
+                              <img
+                                src="{{ promo_image_1 | img_url: '400x' }}"
+                                alt="{{ promo_heading_1 | escape }}"
+                                width="400"
+                                height="auto"
+                                loading="lazy"
+                              >
+                            -->
+                            <img
+                              src="{{ promo_image_1 | img_url: 'master' }}"
+                              alt="{{ promo_heading_1 | escape }}"
+                              width="400"
+                              height="{{ 400 | divided_by: promo_image_1.aspect_ratio | round }}"
+                              loading="lazy"
+                              style="height: auto; max-width: 100%;"
+                            >
+                          </a>
+                        </div>
+                        <div>
+                          <strong>{{ promo_heading_1 }}</strong>
+                          <p>{{ promo_text_1 }}</p>
+                        </div>
+                      {%- endif -%}
+
+                      {%- if promo_image_2 -%}
+                        <div class="megamenu__promo-image">
+                          <a href="{{ promo_url_2 }}">
+                            <!--
+                              <img
+                                src="{{ promo_image_2 | img_url: '400x' }}"
+                                alt="{{ promo_heading_2 | escape }}"
+                                width="400"
+                                height="auto"
+                                loading="lazy"
+                              >
+                            -->
+                            <img
+                              src="{{ promo_image_2 | img_url: 'master' }}"
+                              alt="{{ promo_heading_2 | escape }}"
+                              width="400"
+                              height="{{ 400 | divided_by: promo_image_2.aspect_ratio | round }}"
+                              loading="lazy"
+                              style="height: auto; max-width: 100%;"
+                            >
+                          </a>
+                        </div>
+                        <div>
+                          <strong>{{ promo_heading_2 }}</strong>
+                          <p>{{ promo_text_2 }}</p>
+                        </div>
+                      {%- endif -%}
+
+                      {%- if promo_image_3 -%}
+                        <div class="megamenu__promo-image">
+                          <a href="{{ promo_url_3 }}">
+                            <!--
+                              <img
+                                src="{{ promo_image_3 | img_url: '400x' }}"
+                                alt="{{ promo_heading_3 | escape }}"
+                                width="400"
+                                height="auto"
+                                loading="lazy"
+                              >
+                            -->
+                            <img
+                              src="{{ promo_image_3 | img_url: 'master' }}"
+                              alt="{{ promo_heading_3 | escape }}"
+                              width="400"
+                              height="{{ 400 | divided_by: promo_image_3.aspect_ratio | round }}"
+                              loading="lazy"
+                              style="height: auto; max-width: 100%;"
+                            >
+                          </a>
+                        </div>
+                        <div>
+                          <strong>{{ promo_heading_3 }}</strong>
+                          <p>{{ promo_text_3 }}</p>
+                        </div>
+                      {%- endif -%}
+
+                      {%- if promo_image_4 -%}
+                        <div class="megamenu__promo-image">
+                          <a href="{{ promo_url_4 }}">
+                            <!--
+                              <img
+                                src="{{ promo_image_4 | img_url: '400x' }}"
+                                alt="{{ promo_heading_4 | escape }}"
+                                width="400"
+                                height="auto"
+                                loading="lazy"
+                              >
+                            -->
+                            <img
+                              src="{{ promo_image_4 | img_url: 'master' }}"
+                              alt="{{ promo_heading_4 | escape }}"
+                              width="400"
+                              height="{{ 400 | divided_by: promo_image_5.aspect_ratio | round }}"
+                              loading="lazy"
+                              style="height: auto; max-width: 100%;"
+                            >
+                          </a>
+                        </div>
+                        <div>
+                          <strong>{{ promo_heading_4 }}</strong>
+                          <p>{{ promo_text_4 }}</p>
+                        </div>
+                      {%- endif -%}
+
+                      {%- if promo_image_5 -%}
+                        <div class="megamenu__promo-image">
+                          <a href="{{ promo_url_5 }}">
+                            <!--
+                              <img
+                                src="{{ promo_image_5 | img_url: '100x' }}"
+                                alt="{{ promo_heading_5 | escape }}"
+                                width="400"
+                                height="auto"
+                                loading="lazy"
+                              >
+                            -->
+                            <img
+                              src="{{ promo_image_5 | img_url: 'master' }}"
+                              alt="{{ promo_heading_5 | escape }}"
+                              width="400"
+                              height="{{ 400 | divided_by: promo_image_5.aspect_ratio | round }}"
+                              loading="lazy"
+                              style="height: auto; max-width: 100%;"
+                            >
+                          </a>
+                        </div>
+                        <div>
+                          <strong>{{ promo_heading_5 }}</strong>
+                          <p>{{ promo_text_5 }}</p>
+                        </div>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+
+        {%- if shop.customer_accounts_enabled -%}
+          <li class="mobile-nav__item appear-animation appear-delay-{{ animation_row }}">
+            {%- if customer -%}
+              <a href="{{ routes.account_url }}" class="mobile-nav__link">{{ 'layout.customer.account' | t }}</a>
+            {%- else -%}
+              <a href="{{ routes.account_login_url }}" class="mobile-nav__link">{{ 'layout.customer.log_in' | t }}</a>
+            {%- endif -%}
+          </li>
+        {%- endif -%}
+
+        <li class="mobile-nav__spacer"></li>
+      </ul>
+
+      {% render 'social-icons', additional_classes: 'mobile-nav__social' %}
+    </div>
+  </div>
+</div>
+
+<style>
+  .image-wrap img:not([role=presentation]) {
+    opacity: 1 !important;
+  }
+  .megamenu__promo{
+    padding:0;
+  }
+</style>

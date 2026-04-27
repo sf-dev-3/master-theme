@@ -1,0 +1,379 @@
+<!-- section/sylvi-slider-section.liquid -->
+{% if section.blocks.size > 0 %}
+
+  <style>
+    section.sylvi-slider-section {
+      background-color: #000;
+      display: inline-block;
+      width: 100%;
+      padding:50px 0;
+    }
+    section.sylvi-slider-section .container{
+      max-width:100%;
+      padding:0;
+    }
+    section.sylvi-slider-section .sylvi-slider-details .sylvi-title {
+      width: 100%;
+      /* max-width: 686px; */
+      max-width: 50%;
+      float: left;
+      padding:0 100px;
+    }
+    section.sylvi-slider-section .sylvi-slider-details .sylvi-slider {
+      /* width: calc(100% - 686px); */
+      width: 50%;
+      vertical-align: top;
+      float: left;
+    }
+    section.sylvi-slider-section .sylvi-slider-details .sylvi-slider .slick-list.draggable {
+      padding-left:0 !important;
+    }
+    section.sylvi-slider-section .sylvi-title h2 {
+      letter-spacing: -.056rem;
+      line-height: 1;
+      font-size: 56px;
+      color: #ffffff;
+      font-family: var(--typeBasePrimary),var(--typeBaseFallback);
+      font-weight: 400;
+      text-transform: uppercase;
+      margin: 0;
+      padding: 0;
+    }
+    section.sylvi-slider-section .sylvi-title h3 {
+      font-family: var(--typeBasePrimary),var(--typeBaseFallback);
+      font-weight: 400;
+      font-size: 30px;
+      color: #ffffff;
+      line-height: 1;
+      margin: 0;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+    .sylvi-slider-section .sylvi-title .metafield-rich_text_field * {
+      color: #ffffff !important;
+      font-family: var(--typeBasePrimary), var(--typeBaseFallback);
+    }
+    .sylvi-slider-section .sylvi-title .metafield-rich_text_field p {
+      font-size: 12px;
+    }
+    section.sylvi-slider-section .sylvi-slider-details .sylvi-slider .slick-track {
+      display: flex;
+    }
+    section.sylvi-slider-section .sylvi-slider-details .sylvi-slider .slick-track .slick-slide {
+      height: inherit;
+      padding: 0 5px;
+      transform: scale(.8);
+      transition: all 0.15s ease;
+      overflow: hidden;
+    }
+    section.sylvi-slider-section .sylvi-slider-details .sylvi-slider .slick-track .slick-slide.slick-current {
+      transform: scale(1);
+    }
+    section.sylvi-slider-section .sylvi-slider-details .sylvi-slider .slick-track .slick-slide > div {
+      height: 100%;
+    }
+    section.sylvi-slider-section .sylvi-slider-details .sylvi-slider .slick-track .slick-slide > div .sylvi-slider-info {
+      height: 100%;
+      vertical-align: top;
+    }
+    section.sylvi-slider-section .sylvi-slider-details .sylvi-slider .slick-track .slick-slide > div .video-section {
+      position: relative;
+      padding: 65% 0 0;
+    }
+    section.sylvi-slider-section .sylvi-slider-details .sylvi-slider .slick-track .slick-slide > div .video-section video {
+      width: 100%;
+      height: auto;
+      position: absolute;
+      top: 50%;
+      margin: 0;
+      overflow: hidden;
+      -moz-transform: translateY(-50%);
+      -webkit-transform: translateY(-50%);
+      -o-transform: translateY(-50%);
+      -ms-transform: translateY(-50%);
+      transform: translateY(-50%);
+    }
+    section.sylvi-slider-section .sylvi-slider-details {
+      display: block;
+    }
+    section.sylvi-slider-section .prev_a.slick-arrow {
+      position: absolute;
+      z-index: 3;
+    }
+
+    section.sylvi-slider-section .next_a.slick-arrow,
+    section.sylvi-slider-section .prev_a.slick-arrow {
+      position: absolute;
+      background: rgba(0, 0, 0, .5);
+      border: 1px solid #f6f5f3;
+      border-radius: 50%;
+      height: 50px;
+      width: 50px;
+      padding: 0 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      top: calc(50% - 25px);
+      left: 66px;
+      font-family: monospace;
+      font-size: 18px;
+      color: #fff;
+    }
+    section.sylvi-slider-section .next_a.slick-arrow {
+      right: 66px;
+      left: auto;
+    }
+    section.sylvi-slider-section .prev_a.slick-arrow:after {
+      content: "<";
+    }
+    section.sylvi-slider-section .next_a.slick-arrow:before {
+      content: ">";
+    }
+
+    @media screen and (max-width:1600px){
+      section.sylvi-slider-section .sylvi-title h2 {
+        font-size: 46px;
+      }
+      section.sylvi-slider-section .sylvi-title h3 {
+        font-size: 50px;
+      }
+      section.sylvi-slider-section .sylvi-slider-details .sylvi-title {
+        /* max-width: 470px; */
+        padding: 0 20px;
+      }
+      section.sylvi-slider-section .sylvi-slider-details .sylvi-slider {
+        /* width: calc(100% - 470px); */
+      }
+      section.sylvi-slider-section .next_a.slick-arrow,
+      section.sylvi-slider-section .prev_a.slick-arrow {
+        left: 40px;
+      }
+      section.sylvi-slider-section .next_a.slick-arrow {
+        right: 40px;
+        left: auto;
+      }
+    }
+
+    @media screen and (max-width:1200px){
+      section.sylvi-slider-section{
+        padding: 70px 0;
+      }
+      section.sylvi-slider-section .sylvi-title h2{
+        font-size: 37px;
+      }
+      section.sylvi-slider-section .sylvi-title h3{
+        font-size: 40px;
+      }
+      section.sylvi-slider-section .sylvi-slider-details .sylvi-title{
+        max-width: 400px;
+      }
+      section.sylvi-slider-section .sylvi-slider-details .sylvi-slider {
+        width: calc(100% - 400px);
+      }
+    }
+    .nav-slick{
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    @media screen and (max-width:767px){
+      section.sylvi-slider-section{
+        padding: 50px 0;
+      }
+      section.sylvi-slider-section .sylvi-title h2{
+        font-size: 28px;
+      }
+      section.sylvi-slider-section .sylvi-title h3{
+        font-size: 25px;
+        margin: 0 0 30px;
+      }
+      section.sylvi-slider-section .sylvi-slider-details .sylvi-title{
+        max-width: 100%;
+        margin-bottom: 30px;
+      }
+      section.sylvi-slider-section .sylvi-slider-details .sylvi-slider {
+        width: 100%;
+      }
+      section.sylvi-slider-section .next_a.slick-arrow,
+      section.sylvi-slider-section .prev_a.slick-arrow{
+        height: 40px;
+        width: 40px;
+        padding: 0;
+        top: calc(50% - 20px);
+        left: 20px;
+      }
+      section.sylvi-slider-section .next_a.slick-arrow{
+        right: 20px;
+        left: auto;
+      }
+      .slider-nav-inner-item-center{
+        text-align: center;
+      }
+    }
+
+    .slider-nav {
+      pointer-events: none;
+    }
+    .sylvi-slider-section .nav-slick-slide {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      /* max-width: 500px; */
+    }
+    @media screen and (min-width:600px){
+    .slider-nav-inner-item-center{
+      display: flex;
+      flex-direction: column;
+      height: 360px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    }
+  </style>
+
+  <section class="sylvi-slider-section">
+    <div class="container">
+      <div class="sylvi-slider-details">
+        <div class="sylvi-title">
+          {% comment %}
+          <h2>{{ section.settings.main_title }}</h2>
+          <h3>{{ section.settings.sub_title }}</h3>
+          {% endcomment %}
+
+          <div class="slider-nav">
+            {% for block in section.blocks %}
+              <div class="nav-slick-slide">
+                <div class="slider-nav-inner-item-center">
+                {% if block.settings.content != blank %}
+                  <h3>{{ block.settings.content }}</h3>
+                {% endif %}
+                {% if block.settings.sub_content != blank %}
+                  <div>{{ block.settings.sub_content }}</div>
+                {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+        </div>
+        <div class="sylvi-slider">
+          {%- for block in section.blocks -%}
+            <div class="sylvi-slider-info">
+                  {% if block.settings.video_url != blank %}
+                  <div class="video-section">
+                      <video width="320" height="240" controls>
+                          <source src="{{ block.settings.video_url }}" type="video/mp4">
+                      </video>
+                  </div>
+                  {% else %}
+              <div class="sylvi-image">
+                {%- if block.settings.sylvi_image != blank -%}
+                  <img src="{{ block.settings.sylvi_image | image_url }}">
+                {% endif %}
+              </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+
+  <script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+  <script type="text/javascript">
+    $(document).ready(function(){
+      $('.sylvi-slider').slick({
+        dots: false,
+        infinite: true,
+        // autoplay: true,
+        centerMode: true,
+        // centerPadding: '150px',
+        slidesToShow: 1.6,
+        slidesToScroll: 1,
+        arrows: true,
+        prevArrow: '<div class="prev_a"></div>',
+        nextArrow: '<div class="next_a"></div>',
+        asNavFor: '.slider-nav',
+        responsive: [
+          {
+            breakpoint: 767,
+            settings: {
+              // centerPadding: '70px',
+              slidesToShow: 1.6,
+              slidesToScroll: 1
+            }
+          }
+        ]
+      });
+
+      $('.slider-nav').slick({
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        asNavFor: '.sylvi-slider',
+        dots: false,
+        centerMode: false,
+        focusOnSelect: true,
+        fade: true,
+        arrows: false
+      });
+
+    });
+  </script>
+
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Sylvi Slider Section",
+    "settings": [
+      {
+        "id":"main_title",
+        "type":"text",
+        "label":"Main Title"
+      },
+      {
+        "id":"sub_title",
+        "type":"text",
+        "label":"Sub Title"
+      }
+    ],
+    "blocks":[
+    {
+      "name":"customer-desc",
+      "type":"text",
+      "settings":[
+        {
+          "id": "video_url",
+          "type": "url",
+          "label": "video Url"
+        },
+        {
+          "id":"sylvi_image",
+          "type":"image_picker",
+          "label":"Sylvi image"
+        },
+        {
+          "id":"content",
+          "type":"text",
+          "label":"Content"
+        },
+        {
+          "id":"sub_content",
+          "type":"richtext",
+          "label":"Sub content"
+        }
+      ]
+    }
+  ],
+    "presets" :[
+    {
+      "name":"Sylvi Slider Section",
+      "category" : "text"
+    }
+  ]
+}
+{% endschema %}

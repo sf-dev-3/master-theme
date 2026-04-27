@@ -1,0 +1,295 @@
+{% if settings.show_popup %}
+<style>
+  .inner-base {
+      position: relative;
+      margin: auto;
+      max-width: max-content;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+  }
+  .custome-page-width {
+      padding: 0 15px;
+  }
+  img.image-logo {
+      z-index: 2;
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translate(-50%, 0%);
+  }
+  img.image-text {
+      top: auto;
+      position: absolute;
+      max-width: 60%;
+      width: 100%;
+      bottom: 50px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+  }
+  .time--content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 50%;
+      width: 100%;
+      transform: translate(-50%, -65%);
+  }
+  .time--content h2 {
+      margin: 0 auto;
+      background: #000;
+      width: 70px;
+      height: 70px;
+      text-align: center;
+      display: grid;
+      place-content: center;
+      color: white;
+      font-size: 32px;
+      font-weight: 100;
+      border-radius: 20%;
+  }
+  .time--content div {
+      text-align: center;
+      display: grid;
+      place-content: center;
+      gap: 0;
+  }
+  .time--content p {
+      text-transform: uppercase;
+      color: white;
+      text-align: center;
+      margin: 10px 0;
+      font-size: 14px;
+  }
+  .inner-base h3 {
+      position: absolute;
+      top: 73px;
+      left: 0;
+      right: 0;
+      color: #fff;
+      text-align: center;
+      left: 0;
+      font-size: 25px;
+  }
+  .massive-sale-section {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 99;
+      background-color: rgb(0 0 0 / 50%);
+      opacity: 0;
+      visibility: hidden;
+      display: grid;
+      place-content: center;
+  }
+  .timer-popup {
+      position: fixed;
+      bottom: 60px;
+      left: 20px;
+      z-index: 999;
+      display: none;
+  }
+  .timer-popup .days {
+      width: 50px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center center;
+  }
+  .timer-popup .days h2 {
+      color: #fff;
+      font-size: 20px;
+      font-weight: 500;
+      margin: 0 0 -12px;
+  }
+  .massive-sale-section.active {
+      opacity: 1;
+      visibility: visible;
+  }
+  .massive-sale-section .custome-page-width {
+      max-width: 820px;
+  }
+  .inner-base a.close-popup {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      color: #fff;
+      font-size: 30px;
+      line-height: 30px;
+      font-weight: bold;
+  }
+  @media screen and (max-width: 991px){
+      .massive-sale-section .custome-page-width {
+          max-width: 750px;
+      }
+      img.image-logo {
+          max-width: 120px;
+          top: 4px;
+      }
+  }
+  @media screen and (max-width: 767px){
+      .massive-sale-section .custome-page-width{
+          padding: 0 20px;
+      }
+      .time--content h2 {
+          width: 40px;
+          height: 40px;
+          font-size: 20px;
+      }
+      .time--content p {
+          font-size: 9px;
+          margin: 5px 0 0;
+      }
+      img.image-text {
+          max-width: 50%;
+      }
+      img.image-logo {
+          max-width: 80px;
+          top: 4px;
+      }
+      .inner-base h3 {
+          font-size: 16px;
+          margin: 0;
+          top: 40px;
+      }
+      .massive-sale-section {
+          align-items: center;
+          padding: 0;
+      }
+      img.image-text {
+          bottom: 35px;
+      }
+      .inner-base a.close-popup {
+          font-size: 20px;
+          top: 10px;
+          right: 10px;
+      }
+  }
+  @media screen and (max-width: 375px){
+      .time--content h2 {
+          width: 30px;
+          height: 30px;
+          font-size: 16px;
+      }
+      .time--content p {
+          display: none;
+      }
+      img.image-logo{
+          max-width: 55px;
+      }
+  }
+</style>
+
+<div class="timer-popup">
+  <a href="javascript:;" class="open-popup">
+    <div
+      class="days"
+      style="background-image: url(https://cdn.shopify.com/s/files/1/0571/6223/6113/files/Countdown_Calender_Icon_with_Date_1.png?v=1726306068);"
+    >
+      <h2></h2>
+    </div>
+  </a>
+</div>
+
+<div class="massive-sale-section">
+  <div class="custome-page-width">
+    <div class="inner-base">
+      <a href="javascript:;" class="close-popup">X</a>
+      <img class="image-logo" src="{{ settings.logo_img |  img_url: 'master'  }}" alt="">
+      <img class="image-bg" src="{{ settings.red_bg | img_url: 'master' }}" alt="">
+      <img class="image-text" src="{{ settings.massive_text | img_url: 'master' }}" alt="">
+      <div class="time--content">
+        <div class="days">
+          <h2></h2>
+          <p>Days</p>
+        </div>
+        <div class="hours">
+          <h2></h2>
+          <p>Hours</p>
+        </div>
+        <div class="minuts">
+          <h2></h2>
+          <p>Minutes</p>
+        </div>
+        <div class="secounds">
+          <h2></h2>
+          <p>Seconds</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  $(document).ready(function () {
+    var startDate = '{{ settings.timer_start_date }}';
+    var startTime = '{{ settings.timer_start_time }}';
+    var endDate = '{{ settings.timer_end_date }}';
+    var endTime = '{{ settings.timer_end_time }}';
+    var startDateTimeStr = startDate + 'T' + startTime;
+    var endDateTimeStr = endDate + 'T' + endTime;
+    var startDateTime = new Date(startDateTimeStr);
+    var endDateTime = new Date(endDateTimeStr);
+    var now = new Date();
+
+    if (now > endDateTime) {
+      $('.timer-popup').hide();
+    }
+
+    if (isNaN(startDateTime.getTime()) || isNaN(endDateTime.getTime())) {
+      console.error('Invalid date or time format.');
+      return;
+    }
+
+    function padZero(num) {
+      return num < 10 ? '0' + num : num;
+    }
+
+    function updateCountdown() {
+      var now = new Date();
+      var timeRemaining = endDateTime - now;
+
+      if (timeRemaining <= 0) {
+        $('.days h2').text('00');
+        $('.hours h2').text('00');
+        $('.minuts h2').text('00');
+        $('.secounds h2').text('00');
+        return;
+      }
+
+      var days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+      var hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+      var seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+
+      $('.days h2').text(padZero(days));
+      $('.hours h2').text(padZero(hours));
+      $('.minuts h2').text(padZero(minutes));
+      $('.secounds h2').text(padZero(seconds));
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  });
+
+  $(".open-popup").on('click', function() {
+    $(".massive-sale-section").addClass('active');
+  });
+  $(".close-popup, .bg-overlay").click(function(){
+    $(".massive-sale-section").removeClass('active');
+  });
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+      document.querySelector('.timer-popup .open-popup').click();
+      console.log('Working...')
+    }, 3000);
+  });
+</script>
+  {% endif %}

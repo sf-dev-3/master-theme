@@ -1,0 +1,140 @@
+{% comment %}
+  Sylvi – Store Product Data Table
+  Shows SKU, Variant ID, Prices, Deal %
+{% endcomment %}
+
+{% if section.settings.admin_only == false or customer and customer.email contains section.settings.admin_domain %}
+
+  <section class="sylvi-store-table">
+    <h2>{{ section.settings.heading }}</h2>
+
+    {% assign coll = collections[section.settings.collection] %}
+
+    {% if coll and coll.products_count > 0 %}
+      {% paginate coll.products by section.settings.products_per_page %}
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Product</th>
+              <th>SKU</th>
+              <th>Variant ID</th>
+              <th>Regular Price</th>
+              <th>Selling Price</th>
+              <th>Deal %</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% assign index = paginate.current_offset %}
+            {% for product in coll.products %}
+              {% assign v = product.selected_or_first_available_variant %}
+              {% assign index = index | plus: 1 %}
+
+              {% assign deal_ref = product.metafields.custom.deal_price %}
+              {% assign deal_obj = deal_ref.value | default: deal_ref %}
+              {% assign deal_pct = 0 %}
+              {% if deal_obj and deal_obj.deal_percentage %}
+                {% assign deal_pct = deal_obj.deal_percentage %}
+              {% endif %}
+
+              <tr>
+                <td>{{ index }}</td>
+                <td>{{ product.title }}</td>
+                <td>{{ v.sku }}</td>
+                <td>{{ v.id }}</td>
+                <td>₹{{ product.compare_at_price | default: product.price | money_without_currency }}</td>
+                <td>₹{{ product.price | money_without_currency }}</td>
+                <td>{{ deal_pct }}%</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {{ paginate | default_pagination }}
+
+      {% endpaginate %}
+    {% else %}
+      <p>No products found in selected collection.</p>
+    {% endif %}
+  </section>
+
+{% endif %}
+
+<style>
+.sylvi-store-table {
+  padding: 20px;
+  background: #fafafa;
+}
+.sylvi-store-table h2 {
+  margin-bottom: 12px;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+.sylvi-store-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.sylvi-store-table th,
+.sylvi-store-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+.sylvi-store-table th {
+  background: #111;
+  color: #fff;
+}
+.sylvi-store-table tr:nth-child(even) {
+  background: #f4f4f4;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Sylvi Product Table",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Store Product Data"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 10,
+      "max": 50,
+      "step": 10,
+      "default": 50
+    },
+    {
+      "type": "checkbox",
+      "id": "admin_only",
+      "label": "Admin only view",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "admin_domain",
+      "label": "Admin email domain",
+      "default": "@sylvi.in"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sylvi Product Table"
+    }
+  ]
+}
+{% endschema %}

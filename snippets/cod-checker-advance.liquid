@@ -1,0 +1,36 @@
+<script
+  src="https://code.jquery.com/jquery-3.6.0.min.js"
+  integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
+  crossorigin="anonymous"
+></script>
+{{ 'cod-checker-advance.js' | asset_url | script_tag }}
+<div id="fpZipCode" class="custom-zip-function" style="background: #eee; padding: 15px;">
+  <div id="shippingZipForm">
+    <label>Delivery Options</label>
+    <div class="input-group1" style="width: 250px;position: relative;margin-bottom: 8px;">
+      <input
+        type="number"
+        inputmode="numeric"
+        class="input-group-field"
+        pattern="[0-9]*"
+        name="zipcode"
+        id="zipcode"
+        placeholder="Enter Pincode"
+        style="width: 250px; -webkit-appearance: none; margin: 0; -moz-appearance: textfield; border-color: #000;"
+      >
+      <span class="input-group-btn" style="position: absolute;right: 0;top: 0;">
+        <button
+          class="btn btn--medium custom-check-zipcode"
+          id="checkZipCode"
+          style="color: white;padding: 0px 10px;text-align: center;font-weight: bold;line-height: 38px;"
+        >
+          CHECK
+        </button>
+        <span class="zip-loader" style="position: absolute;right: -50px;display: none;top: 0;">
+          {{ 'loader.svg' | asset_url | img_tag: 'Logo' }}
+        </span>
+      </span>
+    </div>
+  </div>
+  <div id="shippinDetail" class="" style=""></div>
+</div>

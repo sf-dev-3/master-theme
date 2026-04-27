@@ -1,0 +1,304 @@
+{% style %}
+  .template-index .trust-slider .trust-slider-slide p{
+    width: 90%;
+  }
+
+  .trust-badge {
+    padding: 0;
+    margin:50px auto;
+  }
+
+  .trust-slider {
+    margin: 0 auto;
+  }
+
+  .trust-slider .slick-track {
+    display: flex;
+  }
+
+  .trust-slider .trust-slider-slide {
+    text-align: center;
+    margin: 0 {{ section.settings.slide_spacing | divided_by: 16 }}rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .trust-slider .trust-slider-slide .image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .trust-slider .trust-slider-slide img {
+    width: 3.75rem;
+    height: 3.75rem;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .trust-slider .trust-slider-slide p {
+    font-size: 0.875rem;
+    text-align: center;
+    width: 70%;
+  }
+
+  @media (max-width:64rem){
+    .trust-slider .trust-slider-slide p {
+      width: 80%;
+    }
+  }
+  @media (max-width: 48rem) {
+    .trust-badge{
+      margin: 30px auto;
+    }
+    .trust-slider .trust-slider-slide img {
+      width: 3.125rem;
+      height: 3.125rem;
+    }
+    .template-index .trust-slider .trust-slider-slide p{
+      width: 100%;
+    }
+    .trust-slider .trust-slider-slide p {
+      font-size: 0.75rem;
+      width: 100%;
+    }
+
+  }
+{% endstyle %}
+
+<div class="trust-badge page-width">
+  <div class="outer_cat_container">
+    <center>
+      <h2 style="text-transform: uppercase;">{{ section.settings.section_title }}</h2>
+    </center>
+  </div>
+
+  <!-- Trust Slider -->
+  <div class="trust-slider">
+    {% for block in section.blocks %}
+      <div class="trust-slider-slide">
+        <div class="image-container">
+          <img src="{{ block.settings.trust_img | image_url }}" alt="{{ block.settings.trust_img.alt }}">
+          <p style="text-transform: {{ section.settings.text_transform }}; font-weight: {{ section.settings.font_weight }};">
+            {{ block.settings.trust_text }}
+          </p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{%- if section.settings.divider -%}
+  <hr class="footer_hr">
+{%- endif -%}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      $('.trust-slider').slick({
+        slidesToShow: {{ section.settings.columns_desktop }},
+        slidesToScroll: 1,
+        autoplay: {{ section.settings.enable_autoplay_desktop | json }},
+        autoplaySpeed: {{ section.settings.autoplay_speed }},
+        infinite: true,
+        pauseOnHover: true,
+        arrows: false,
+        loop: true,
+        dots: false,
+        adaptiveHeight: true,
+        cssEase: 'linear',
+        responsive: [
+          {
+            breakpoint: 1024,
+            settings: {
+              slidesToShow: {{ section.settings.columns_tablet }},
+              autoplay: {{ section.settings.enable_autoplay_tablet | json }}
+            }
+          },
+          {
+            breakpoint: 768,
+            settings: {
+              slidesToShow: {{ section.settings.columns_mobile }},
+              autoplay: {{ section.settings.enable_autoplay_mobile | json }}
+            }
+          }
+        ]
+      });
+
+      // Smooth scroll behavior
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener("click", function (e) {
+              e.preventDefault();
+              const targetId = this.getAttribute("href").substring(1);
+              const targetElement = document.getElementById(targetId);
+              if (targetElement) {
+                  window.scrollTo({
+                      top: targetElement.offsetTop,
+                      behavior: "smooth"
+                  });
+              }
+          });
+      });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Trust Badges",
+  "class": "index-section",
+  "settings": [
+    {
+      "id": "section_title",
+      "type": "text",
+      "label": "Section Heading",
+      "default": "Trusted By"
+    },
+      {
+      "type": "range",
+      "id": "slider_width_desktop",
+      "label": "Slider Width (Desktop)",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "slider_width_tablet",
+      "label": "Slider Width (Tablet)",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "slider_width_mobile",
+      "label": "Slider Width (Mobile)",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    },
+
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns (Desktop)",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "Columns (Tablet)",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns (Mobile)",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "slide_spacing",
+      "label": "Spacing Between Slides (px)",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay Speed (ms)",
+      "min": 1000,
+      "max": 5000,
+      "step": 250,
+      "default": 2500
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay_desktop",
+      "label": "Enable Autoplay on Desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay_tablet",
+      "label": "Enable Autoplay on Tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay_mobile",
+      "label": "Enable Autoplay on Mobile",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "text_transform",
+      "label": "Text Transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Font Weight",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "bold", "label": "Bold" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Show Divider",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Trust Badge",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "trust_img",
+          "label": "Trust Image"
+        },
+        {
+          "type": "text",
+          "id": "trust_text",
+          "label": "Trust Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Badges"
+    }
+  ]
+}
+{% endschema %}

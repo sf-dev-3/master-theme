@@ -1,0 +1,1449 @@
+{% comment %}
+Hero Environment (Dynamic, Sticky, Lottie-ready)
+— Responsive version, all CSS selectors unscoped (no {{ section.id }} in CSS)
+— NOTE: Uses fixed #HeroEnv and #TriangleLoop ids. If you place multiple copies of this section on a page, change ids to classes.
+{% endcomment %}
+
+{%- liquid
+  ####### NUMERIC SETTINGS (DESKTOP ROWS) #######
+  assign d_row_ipad = section.settings.d_row_ipad_pct | default: 21 | plus: 0
+  assign d_row_watch = section.settings.d_row_watch_pct | default: 14 | plus: 0
+  assign d_row_macmini = section.settings.d_row_macmini_pct | default: 10 | plus: 0
+  assign d_row_iphone = section.settings.d_row_iphone_pct | default: 13 | plus: 0
+  assign d_row_macbook = section.settings.d_row_macbook_pct | default: 42 | plus: 0
+
+  ####### NUMERIC SETTINGS (DESKTOP COLS) #######
+  assign d_col_lead = section.settings.d_col_lead_pct | default: 17 | plus: 0
+  assign d_col_ipad = section.settings.d_col_ipad_pct | default: 9 | plus: 0
+  assign d_col_iphone = section.settings.d_col_iphone_pct | default: 39 | plus: 0
+  assign d_col_macbook = section.settings.d_col_macbook_pct | default: 5 | plus: 0
+  assign d_col_macmini = section.settings.d_col_macmini_pct | default: 29 | plus: 0
+
+  ####### NUMERIC SETTINGS (TABLET ROWS) #######
+  assign t_row_ipad = section.settings.t_row_ipad_pct | default: 12 | plus: 0
+  assign t_row_watch = section.settings.t_row_watch_pct | default: 16 | plus: 0
+  assign t_row_macmini = section.settings.t_row_macmini_pct | default: 18 | plus: 0
+  assign t_row_iphone = section.settings.t_row_iphone_pct | default: 11 | plus: 0
+  assign t_row_macbook = section.settings.t_row_macbook_pct | default: 44 | plus: 0
+
+  ####### NUMERIC SETTINGS (TABLET COLS) #######
+  assign t_col_lead = section.settings.t_col_lead_pct | default: 16 | plus: 0
+  assign t_col_ipad = section.settings.t_col_ipad_pct | default: 10 | plus: 0
+  assign t_col_iphone = section.settings.t_col_iphone_pct | default: 41 | plus: 0
+  assign t_col_macbook = section.settings.t_col_macbook_pct | default: 3 | plus: 0
+  assign t_col_macmini = section.settings.t_col_macmini_pct | default: 30 | plus: 0
+
+  ####### NUMERIC SETTINGS (MOBILE ROWS) #######
+  assign m_row_macmini_iphone = section.settings.m_row_macmini_iphone_pct | default: 79 | plus: 0
+  assign m_row_iphone_watch = section.settings.m_row_iphone_watch_pct | default: 21 | plus: 0
+
+  ####### NUMERIC SETTINGS (MOBILE COLS) #######
+  assign m_col_lead = section.settings.m_col_lead_pct | default: 15 | plus: 0
+  assign m_col_macmini = section.settings.m_col_macmini_pct | default: 12 | plus: 0
+  assign m_col_watch = section.settings.m_col_watch_pct | default: 41 | plus: 0
+  assign m_col_iphone = section.settings.m_col_iphone_pct | default: 33 | plus: 0
+-%}
+
+{%- capture rows_desktop -%}
+  [ipad] {{ d_row_ipad }}% [watch] {{ d_row_watch }}% [macmini] {{ d_row_macmini }}% [iphone] {{ d_row_iphone }}% [macbook] {{ d_row_macbook }}%
+{%- endcapture -%}
+{%- capture cols_desktop -%}
+  {{ d_col_lead }}% [ipad] {{ d_col_ipad }}% [iphone] {{ d_col_iphone }}% [macbook watch] {{ d_col_macbook }}% [macmini] {{ d_col_macmini }}%
+{%- endcapture -%}
+
+{%- capture rows_tablet -%}
+  [ipad] {{ t_row_ipad }}% [watch] {{ t_row_watch }}% [macmini] {{ t_row_macmini }}% [iphone] {{ t_row_iphone }}% [macbook] {{ t_row_macbook }}%
+{%- endcapture -%}
+{%- capture cols_tablet -%}
+  {{ t_col_lead }}% [ipad] {{ t_col_ipad }}% [iphone] {{ t_col_iphone }}% [macbook watch] {{ t_col_macbook }}% [macmini] {{ t_col_macmini }}%
+{%- endcapture -%}
+{%- capture rows_mobile -%}
+  [macmini] {{ m_row_macmini_iphone }}% [iphone] {{ m_row_iphone_watch }}% [watch]
+{%- endcapture -%}
+{%- capture cols_mobile -%}
+  {{ m_col_lead }}% [macmini] {{ m_col_macmini }}% [watch] {{ m_col_watch }}% [iphone] {{ m_col_iphone }}%
+{%- endcapture -%}
+
+{%- assign sticky_bg_illustrations = section.settings.bg_color_illustrations | default: '#f5f5f7' -%}
+{%- assign sticky_bg_photos = section.settings.bg_color_photos | default: '#ffffff' -%}
+{%- assign intro_padding = section.settings.intro_bottom_padding | default: 360 -%}
+{%- assign photos_track_vh = section.settings.photos_height | default: 200 -%}
+
+<style id="HeroEnv-vars">
+  /* All dynamic values are scoped to the fixed #HeroEnv */
+  #HeroEnv{
+    --hero-intro-height: 0px;
+    --grid-rows-desktop: {{ rows_desktop }};
+    --grid-cols-desktop: {{ cols_desktop }};
+    --grid-rows-tablet: {{ rows_tablet }};
+    --grid-cols-tablet: {{ cols_tablet }};
+    --grid-rows-mobile: {{ rows_mobile }};
+    --grid-cols-mobile: {{ cols_mobile }};
+    --inset-tl: {{ section.settings.inset_tl | default: 12 }}px;
+    --inset-tr: {{ section.settings.inset_tr | default: 12 }}px;
+    --inset-bl: {{ section.settings.inset_bl | default: 12 }}px;
+    --inset-br: {{ section.settings.inset_br | default: 12 }}px;
+    --bg-illustrations: {{ sticky_bg_illustrations }};
+    --bg-photos: {{ sticky_bg_photos }};
+    --intro-bottom-padding: {{ intro_padding }}px;
+    --photos-track-height: {{ photos_track_vh }}vh;
+  }
+</style>
+
+<section
+  id="HeroEnv"
+  class="section section-hero"
+  data-anim-scroll-group="Section - Hero"
+  data-component-list="Hero"
+  data-analytics-section-engagement="name:hero"
+>
+  <div class="hero-grid">
+    <!-- ============ Sticky: PHOTOS layer ============ -->
+    <div class="hero-sticky-container product-photos-container">
+      <div class="sticky-product-photos">
+        <!-- Always use 2×2 numbered grid -->
+        <div class="hero-products-grid grid--quadrants">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'photo' -%}
+              {%- assign slot = block.settings.slot -%}
+              {%- assign quad = '1' -%}
+              {%- case slot -%}
+                {%- when 'ipad' -%}{%- assign quad = '1' -%}
+                {%- when 'watch' -%}{%- assign quad = '2' -%}
+                {%- when 'iphone' -%}{%- assign quad = '3' -%}
+                {%- when 'homepod' -%}{%- assign quad = '4' -%}
+              {%- endcase -%}
+
+              {%- assign d_scale = block.settings.scale_pct | default: 80 -%}
+              {%- assign t_scale = block.settings.scale_pct_tablet | default: d_scale -%}
+              {%- assign m_scale = block.settings.scale_pct_mobile | default: block.settings.mobile_scale_pct | default: d_scale -%}
+
+              {%- assign object_fit = block.settings.object_fit | default: 'contain' -%}
+              {%- assign zi = block.settings.z_index | default: blank -%}
+              {%- assign ol_d = block.settings.offset_left_pct | default: 0 -%}
+              {%- assign ot_d = block.settings.offset_top_pct | default: 0 -%}
+              {%- assign ol_t = block.settings.offset_left_pct_tablet | default: ol_d -%}
+              {%- assign ot_t = block.settings.offset_top_pct_tablet | default: ot_d -%}
+              {%- assign ol_m = block.settings.offset_left_pct_mobile | default: ol_d -%}
+              {%- assign ot_m = block.settings.offset_top_pct_mobile | default: ot_d -%}
+
+              {%- assign s_lte_375   = block.settings.bp_lte_375   | default: m_scale -%}
+              {%- assign s_376_480   = block.settings.bp_376_480   | default: m_scale -%}
+              {%- assign s_481_575   = block.settings.bp_481_575   | default: m_scale -%}
+              {%- assign s_576_767   = block.settings.bp_576_767   | default: m_scale -%}
+              {%- assign s_768_991   = block.settings.bp_768_991   | default: t_scale -%}
+              {%- assign s_992_1199  = block.settings.bp_992_1199  | default: d_scale -%}
+              {%- assign s_1200_1299 = block.settings.bp_1200_1299 | default: d_scale -%}
+              {%- assign s_1300_1439 = block.settings.bp_1300_1439 | default: d_scale -%}
+              {%- assign s_1440_1919 = block.settings.bp_1440_1919 | default: d_scale -%}
+              {%- assign s_gte_1920  = block.settings.bp_gte_1920  | default: d_scale -%}
+
+              {%- assign L_lte_375   = block.settings.off_left_lte_375   | default: ol_m -%}
+              {%- assign T_lte_375   = block.settings.off_top_lte_375    | default: ot_m -%}
+              {%- assign L_376_480   = block.settings.off_left_376_480   | default: ol_m -%}
+              {%- assign T_376_480   = block.settings.off_top_376_480    | default: ot_m -%}
+              {%- assign L_481_575   = block.settings.off_left_481_575   | default: ol_m -%}
+              {%- assign T_481_575   = block.settings.off_top_481_575    | default: ot_m -%}
+              {%- assign L_576_767   = block.settings.off_left_576_767   | default: ol_m -%}
+              {%- assign T_576_767   = block.settings.off_top_576_767    | default: ot_m -%}
+              {%- assign L_768_991   = block.settings.off_left_768_991   | default: ol_t -%}
+              {%- assign T_768_991   = block.settings.off_top_768_991    | default: ot_t -%}
+              {%- assign L_992_1199  = block.settings.off_left_992_1199  | default: ol_d -%}
+              {%- assign T_992_1199  = block.settings.off_top_992_1199   | default: ot_d -%}
+              {%- assign L_1200_1299 = block.settings.off_left_1200_1299 | default: ol_d -%}
+              {%- assign T_1200_1299 = block.settings.off_top_1200_1299  | default: ot_d -%}
+              {%- assign L_1300_1439 = block.settings.off_left_1300_1439 | default: ol_d -%}
+              {%- assign T_1300_1439 = block.settings.off_top_1300_1439  | default: ot_d -%}
+              {%- assign L_1440_1919 = block.settings.off_left_1440_1919 | default: ol_d -%}
+              {%- assign T_1440_1919 = block.settings.off_top_1440_1919  | default: ot_d -%}
+              {%- assign L_gte_1920  = block.settings.off_left_gte_1920  | default: ol_d -%}
+              {%- assign T_gte_1920  = block.settings.off_top_gte_1920   | default: ot_d -%}
+
+              <style>
+                /* Base hooks + offsets for this photo block */
+                #HeroEnv .block-{{ block.id }}{
+                  {%- if zi != blank -%}z-index:{{ zi }};{%- endif -%}
+                  --scale-d: {{ d_scale }}%;
+                  --scale-t: {{ t_scale }}%;
+                  --scale-m: {{ m_scale }}%;
+                  --ol-d: {{ ol_d }}%; --ot-d: {{ ot_d }}%;
+                  --ol-t: {{ ol_t }}%; --ot-t: {{ ot_t }}%;
+                  --ol-m: {{ ol_m }}%; --ot-m: {{ ot_m }}%;
+                }
+
+                /* —— DIRECT width per breakpoint (managed in Customizer) —— */
+                @media (max-width: 375px){ #HeroEnv .block-{{ block.id }}{ width: {{ s_lte_375 }}% !important; } }
+                @media (min-width: 376px) and (max-width: 480px){ #HeroEnv .block-{{ block.id }}{ width: {{ s_376_480 }}% !important; } }
+                @media (min-width: 481px) and (max-width: 575px){ #HeroEnv .block-{{ block.id }}{ width: {{ s_481_575 }}% !important; } }
+                @media (min-width: 576px) and (max-width: 767px){ #HeroEnv .block-{{ block.id }}{ width: {{ s_576_767 }}% !important; } }
+                @media (min-width: 768px) and (max-width: 991px){ #HeroEnv .block-{{ block.id }}{ width: {{ s_768_991 }}% !important; } }
+                @media (min-width: 992px) and (max-width: 1199px){ #HeroEnv .block-{{ block.id }}{ width: {{ s_992_1199 }}% !important; } }
+                @media (min-width: 1200px) and (max-width: 1299px){ #HeroEnv .block-{{ block.id }}{ width: {{ s_1200_1299 }}% !important; } }
+                @media (min-width: 1300px) and (max-width: 1439px){ #HeroEnv .block-{{ block.id }}{ width: {{ s_1300_1439 }}% !important; } }
+                @media (min-width: 1440px) and (max-width: 1919px){ #HeroEnv .block-{{ block.id }}{ width: {{ s_1440_1919 }}% !important; } }
+                @media (min-width: 1920px){ #HeroEnv .block-{{ block.id }}{ width: {{ s_gte_1920 }}% !important; } }
+
+                /* —— ADVANCED per-screen OFFSETS (override transform) —— */
+                @media (max-width: 375px){ #HeroEnv .block-{{ block.id }} .hero-product-inner{ transform: translate({{ L_lte_375 }}%, {{ T_lte_375 }}%) !important; } }
+                @media (min-width: 376px) and (max-width: 480px){ #HeroEnv .block-{{ block.id }} .hero-product-inner{ transform: translate({{ L_376_480 }}%, {{ T_376_480 }}%) !important; } }
+                @media (min-width: 481px) and (max-width: 575px){ #HeroEnv .block-{{ block.id }} .hero-product-inner{ transform: translate({{ L_481_575 }}%, {{ T_481_575 }}%) !important; } }
+                @media (min-width: 576px) and (max-width: 767px){ #HeroEnv .block-{{ block.id }} .hero-product-inner{ transform: translate({{ L_576_767 }}%, {{ T_576_767 }}%) !important; } }
+                @media (min-width: 768px) and (max-width: 991px){ #HeroEnv .block-{{ block.id }} .hero-product-inner{ transform: translate({{ L_768_991 }}%, {{ T_768_991 }}%) !important; } }
+                @media (min-width: 992px) and (max-width: 1199px){ #HeroEnv .block-{{ block.id }} .hero-product-inner{ transform: translate({{ L_992_1199 }}%, {{ T_992_1199 }}%) !important; } }
+                @media (min-width: 1200px) and (max-width: 1299px){ #HeroEnv .block-{{ block.id }} .hero-product-inner{ transform: translate({{ L_1200_1299 }}%, {{ T_1200_1299 }}%) !important; } }
+                @media (min-width: 1300px) and (max-width: 1439px){ #HeroEnv .block-{{ block.id }} .hero-product-inner{ transform: translate({{ L_1300_1439 }}%, {{ T_1300_1439 }}%) !important; } }
+                @media (min-width: 1440px) and (max-width: 1919px){ #HeroEnv .block-{{ block.id }} .hero-product-inner{ transform: translate({{ L_1440_1919 }}%, {{ T_1440_1919 }}%) !important; } }
+                @media (min-width: 1920px){ #HeroEnv .block-{{ block.id }} .hero-product-inner{ transform: translate({{ L_gte_1920 }}%, {{ T_gte_1920 }}%) !important; } }
+              </style>
+
+              <div
+                class="hero-product-photo hero-product-quadrant-{{ quad }} corner-{{ quad }} block-{{ block.id }}"
+                data-slot="{{ slot }}"
+                {{ block.shopify_attributes }}
+              >
+                <div class="hero-product-inner">
+                  <picture
+                    id="overview-hero-q-{{ forloop.index }}"
+                    class="hero-product-picture quadrant objfit-{{ object_fit }}"
+                    aria-hidden="true"
+                  >
+                    {%- assign external_url = block.settings.external_url | strip -%}
+                    {%- if external_url != blank -%}
+                      <source srcset="{{ external_url | escape }}" media="(max-width:734px)">
+                      <source srcset="{{ external_url | escape }}" media="(max-width:1068px)">
+                      <source srcset="{{ external_url | escape }}" media="(min-width:0px)">
+                      <img src="{{ external_url | escape }}" alt="{{ block.settings.alt | escape }}" class="hero-image">
+                    {%- else -%}
+                      {%- assign img_mobile = block.settings.image_mobile -%}
+                      {%- assign img_tablet = block.settings.image_tablet -%}
+                      {%- assign img_desktop = block.settings.image_desktop -%}
+                      {%- if img_mobile != blank -%}
+                        <source
+                          srcset="{{ img_mobile | image_url: width: 734 }} 1x, {{ img_mobile | image_url: width: 1468 }} 2x"
+                          media="(max-width:734px)"
+                        >
+                      {%- endif -%}
+                      {%- if img_tablet != blank -%}
+                        <source
+                          srcset="{{ img_tablet | image_url: width: 1068 }} 1x, {{ img_tablet | image_url: width: 2136 }} 2x"
+                          media="(max-width:1068px)"
+                        >
+                      {%- endif -%}
+                      {%- assign fallback_img = img_desktop | default: img_tablet | default: img_mobile -%}
+                      {%- if fallback_img != blank -%}
+                        <source
+                          srcset="{{ fallback_img | image_url: width: 1600 }} 1x, {{ fallback_img | image_url: width: 3200 }} 2x"
+                          media="(min-width:0px)"
+                        >
+                        <img
+                          src="{{ fallback_img | image_url: width: 1600 }}"
+                          alt="{{ block.settings.alt | escape }}"
+                          class="hero-image"
+                        >
+                      {%- endif -%}
+                    {%- endif -%}
+                  </picture>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Sticky: ILLUSTRATIONS (Lottie/fallback) layer ============ -->
+    <div class="hero-sticky-container product-illustrations-container">
+      <div class="sticky-product-illustrations">
+        <div class="contents">
+          <div class="hero-products-grid grid--quadrants">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'illustration' -%}
+                {%- assign slot = block.settings.slot -%}
+                {%- assign quad = '1' -%}
+                {%- case slot -%}
+                  {%- when 'ipad' -%}{%- assign quad = '1' -%}
+                  {%- when 'watch' -%}{%- assign quad = '2' -%}
+                  {%- when 'iphone' -%}{%- assign quad = '3' -%}
+                  {%- when 'homepod' -%}{%- assign quad = '4' -%}
+                {%- endcase -%}
+
+                {%- assign d_scale = block.settings.scale_pct | default: 80 -%}
+                {%- assign t_scale = block.settings.scale_pct_tablet | default: d_scale -%}
+                {%- assign m_scale = block.settings.scale_pct_mobile | default: block.settings.mobile_scale_pct | default: d_scale -%}
+
+                {%- assign object_fit = block.settings.object_fit | default: 'contain' -%}
+                {%- assign zi = block.settings.z_index | default: blank -%}
+                {%- assign ol_d = block.settings.offset_left_pct | default: 0 -%}
+                {%- assign ot_d = block.settings.offset_top_pct | default: 0 -%}
+                {%- assign ol_t = block.settings.offset_left_pct_tablet | default: ol_d -%}
+                {%- assign ot_t = block.settings.offset_top_pct_tablet | default: ot_d -%}
+                {%- assign ol_m = block.settings.offset_left_pct_mobile | default: ol_d -%}
+                {%- assign ot_m = block.settings.offset_top_pct_mobile | default: ot_d -%}
+
+                {%- assign s_lte_375   = block.settings.bp_lte_375   | default: m_scale -%}
+                {%- assign s_376_480   = block.settings.bp_376_480   | default: m_scale -%}
+                {%- assign s_481_575   = block.settings.bp_481_575   | default: m_scale -%}
+                {%- assign s_576_767   = block.settings.bp_576_767   | default: m_scale -%}
+                {%- assign s_768_991   = block.settings.bp_768_991   | default: t_scale -%}
+                {%- assign s_992_1199  = block.settings.bp_992_1199  | default: d_scale -%}
+                {%- assign s_1200_1299 = block.settings.bp_1200_1299 | default: d_scale -%}
+                {%- assign s_1300_1439 = block.settings.bp_1300_1439 | default: d_scale -%}
+                {%- assign s_1440_1919 = block.settings.bp_1440_1919 | default: d_scale -%}
+                {%- assign s_gte_1920  = block.settings.bp_gte_1920  | default: d_scale -%}
+
+                {%- assign L_lte_375   = block.settings.off_left_lte_375   | default: ol_m -%}
+                {%- assign T_lte_375   = block.settings.off_top_lte_375    | default: ot_m -%}
+                {%- assign L_376_480   = block.settings.off_left_376_480   | default: ol_m -%}
+                {%- assign T_376_480   = block.settings.off_top_376_480    | default: ot_m -%}
+                {%- assign L_481_575   = block.settings.off_left_481_575   | default: ol_m -%}
+                {%- assign T_481_575   = block.settings.off_top_481_575    | default: ot_m -%}
+                {%- assign L_576_767   = block.settings.off_left_576_767   | default: ol_m -%}
+                {%- assign T_576_767   = block.settings.off_top_576_767    | default: ot_m -%}
+                {%- assign L_768_991   = block.settings.off_left_768_991   | default: ol_t -%}
+                {%- assign T_768_991   = block.settings.off_top_768_991    | default: ot_t -%}
+                {%- assign L_992_1199  = block.settings.off_left_992_1199  | default: ol_d -%}
+                {%- assign T_992_1199  = block.settings.off_top_992_1199   | default: ot_d -%}
+                {%- assign L_1200_1299 = block.settings.off_left_1200_1299 | default: ol_d -%}
+                {%- assign T_1200_1299 = block.settings.off_top_1200_1299  | default: ot_d -%}
+                {%- assign L_1300_1439 = block.settings.off_left_1300_1439 | default: ol_d -%}
+                {%- assign T_1300_1439 = block.settings.off_top_1300_1439  | default: ot_d -%}
+                {%- assign L_1440_1919 = block.settings.off_left_1440_1919 | default: ol_d -%}
+                {%- assign T_1440_1919 = block.settings.off_top_1440_1919  | default: ot_d -%}
+                {%- assign L_gte_1920  = block.settings.off_left_gte_1920  | default: ol_d -%}
+                {%- assign T_gte_1920  = block.settings.off_top_gte_1920   | default: ot_d -%}
+
+                <style>
+                  /* Base hooks + offsets for this illustration block */
+                  #HeroEnv .iblock-{{ block.id }}{
+                    {%- if zi != blank -%}z-index:{{ zi }};{%- endif -%}
+                    --scale-d: {{ d_scale }}%;
+                    --scale-t: {{ t_scale }}%;
+                    --scale-m: {{ m_scale }}%;
+                    --ol-d: {{ ol_d }}%; --ot-d: {{ ot_d }}%;
+                    --ol-t: {{ ol_t }}%; --ot-t: {{ ot_t }}%;
+                    --ol-m: {{ ol_m }}%; --ot-m: {{ ot_m }}%;
+                  }
+
+                  /* —— DIRECT width per breakpoint —— */
+                  @media (max-width: 375px){ #HeroEnv .iblock-{{ block.id }}{ width: {{ s_lte_375 }}% !important; } }
+                  @media (min-width: 376px) and (max-width: 480px){ #HeroEnv .iblock-{{ block.id }}{ width: {{ s_376_480 }}% !important; } }
+                  @media (min-width: 481px) and (max-width: 575px){ #HeroEnv .iblock-{{ block.id }}{ width: {{ s_481_575 }}% !important; } }
+                  @media (min-width: 576px) and (max-width: 767px){ #HeroEnv .iblock-{{ block.id }}{ width: {{ s_576_767 }}% !important; } }
+                  {% comment %} @media (min-width: 768px) and (max-width: 991px){ #HeroEnv .iblock-{{ block.id }}{ width: {{ s_768_991 }}% !important; } } {% endcomment %}
+                  @media (min-width: 992px) and (max-width: 1199px){ #HeroEnv .iblock-{{ block.id }}{ width: {{ s_992_1199 }}% !important; } }
+                  @media (min-width: 1200px) and (max-width: 1299px){ #HeroEnv .iblock-{{ block.id }}{ width: {{ s_1200_1299 }}% !important; } }
+                  @media (min-width: 1300px) and (max-width: 1439px){ #HeroEnv .iblock-{{ block.id }}{ width: {{ s_1300_1439 }}% !important; } }
+                  @media (min-width: 1440px) and (max-width: 1919px){ #HeroEnv .iblock-{{ block.id }}{ width: {{ s_1440_1919 }}% !important; } }
+                  @media (min-width: 1920px){ #HeroEnv .iblock-{{ block.id }}{ width: {{ s_gte_1920 }}% !important; } }
+
+                  /* —— ADVANCED per-screen OFFSETS —— */
+                  @media (max-width: 375px){ #HeroEnv .iblock-{{ block.id }} .hero-product-inner{ transform: translate({{ L_lte_375 }}%, {{ T_lte_375 }}%) !important; } }
+                  @media (min-width: 376px) and (max-width: 480px){ #HeroEnv .iblock-{{ block.id }} .hero-product-inner{ transform: translate({{ L_376_480 }}%, {{ T_376_480 }}%) !important; } }
+                  @media (min-width: 481px) and (max-width: 575px){ #HeroEnv .iblock-{{ block.id }} .hero-product-inner{ transform: translate({{ L_481_575 }}%, {{ T_481_575 }}%) !important; } }
+                  @media (min-width: 576px) and (max-width: 767px){ #HeroEnv .iblock-{{ block.id }} .hero-product-inner{ transform: translate({{ L_576_767 }}%, {{ T_576_767 }}%) !important; } }
+                  @media (min-width: 768px) and (max-width: 991px){ #HeroEnv .iblock-{{ block.id }} .hero-product-inner{ transform: translate({{ L_768_991 }}%, {{ T_768_991 }}%) !important; } }
+                  @media (min-width: 992px) and (max-width: 1199px){ #HeroEnv .iblock-{{ block.id }} .hero-product-inner{ transform: translate({{ L_992_1199 }}%, {{ T_992_1199 }}%) !important; } }
+                  @media (min-width: 1200px) and (max-width: 1299px){ #HeroEnv .iblock-{{ block.id }} .hero-product-inner{ transform: translate({{ L_1200_1299 }}%, {{ T_1200_1299 }}%) !important; } }
+                  @media (min-width: 1300px) and (max-width: 1439px){ #HeroEnv .iblock-{{ block.id }} .hero-product-inner{ transform: translate({{ L_1300_1439 }}%, {{ T_1300_1439 }}%) !important; } }
+                  @media (min-width: 1440px) and (max-width: 1919px){ #HeroEnv .iblock-{{ block.id }} .hero-product-inner{ transform: translate({{ L_1440_1919 }}%, {{ T_1440_1919 }}%) !important; } }
+                  @media (min-width: 1920px){ #HeroEnv .iblock-{{ block.id }} .hero-product-inner{ transform: translate({{ L_gte_1920 }}%, {{ T_gte_1920 }}%) !important; } }
+                </style>
+
+                <div
+                  class="hero-product-illustration hero-product-quadrant-{{ quad }} corner-{{ quad }} iblock-{{ block.id }}"
+                  data-slot="{{ slot }}"
+                  {{ block.shopify_attributes }}
+                >
+                  <div class="hero-product-inner">
+                    <div
+                      class="lottie-illustration quadrant objfit-{{ object_fit }}"
+                      {%- if block.settings.lottie_url != blank -%}
+                        data-lottie-json="{{ block.settings.lottie_url | escape }}"
+                      {%- endif -%}
+                    >
+                      {%- if block.settings.fallback_image != blank -%}
+                        <img
+                          src="{{ block.settings.fallback_image | image_url: width: 1600 }}"
+                          alt="{{ block.settings.alt | escape }}"
+                          class="hero-image"
+                        >
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Sticky: CONTENT layer (headline + intro + triangle widget) ============ -->
+    <div class="hero-sticky-container hero-content-container">
+      <div class="hero-content">
+        <div class="contents">
+          <div class="hero-headlines">
+            <h2 class="typography-hero-headline hero-headline">
+              {%- if section.settings.eyebrow != blank -%}
+                <span class="hero-eyebrow typography-callout-tight">{{ section.settings.eyebrow }}</span>
+              {%- endif -%}
+              {{ section.settings.headline | escape }}
+            </h2>
+          </div>
+          <div class="hero-intro typography-hero-intro">
+            <div
+              class="hero-intro-block hero-intro-block-center"
+              {% if section.settings.text_lottie_url != blank %}
+                data-component-list="LottieAnimation"
+                data-lottie-json="{{ section.settings.text_lottie_url | escape }}" data-preserve-aspect-ratio="none"
+              {% endif %}
+            >
+              {{ section.settings.intro | escape }}
+            </div>
+
+            {% if section.settings.show_tringle %}
+              <section
+                class="triangle-highlight-section"
+                id="TriangleLoop"
+                data-autoplay="{{ section.settings.autoplay_enabled }}"
+              >
+                <div class="triangle-icon-wrapper">
+                  {% if section.settings.ring_bg %}
+                    <img
+                      src="{{ section.settings.ring_bg | img_url: 'master' }}"
+                      class="ring-image"
+                      alt="Ring Background"
+                    >
+                  {% endif %}
+                  <div class="circle-center-text">{{ section.settings.center_text }}</div>
+                  {% for block in section.blocks %}
+                    {% if block.type == 'triangle_icon' %}
+                      <div class="triangle-icon-item item-{{ forloop.index }}">
+                        {% if block.settings.icon %}
+                          <img src="{{ block.settings.icon | img_url: '60x60' }}" alt="{{ block.settings.title }}">
+                        {% endif %}
+                        <div class="circle-title">{{ block.settings.title }}</div>
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              </section>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.enable_duplicate_strip -%}
+    <div class="duplicate-product-photos">
+      <div class="hero-products-grid grid--quadrants">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'photo' and block.settings.include_in_duplicate -%}
+            {%- assign slot = block.settings.slot -%}
+            {%- assign quad = '1' -%}
+            {%- case slot -%}
+              {%- when 'ipad' -%}{%- assign quad = '1' -%}
+              {%- when 'watch' -%}{%- assign quad = '2' -%}
+              {%- when 'iphone' -%}{%- assign quad = '3' -%}
+              {%- when 'homepod' -%}{%- assign quad = '4' -%}
+            {%- endcase -%}
+            <div class="hero-product-photo hero-product-quadrant-{{ quad }} corner-{{ quad }}">
+              <picture class="hero-product-picture quadrant objfit-contain">
+                {%- assign ext_url = block.settings.external_url | strip -%}
+                {%- if ext_url != blank -%}
+                  <source srcset="{{ ext_url | escape }}" media="(min-width:0px)">
+                  <img src="{{ ext_url | escape }}" alt="{{ block.settings.alt | escape }}" class="hero-image">
+                {%- else -%}
+                  {%- assign dup_img = block.settings.duplicate_image
+                    | default: block.settings.image_desktop
+                    | default: block.settings.image_tablet
+                    | default: block.settings.image_mobile
+                  -%}
+                  {%- if dup_img != blank -%}
+                    <source
+                      srcset="{{ dup_img | image_url: width: 1600 }} 1x, {{ dup_img | image_url: width: 3200 }} 2x"
+                      media="(min-width:0px)"
+                    >
+                    <img
+                      src="{{ dup_img | image_url: width: 1600 }}"
+                      alt="{{ block.settings.alt | escape }}"
+                      class="hero-image"
+                    >
+                  {%- endif -%}
+                {%- endif -%}
+              </picture>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+<style>
+  /* ===== Base layout & sticky tracks ===== */
+  #HeroEnv.section-hero { padding: 0; }
+  #HeroEnv .hero-grid { display: grid; grid-template-columns: 100%; position: relative; margin-top: calc(var(--nav-collective-height,0px) * -1); }
+  #HeroEnv .hero-sticky-container { position: relative; grid-column: 1/2; grid-row: 1/2; height: calc(100vh + var(--hero-intro-height)); width: 100%; display: flex; }
+  #HeroEnv .sticky-product-illustrations { position: sticky; width: 100%; height: 100vh; top: 0; clip-path: border-box; background: var(--bg-illustrations); }
+  #HeroEnv .sticky-product-illustrations .contents { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; display: flex; justify-content: center; }
+  #HeroEnv.past-hero .sticky-product-illustrations .contents { display: none; }
+  #HeroEnv .product-photos-container { height: calc(var(--photos-track-height) + var(--hero-intro-height)); }
+  #HeroEnv .sticky-product-photos { position: sticky; width: 100%; height: 100vh; top: 0; display: flex; justify-content: center; overflow: hidden; background: var(--bg-photos); }
+  #HeroEnv .hero-content { width: 87.5%; max-width: 1680px; margin-inline:auto; height: 100%; text-align: center; }
+
+  #HeroEnv .hero-headlines {
+    box-sizing: border-box; height: 100svh; min-height: 520px; padding-top: var(--nav-collective-height,0px);
+    display: flex; align-items: center; justify-content: center; max-width: 900px; margin-inline:auto;
+  }
+
+  @media (min-width: 735px) and (max-width:1068px){ #HeroEnv .hero-headlines { max-width: 600px; } }
+  @media (max-width: 1024px){ #HeroEnv .hero-headlines{ height: 70svh; } }
+  @media (max-width: 734px){
+    #HeroEnv .hero-headlines .hero-headline { max-width: 8ch; margin-inline:auto; will-change: transform, opacity; }
+  }
+  @media (max-width: 375px){
+    #HeroEnv .sticky-product-illustrations { height: 100vh;}
+    #HeroEnv .hero-headlines { height: auto; }
+    #HeroEnv .hero-headlines .hero-headline{ max-width: 20ch; line-height: 1; }
+  }
+
+  #HeroEnv .hero-intro { padding-block: 0 var(--intro-bottom-padding); margin-inline:auto; max-width: 900px; }
+  @media (max-width:1068px){ #HeroEnv .hero-intro { padding-block: 0 200px; } }
+  @media (max-width:734px){ #HeroEnv .hero-intro { padding-block: 0 100px; } }
+  @media (min-width:735px) and (max-width:1068px){ #HeroEnv .hero-intro .hero-intro-block { max-width: 600px; } }
+  #HeroEnv .hero-intro .hero-intro-block { max-width: 35ch; margin-inline:auto; }
+  @media (max-width:734px){ #HeroEnv .hero-intro .hero-intro-block { max-width: 22ch; } }
+  #HeroEnv .hero-intro .hero-intro-block + * { margin-top: .8em; }
+  #HeroEnv .hero-eyebrow { display:block; margin-bottom: 1em; }
+
+  /* Base grid (compat mode) */
+  #HeroEnv .hero-products-grid { display: grid; direction: ltr; grid-template-rows: var(--grid-rows-desktop); grid-template-columns: var(--grid-cols-desktop); }
+  @media (min-width:1069px){ #HeroEnv .hero-products-grid { transform: translateY(-230px); } }
+  @media (max-width:1068px){ #HeroEnv .hero-products-grid { grid-template-rows: var(--grid-rows-tablet); grid-template-columns: var(--grid-cols-tablet); } }
+
+  {% if section.settings.simple_mobile %}
+  @media (max-width:734px){
+    #HeroEnv .hero-products-grid { display:block; transform:none; }
+    #HeroEnv .hero-product-photo, #HeroEnv .hero-product-illustration { margin: 0 auto 20px; text-align:center; }
+  }
+  {% else %}
+  @media (max-width:734px){
+    #HeroEnv .hero-products-grid { grid-template-rows: var(--grid-rows-mobile); grid-template-columns: var(--grid-cols-mobile); }
+  }
+  {% endif %}
+
+  /* 2×2 NUMBERED GRID MODE */
+  #HeroEnv .hero-products-grid.grid--quadrants{ gap: 550px; }
+  @media(max-width: 1440px){
+    #HeroEnv .hero-products-grid.grid--quadrants{ gap: {{ section.settings.q_gap | default: 20 }}px; }
+  }
+  #HeroEnv .hero-products-grid.grid--quadrants{
+    transform: none !important; display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: {{ section.settings.q_row_height_desktop | default: 150 }}px {{ section.settings.q_row_height_desktop | default: 350 }}px;
+    width: 100%;
+    max-width: 100%;
+    margin-inline:auto;
+    align-items: center;
+    justify-items: center;
+  }
+
+  #HeroEnv .hero-product-quadrant-1 { grid-column:1; grid-row:1; }
+  #HeroEnv .hero-product-quadrant-2 { grid-column:2; grid-row:1; }
+  #HeroEnv .hero-product-quadrant-3 { grid-column:1; grid-row:2; }
+  #HeroEnv .hero-product-quadrant-4 { grid-column:2; grid-row:2; }
+
+  /* Auto corner alignment + insets */
+  #HeroEnv .corner-1{ align-self:start; justify-self:start; padding: var(--inset-tl) 0 0 var(--inset-tl); }
+  #HeroEnv .corner-2{ align-self:start; justify-self:end; padding: var(--inset-tr) var(--inset-tr) 0 0; }
+  #HeroEnv .corner-3{ align-self:unset; justify-self:start; padding: 0 0 var(--inset-bl) var(--inset-bl); }
+  #HeroEnv .corner-4{ align-self:unset; justify-self:end; padding: 0 var(--inset-br) var(--inset-br) 0; }
+
+  /* Element width base (legacy fallbacks; overridden by per-screen rules above) */
+  #HeroEnv .hero-product-photo, #HeroEnv .hero-product-illustration{ width: var(--scale-d); height:auto; }
+  @media (max-width:1068px){ #HeroEnv .hero-product-photo, #HeroEnv .hero-product-illustration{ width: var(--scale-t); } }
+  @media (max-width:734px){
+    #HeroEnv .hero-products-grid.grid--quadrants{
+      grid-template-rows: {{ section.settings.q_row_height_mobile | default: 320 }}px {{ section.settings.q_row_height_mobile | default: 320 }}px;
+      gap: {{ section.settings.q_gap_mobile | default: 12 }}px; width: 94%;
+    }
+    #HeroEnv .hero-product-photo, #HeroEnv .hero-product-illustration{ width: var(--scale-m); }
+  }
+
+  /* Per-block LEFT/TOP offset nudges (legacy base) */
+  #HeroEnv .hero-product-inner { transform: translate(var(--ol-d, 0%), var(--ot-d, 0%)); will-change: transform; }
+  @media (max-width:1068px){ #HeroEnv .hero-product-inner { transform: translate(var(--ol-t, 0%), var(--ot-t, 0%)); } }
+  @media (max-width:734px){ #HeroEnv .hero-product-inner { transform: translate(var(--ol-m, 0%), var(--ot-m, 0%)); } }
+
+  /* Media elements */
+  #HeroEnv .hero-product-picture{ display:block; width:100%; height:100%; }
+  #HeroEnv .lottie-illustration{ width:100%; height:100%; transform-origin:0 0; }
+  #HeroEnv .hero-image{ width:100%; height:100%; }
+  #HeroEnv .objfit-contain .hero-image{ object-fit: contain; }
+  #HeroEnv .objfit-cover .hero-image{ object-fit: cover; }
+  #HeroEnv .objfit-fill .hero-image{ object-fit: fill; }
+
+  /* Duplicate strip */
+  #HeroEnv .duplicate-product-photos { position: absolute; z-index: -1; top: calc(100vh + var(--hero-intro-height)); left: 0; width: 100%; height: auto; overflow:hidden; display:flex; justify-content:center; }
+
+  /* ===== Scoped styles for Triangle (plan-gallery) widget ===== */
+  #HeroEnv .triangle-highlight-section { margin-top: 24px; }
+  #HeroEnv .triangle-icon-wrapper { position: relative; width: 455px; height: 460px; margin: 50px auto; }
+  #HeroEnv .ring-image { width: 100%; height: 100%; object-fit: contain; position: absolute; top: 0; left: 0; z-index: 1; opacity: 0.5; }
+  #HeroEnv .circle-center-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; text-align: center; font-size: 18px; font-weight: 700; z-index: 2; line-height: 1.4; }
+  #HeroEnv .triangle-icon-item { position: absolute; width: 80px; font-weight: 600; text-align: center; opacity: 0.5; transition: opacity 0.3s ease-in-out; cursor: pointer; z-index: 3; }
+  #HeroEnv .triangle-icon-item img { width: 40px; height: 40px; display: block; margin: 0 auto; }
+  #HeroEnv .triangle-icon-item.item-9 { top: -30px; left: 50%; transform: translateX(-50%); }
+  #HeroEnv .triangle-icon-item.item-10 { bottom: 125px; right: -6%; }
+  #HeroEnv .triangle-icon-item.item-11 { bottom: 125px; left: -5%; }
+  #HeroEnv .triangle-icon-item.is-active { opacity: 1 !important; }
+  #heroEnv .tringle-icon-item.is-active { opacity}
+
+  @media(max-width: 1024px) {
+    #HeroEnv .triangle-icon-wrapper{ width: 405px; height: 415px; }
+  }
+  @media (max-width: 991px) {
+    #HeroEnv .triangle-icon-wrapper{ width: 385px; height: 460px; }
+    #HeroEnv .triangle-icon-item.item-1{ top:0; }
+    #HeroEnv .triangle-icon-item img{ width: 35px; height: 35px; }
+  }
+  @media (max-width: 768px) {
+    #HeroEnv .triangle-icon-wrapper { width: 270px; height: 270px; margin: 30px auto; }
+    #HeroEnv .triangle-icon-item.item-9{ top: -23px; }
+    #HeroEnv .triangle-icon-item { font-size: 10px; width: 60px; }
+    #HeroEnv .circle-center-text {
+      {% comment %} width: 160px; font-size: 14px;  {% endcomment %}
+      width: 103px;  font-size: 9px;
+    }
+    #HeroEnv .triangle-icon-item img{ width: 20px; height: 20px; }
+    #HeroEnv .triangle-icon-item.item-10{ bottom: 72px; right: -7%; }
+    #HeroEnv .triangle-icon-item.item-11{ bottom: 72px; left: -7%; }
+  }
+  @media( max-width: 480px){
+    #HeroEnv .triangle-icon-wrapper{ margin: 30px auto 0 auto; }
+    #HeroEnv .iblock-illustration_rAzEED .hero-product-inner {
+        transform: translate(40%, 50%) !important;
+    }
+    #HeroEnv .block-photo_7tqGDJ .hero-product-inner {
+        transform: translate(-2%, 49%) !important;
+    }
+  }
+  @media(max-width: 425px){
+    .triangle-icon-item.item-3 {
+        bottom: 72px;
+        left: 5%;
+    }
+  }
+  /* Extra demo transform */
+  .hero-product-illustration.hero-product-quadrant-1.corner-1,
+  .hero-product-photo.hero-product-quadrant-1.corner-1 img { transform: rotate(36.8deg); }
+</style>
+
+<script>
+  (function () {
+    const root = document.getElementById('HeroEnv');
+    if (!root) return;
+
+    const intro = root.querySelector('.hero-intro');
+    const photosContainer = root.querySelector('.product-photos-container');
+
+    function setIntroHeight() {
+      if (!intro || !photosContainer) return;
+      const rect = intro.getBoundingClientRect();
+      const h = intro.scrollHeight || rect.height || 0;
+      root.style.setProperty('--hero-intro-height', h + 'px');
+    }
+
+    setIntroHeight();
+    window.addEventListener('resize', setIntroHeight);
+
+    const introBlock = root.querySelector('.hero-intro-block');
+    if (introBlock) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) introBlock.classList.add('reveal', 'active');
+          });
+        },
+        { threshold: 0.1 }
+      );
+      io.observe(introBlock);
+    }
+
+    /* Triangle (plan-gallery) widget logic */
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('TriangleLoop');
+      if (!container) return;
+
+      const autoplayEnabled = container.dataset.autoplay === 'true';
+      const items = container.querySelectorAll('.triangle-icon-item');
+      let currentIndex = 0;
+      let isPaused = false;
+      let isClicked = false;
+      let interval;
+
+      function updateOpacity() {
+        items.forEach((item, i) => {
+          item.classList.remove('is-active');
+          item.style.opacity = i === currentIndex ? '1' : '0.5';
+        });
+      }
+
+      function startLoop() {
+        interval = setInterval(() => {
+          if (!isPaused && !isClicked) {
+            currentIndex = (currentIndex + 1) % items.length;
+            updateOpacity();
+          }
+        }, 3000);
+      }
+
+      items.forEach((item, index) => {
+        item.addEventListener('mouseenter', () => {
+          isPaused = true;
+          if (!isClicked) {
+            currentIndex = index;
+            updateOpacity();
+          }
+        });
+        item.addEventListener('mouseleave', () => { isPaused = false; });
+        item.addEventListener('click', () => {
+          isClicked = true;
+          clearInterval(interval);
+          items.forEach((el) => { el.classList.remove('is-active'); el.style.opacity = '0.5'; });
+          item.classList.add('is-active');
+          item.style.opacity = '1';
+        });
+      });
+
+      if (autoplayEnabled) {
+        updateOpacity();
+        startLoop();
+      } else {
+        items.forEach((el, i) => { el.style.opacity = i === 0 ? '1' : '0.5'; });
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Grid Banner",
+  "tag": "section",
+  "class": "hero-environment-dynamic",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow (small text)", "default": "Every Second Counts" },
+    { "type": "text", "id": "headline", "label": "Headline", "default": "for Our Planet" },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro Paragraph",
+      "default": "At Sylvi, we believe true elegance goes beyond design – it's about making a positive impact. Discover how your choice empowers a greener future."
+    },
+    { "type": "text", "id": "text_lottie_url", "label": "Text underline Lottie JSON URL (optional)" },
+
+    /* DARKER sticky layer backgrounds */
+    { "type": "color", "id": "bg_color_illustrations", "label": "Illustrations layer background", "default": "#0b0b0b" },
+    { "type": "color", "id": "bg_color_photos", "label": "Photos layer background", "default": "#0b0b0b" },
+
+    {
+      "type": "range", "id": "intro_bottom_padding", "min": 0, "max": 600, "step": 10, "unit": "px",
+      "label": "Intro bottom padding", "default": 360
+    },
+    {
+      "type": "range", "id": "photos_height", "min": 100, "max": 300, "step": 10, "unit": "vh",
+      "label": "Photos sticky track height", "default": 200
+    },
+    { "type": "checkbox", "id": "simple_mobile", "label": "Simplify layout on mobile (no grid)", "default": true },
+    { "type": "checkbox", "id": "enable_duplicate_strip", "label": "Show duplicate photo strip below sticky hero", "default": true },
+
+    { "type": "header", "content": "Corner Insets (padding from page edges)" },
+    { "type": "range", "id": "inset_tl", "min": 0, "max": 60, "step": 1, "unit": "px", "label": "Top-Left inset", "default": 12 },
+    { "type": "range", "id": "inset_tr", "min": 0, "max": 60, "step": 1, "unit": "px", "label": "Top-Right inset", "default": 12 },
+    { "type": "range", "id": "inset_bl", "min": 0, "max": 60, "step": 1, "unit": "px", "label": "Bottom-Left inset", "default": 12 },
+    { "type": "range", "id": "inset_br", "min": 0, "max": 60, "step": 1, "unit": "px", "label": "Bottom-Right inset", "default": 12 },
+
+    /* ---------- DESKTOP % CONTROLS (Rows) ---------- */
+    { "type": "header", "content": "Desktop Grid – Rows" },
+    { "type": "range", "id": "d_row_ipad_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[ipad] track", "default": 21 },
+    { "type": "range", "id": "d_row_watch_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[watch] track", "default": 14 },
+    { "type": "range", "id": "d_row_macmini_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[macmini] track", "default": 10 },
+    { "type": "range", "id": "d_row_iphone_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[iphone] track", "default": 13 },
+    { "type": "range", "id": "d_row_macbook_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[macbook] track", "default": 42 },
+
+    /* ---------- DESKTOP % CONTROLS (Columns) ---------- */
+    { "type": "header", "content": "Desktop Grid – Columns (%)" },
+    { "type": "range", "id": "d_col_lead_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "Lead (before [ipad])", "default": 17 },
+    { "type": "range", "id": "d_col_ipad_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[ipad] track", "default": 9 },
+    { "type": "range", "id": "d_col_iphone_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[iphone] track", "default": 39 },
+    { "type": "range", "id": "d_col_macbook_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[macbook watch] track", "default": 5 },
+    { "type": "range", "id": "d_col_macmini_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[macmini] track", "default": 29 },
+
+    /* ---------- TABLET % CONTROLS (Rows) ---------- */
+    { "type": "header", "content": "Tablet Grid – Rows" },
+    { "type": "range", "id": "t_row_ipad_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[ipad] track", "default": 12 },
+    { "type": "range", "id": "t_row_watch_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[watch] track", "default": 16 },
+    { "type": "range", "id": "t_row_macmini_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[macmini] track", "default": 18 },
+    { "type": "range", "id": "t_row_iphone_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[iphone] track", "default": 11 },
+    { "type": "range", "id": "t_row_macbook_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[macbook] track", "default": 44 },
+
+    /* ---------- TABLET % CONTROLS (Columns) ---------- */
+    { "type": "header", "content": "Tablet Grid – Columns (%) (≤1068px)" },
+    { "type": "range", "id": "t_col_lead_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "Lead (before [ipad])", "default": 16 },
+    { "type": "range", "id": "t_col_ipad_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[ipad] track", "default": 10 },
+    { "type": "range", "id": "t_col_iphone_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[iphone] track", "default": 41 },
+    { "type": "range", "id": "t_col_macbook_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[macbook watch] track", "default": 3 },
+    { "type": "range", "id": "t_col_macmini_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[macmini] track", "default": 30 },
+
+    /* ---------- MOBILE % CONTROLS ---------- */
+    { "type": "header", "content": "Mobile Grid – Rows" },
+    { "type": "range", "id": "m_row_macmini_iphone_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "Track [macmini]→[iphone]", "default": 79 },
+    { "type": "range", "id": "m_row_iphone_watch_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "Track [iphone]→[watch]", "default": 21 },
+
+    { "type": "header", "content": "Mobile Grid – Columns" },
+    { "type": "range", "id": "m_col_lead_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "Lead (before [macmini])", "default": 15 },
+    { "type": "range", "id": "m_col_macmini_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[macmini] track", "default": 12 },
+    { "type": "range", "id": "m_col_watch_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[watch] track", "default": 41 },
+    { "type": "range", "id": "m_col_iphone_pct", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "[iphone] track", "default": 33 },
+
+    /* Quadrant Grid Sizing */
+    { "type": "header", "content": "Quadrant Grid Sizing" },
+    { "type": "range", "id": "q_gap", "min": 0, "max": 80, "step": 2, "unit": "px", "label": "Quadrant gap (desktop)", "default": 20 },
+    { "type": "range", "id": "q_gap_tablet", "min": 0, "max": 80, "step": 2, "unit": "px", "label": "Quadrant gap (tablet)", "default": 16 },
+    { "type": "range", "id": "q_gap_mobile", "min": 0, "max": 80, "step": 2, "unit": "px", "label": "Quadrant gap (mobile)", "default": 12 },
+    { "type": "range", "id": "q_row_height_desktop", "min": 150, "max": 550, "step": 10, "unit": "px", "label": "Quadrant row height (desktop)", "default": 520 },
+    { "type": "range", "id": "q_row_height_tablet", "min": 220, "max": 800, "step": 10, "unit": "px", "label": "Quadrant row height (tablet)", "default": 420 },
+    { "type": "range", "id": "q_row_height_mobile", "min": 180, "max": 700, "step": 10, "unit": "px", "label": "Quadrant row height (mobile)", "default": 320 },
+
+    /* Triangle ("plan-gallery") settings */
+    { "type": "header", "content": "Triangle Widget (Plan Gallery)" },
+    { "type": "checkbox", "id": "show_tringle", "label": "Show Tringle", "default": false },
+    { "type": "image_picker", "id": "ring_bg", "label": "Ring Background Image" },
+    { "type": "text", "id": "center_text", "label": "Center Text", "default": "OUR SUSTAINABILITY PROMISE" },
+    { "type": "checkbox", "id": "autoplay_enabled", "label": "Enable Auto Play", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "limit": 4,
+      "settings": [
+        { "type": "select", "id": "slot", "label": "Device slot (auto maps to quadrant)", "default": "ipad",
+          "options": [
+            { "value": "ipad", "label": "iPad (Top-Left)" },
+            { "value": "watch", "label": "Watch (Top-Right)" },
+            { "value": "iphone", "label": "iPhone (Bottom-Left)" },
+            { "value": "homepod", "label": "HomePod (Bottom-Right)" }
+          ]
+        },
+        { "type": "image_picker", "id": "image_desktop", "label": "Desktop image" },
+        { "type": "image_picker", "id": "image_tablet", "label": "Tablet image" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+        { "type": "text", "id": "external_url", "label": "External image URL (overrides pickers)" },
+        { "type": "text", "id": "alt", "label": "Alt text" },
+
+        { "type": "header", "content": "Sizing (per breakpoint)" },
+        { "type": "range", "id": "scale_pct", "min": 10, "max": 200, "step": 2, "unit": "%", "label": "Desktop scale (%)", "default": 80 },
+        { "type": "range", "id": "scale_pct_tablet", "min": 10, "max": 200, "step": 2, "unit": "%", "label": "Tablet scale (%)", "default": 80 },
+        { "type": "range", "id": "scale_pct_mobile", "min": 10, "max": 200, "step": 2, "unit": "%", "label": "Mobile scale (%)", "default": 60 },
+
+        { "type": "header", "content": "Scales per Screen (Advanced)" },
+        { "type": "range", "id": "bp_gte_1920",   "min": 0, "max": 200, "step": 2, "unit": "%", "label": "≥ 1920px",    "default": 100 },
+        { "type": "range", "id": "bp_1440_1919",  "min": 0, "max": 200, "step": 2, "unit": "%", "label": "1440–1919px", "default": 100 },
+        { "type": "range", "id": "bp_1300_1439",  "min": 0, "max": 200, "step": 2, "unit": "%", "label": "1300–1439px", "default": 100 },
+        { "type": "range", "id": "bp_1200_1299",  "min": 0, "max": 200, "step": 2, "unit": "%", "label": "1200–1299px", "default": 100 },
+        { "type": "range", "id": "bp_992_1199",   "min": 0, "max": 100, "step": 1, "unit": "%", "label": "992–1199px",  "default": 100 },
+        { "type": "range", "id": "bp_768_991",    "min": 0, "max": 200, "step": 2, "unit": "%", "label": "768–991px",   "default": 100 },
+        { "type": "range", "id": "bp_576_767",    "min": 0, "max": 200, "step": 2, "unit": "%", "label": "576–767px",   "default": 100 },
+        { "type": "range", "id": "bp_481_575",    "min": 0, "max": 200, "step": 2, "unit": "%", "label": "481–575px",   "default": 100 },
+        { "type": "range", "id": "bp_376_480",    "min": 0, "max": 200, "step": 2, "unit": "%", "label": "376–480px",   "default": 100 },
+        { "type": "range", "id": "bp_lte_375",    "min": 0, "max": 200, "step": 2, "unit": "%", "label": "≤ 375px",     "default": 100 },
+
+        { "type": "select", "id": "object_fit", "label": "Image object-fit", "default": "contain",
+          "options": [
+            { "value": "contain", "label": "Contain" },
+            { "value": "cover", "label": "Cover" },
+            { "value": "fill", "label": "Fill" }
+          ]
+        },
+        { "type": "number", "id": "z_index", "label": "Z-index" },
+        { "type": "checkbox", "id": "include_in_duplicate", "label": "Include in duplicate strip", "default": true },
+        { "type": "image_picker", "id": "duplicate_image", "label": "Duplicate strip image" },
+
+        { "type": "header", "content": "Advanced Offsets per Screen (Left/Top in %)" },
+        { "type": "range", "id": "off_left_lte_375",  "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left ≤375px",  "default": 0 },
+        { "type": "range", "id": "off_top_lte_375",   "min": -60, "max": 60, "step": 10, "unit": "%", "label": "Top ≤375px",   "default": 0 },
+        { "type": "range", "id": "off_left_376_480",  "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 376–480", "default": 0 },
+        { "type": "range", "id": "off_top_376_480",   "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 376–480",  "default": 0 },
+        { "type": "range", "id": "off_left_481_575",  "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 481–575", "default": 0 },
+        { "type": "range", "id": "off_top_481_575",   "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 481–575",  "default": 0 },
+        { "type": "range", "id": "off_left_576_767",  "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 576–767", "default": 0 },
+        { "type": "range", "id": "off_top_576_767",   "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 576–767",  "default": 0 },
+        { "type": "range", "id": "off_left_768_991",  "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 768–991", "default": 0 },
+        { "type": "range", "id": "off_top_768_991",   "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 768–991",  "default": 0 },
+        { "type": "range", "id": "off_left_992_1199", "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 992–1199","default": 0 },
+        { "type": "range", "id": "off_top_992_1199",  "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 992–1199", "default": 0 },
+        { "type": "range", "id": "off_left_1200_1299","min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 1200–1299","default": 0 },
+        { "type": "range", "id": "off_top_1200_1299", "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 1200–1299", "default": 0 },
+        { "type": "range", "id": "off_left_1300_1439","min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 1300–1439","default": 0 },
+        { "type": "range", "id": "off_top_1300_1439", "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 1300–1439", "default": 0 },
+        { "type": "range", "id": "off_left_1440_1919","min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 1440–1919","default": 0 },
+        { "type": "range", "id": "off_top_1440_1919", "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 1440–1919", "default": 0 },
+        { "type": "range", "id": "off_left_gte_1920", "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left ≥1920px",  "default": 0 },
+        { "type": "range", "id": "off_top_gte_1920",  "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top ≥1920px",   "default": 0 }
+      ]
+    },
+    {
+      "type": "illustration",
+      "name": "Illustration",
+      "limit": 4,
+      "settings": [
+        { "type": "select", "id": "slot", "label": "Device slot (auto maps to quadrant)", "default": "ipad",
+          "options": [
+            { "value": "ipad", "label": "iPad (Top-Left)" },
+            { "value": "watch", "label": "Watch (Top-Right)" },
+            { "value": "iphone", "label": "iPhone (Bottom-Left)" },
+            { "value": "homepod", "label": "HomePod (Bottom-Right)" }
+          ]
+        },
+        { "type": "text", "id": "lottie_url", "label": "Lottie JSON URL" },
+        { "type": "image_picker", "id": "fallback_image", "label": "Fallback image" },
+        { "type": "text", "id": "alt", "label": "Alt text" },
+
+        { "type": "header", "content": "Sizing (per breakpoint)" },
+        { "type": "range", "id": "scale_pct", "min": 10, "max": 200, "step": 2, "unit": "%", "label": "Desktop scale (%)", "default": 80 },
+        { "type": "range", "id": "scale_pct_tablet", "min": 10, "max": 200, "step": 2, "unit": "%", "label": "Tablet scale (%)", "default": 80 },
+        { "type": "range", "id": "scale_pct_mobile", "min": 10, "max": 200, "step": 2, "unit": "%", "label": "Mobile scale (%)", "default": 60 },
+
+        { "type": "header", "content": "Scales per Screen (Advanced)" },
+        { "type": "range", "id": "bp_gte_1920",   "min": 0, "max": 200, "step": 2, "unit": "%", "label": "≥ 1920px",    "default": 100 },
+        { "type": "range", "id": "bp_1440_1919",  "min": 0, "max": 200, "step": 2, "unit": "%", "label": "1440–1919px", "default": 100 },
+        { "type": "range", "id": "bp_1300_1439",  "min": 0, "max": 200, "step": 2, "unit": "%", "label": "1300–1439px", "default": 100 },
+        { "type": "range", "id": "bp_1200_1299",  "min": 0, "max": 200, "step": 2, "unit": "%", "label": "1200–1299px", "default": 100 },
+        { "type": "range", "id": "bp_992_1199",   "min": 0, "max": 100, "step": 1, "unit": "%", "label": "992–1199px",  "default": 100 },
+        { "type": "range", "id": "bp_768_991",    "min": 0, "max": 200, "step": 2, "unit": "%", "label": "768–991px",   "default": 100 },
+        { "type": "range", "id": "bp_576_767",    "min": 0, "max": 200, "step": 2, "unit": "%", "label": "576–767px",   "default": 100 },
+        { "type": "range", "id": "bp_481_575",    "min": 0, "max": 200, "step": 2, "unit": "%", "label": "481–575px",   "default": 100 },
+        { "type": "range", "id": "bp_376_480",    "min": 0, "max": 200, "step": 2, "unit": "%", "label": "376–480px",   "default": 100 },
+        { "type": "range", "id": "bp_lte_375",    "min": 0, "max": 200, "step": 2, "unit": "%", "label": "≤ 375px",     "default": 100 },
+
+        { "type": "select", "id": "object_fit", "label": "Image object-fit", "default": "contain",
+          "options": [
+            { "value": "contain", "label": "Contain" },
+            { "value": "cover", "label": "Cover" },
+            { "value": "fill", "label": "Fill" }
+          ]
+        },
+        { "type": "number", "id": "z_index", "label": "Z-index" },
+
+        { "type": "header", "content": "Advanced Offsets per Screen (Left/Top in %)" },
+        { "type": "range", "id": "off_left_lte_375",  "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left ≤375px",  "default": 0 },
+        { "type": "range", "id": "off_top_lte_375",   "min": -60, "max": 60, "step": 10, "unit": "%", "label": "Top ≤375px",   "default": 0 },
+        { "type": "range", "id": "off_left_376_480",  "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 376–480", "default": 0 },
+        { "type": "range", "id": "off_top_376_480",   "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 376–480",  "default": 0 },
+        { "type": "range", "id": "off_left_481_575",  "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 481–575", "default": 0 },
+        { "type": "range", "id": "off_top_481_575",   "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 481–575",  "default": 0 },
+        { "type": "range", "id": "off_left_576_767",  "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 576–767", "default": 0 },
+        { "type": "range", "id": "off_top_576_767",   "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 576–767",  "default": 0 },
+        { "type": "range", "id": "off_left_768_991",  "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 768–991", "default": 0 },
+        { "type": "range", "id": "off_top_768_991",   "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 768–991",  "default": 0 },
+        { "type": "range", "id": "off_left_992_1199", "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 992–1199","default": 0 },
+        { "type": "range", "id": "off_top_992_1199",  "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 992–1199", "default": 0 },
+        { "type": "range", "id": "off_left_1200_1299","min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 1200–1299","default": 0 },
+        { "type": "range", "id": "off_top_1200_1299", "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 1200–1299", "default": 0 },
+        { "type": "range", "id": "off_left_1300_1439","min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 1300–1439","default": 0 },
+        { "type": "range", "id": "off_top_1300_1439", "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 1300–1439", "default": 0 },
+        { "type": "range", "id": "off_left_1440_1919","min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left 1440–1919","default": 0 },
+        { "type": "range", "id": "off_top_1440_1919", "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top 1440–1919", "default": 0 },
+        { "type": "range", "id": "off_left_gte_1920", "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Left ≥1920px",  "default": 0 },
+        { "type": "range", "id": "off_top_gte_1920",  "min": -50, "max": 50, "step": 1, "unit": "%", "label": "Top ≥1920px",   "default": 0 }
+      ]
+    },
+    {
+      "type": "triangle_icon",
+      "name": "Triangle Icon",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Sample" },
+        { "type": "image_picker", "id": "icon", "label": "Icon" }
+      ]
+    }
+  ],
+  "max_blocks": 30,
+  "presets": [
+    {
+      "name": "Grid Banner",
+      "category": "Hero",
+      "blocks": [
+        {
+          "type": "photo",
+          "settings": {
+            "slot": "ipad",
+            "external_url": "https://YOUR-CDN/4.svg",
+            "alt": "Doodle frame",
+            "z_index": 1,
+            "scale_pct": 86, "scale_pct_tablet": 86, "scale_pct_mobile": 90,
+            "bp_lte_375": 92, "bp_376_480": 92, "bp_481_575": 90, "bp_576_767": 88,
+            "bp_768_991": 86, "bp_992_1199": 86, "bp_1200_1299": 86, "bp_1300_1439": 86,
+            "bp_1440_1919": 86, "bp_gte_1920": 80,
+            "off_left_992_1199": -4, "off_top_992_1199": -8,
+            "off_left_768_991": -6, "off_top_768_991": -10,
+            "off_left_lte_375": -10, "off_top_lte_375": 0
+          }
+        },
+        {
+          "type": "photo",
+          "settings": {
+            "slot": "watch",
+            "external_url": "https://YOUR-CDN/1_cc53d40b-007b-4b43-81a7-a75fd3f1f3a5.webp",
+            "alt": "Round black dial steel watch",
+            "z_index": 6,
+            "scale_pct": 72, "scale_pct_tablet": 76, "scale_pct_mobile": 74,
+            "bp_lte_375": 78, "bp_376_480": 76, "bp_481_575": 74, "bp_576_767": 74,
+            "bp_768_991": 76, "bp_992_1199": 74, "bp_1200_1299": 72, "bp_1300_1439": 72,
+            "bp_1440_1919": 72, "bp_gte_1920": 68,
+            "off_left_992_1199": -2, "off_top_992_1199": 6,
+            "off_left_768_991": -2,  "off_top_768_991": 8,
+            "off_left_lte_375": 0,   "off_top_lte_375": 0
+          }
+        },
+        {
+          "type": "photo",
+          "settings": {
+            "slot": "iphone",
+            "external_url": "https://YOUR-CDN/2_729aff6e-60de-4b0c-984e-88875e21e756.webp",
+            "alt": "Octagon black dial steel watch",
+            "z_index": 5,
+            "scale_pct": 64, "scale_pct_tablet": 68, "scale_pct_mobile": 70,
+            "bp_lte_375": 72, "bp_376_480": 70, "bp_481_575": 70, "bp_576_767": 68,
+            "bp_768_991": 68, "bp_992_1199": 66, "bp_1200_1299": 64, "bp_1300_1439": 64,
+            "bp_1440_1919": 64, "bp_gte_1920": 60,
+            "off_left_992_1199": 4, "off_top_992_1199": -4,
+            "off_left_768_991": 4,  "off_top_768_991": -2,
+            "off_left_lte_375": 6,  "off_top_lte_375": 0
+          }
+        },
+        {
+          "type": "photo",
+          "settings": {
+            "slot": "homepod",
+            "external_url": "https://YOUR-CDN/3_bf3a3b6d-e11b-4aa9-81fc-1fb7505ec35b.webp",
+            "alt": "Tan leather strap",
+            "z_index": 4,
+            "scale_pct": 70, "scale_pct_tablet": 74, "scale_pct_mobile": 78,
+            "bp_lte_375": 82, "bp_376_480": 80, "bp_481_575": 78, "bp_576_767": 76,
+            "bp_768_991": 74, "bp_992_1199": 72, "bp_1200_1299": 70, "bp_1300_1439": 70,
+            "bp_1440_1919": 70, "bp_gte_1920": 66,
+            "off_left_992_1199": -6, "off_top_992_1199": -6,
+            "off_left_768_991": -4,  "off_top_768_991": -4,
+            "off_left_lte_375": -2,  "off_top_lte_375": 0
+          }
+        },
+
+        /* Optional: preset triangle labels */
+        { "type": "triangle_icon", "settings": { "title": "Eco Materials" } },
+        { "type": "triangle_icon", "settings": { "title": "Fair Craft" } },
+        { "type": "triangle_icon", "settings": { "title": "Recycle" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+<style>
+  h2.typography-hero-headline.hero-headline {
+    line-height: 1;
+  }
+  @media (max-width: 1920px) {
+    #HeroEnv .iblock-illustration_pHEydX .hero-product-inner {
+      {% comment %} transform: translate(-17%, 40%) !important; {% endcomment %}
+    }
+    #HeroEnv .block-photo_7tqGDJ .hero-product-inner {
+      {% comment %} transform: translate(-26%, 0%) !important; {% endcomment %}
+    }
+    #HeroEnv .iblock-illustration_xNNAqH .hero-product-inner{
+       transform: translate(-35%, -53%) !important;
+    }
+    #HeroEnv .iblock-illustration_BzbR4d .hero-product-inner, #HeroEnv .block-photo_QpCmge .hero-product-inner {
+        transform: translate(12%, -50%) !important;
+    }
+    #HeroEnv .block-photo_BgqbEA .hero-product-inner {
+        transform: translate(-35%, -53%) !important;
+    }
+    #HeroEnv .block-photo_BgqbEA .hero-product-inner{
+      {% comment %} transform: translate(-23%, 50%) !important; {% endcomment %}
+    }
+    #HeroEnv .block-photo_eKAWdi .hero-product-inner {
+        {% comment %} transform: translate(57%, 0%) !important; {% endcomment %}
+    }
+    #HeroEnv .iblock-illustration_rAzEED .hero-product-inner {
+        {% comment %} transform: translate(57%, 0%) !important; {% endcomment %}
+    }
+    #HeroEnv .iblock-illustration_BzbR4d .hero-product-inner, #HeroEnv .block-photo_QpCmge .hero-product-inner {
+        {% comment %} transform: translate(45%, 50%) !important; {% endcomment %}
+    }
+  }
+  @media (max-width: 1880px) {
+    #HeroEnv .iblock-illustration_xNNAqH .hero-product-inner {
+        transform: translate(-35%, -65%) !important;
+    }
+    #HeroEnv .iblock-illustration_BzbR4d .hero-product-inner {
+        transform: translate(12%, -60%) !important;
+    }
+    #HeroEnv .block-photo_BgqbEA .hero-product-inner {
+        transform: translate(-35%, -64%) !important;
+    }
+    #HeroEnv .block-photo_QpCmge .hero-product-inner {
+        transform: translate(12%, -60%) !important;
+    }
+  }
+  @media (max-width: 1440px){
+    #HeroEnv .iblock-illustration_xNNAqH .hero-product-inner,
+    #HeroEnv .block-photo_BgqbEA .hero-product-inner {
+        transform: translate(-35%, 47%) !important;
+    }
+    #HeroEnv .iblock-illustration_BzbR4d .hero-product-inner,
+    #HeroEnv .block-photo_QpCmge .hero-product-inner {
+        transform: translate(12%, 50%) !important;
+    }
+  }
+  @media (max-width: 1024px) {
+    #HeroEnv .iblock-illustration_BzbR4d .hero-product-inner, #HeroEnv .block-photo_QpCmge .hero-product-inner {
+        transform: translate(21%, 50%) !important;
+    }
+  }
+  {% comment %} @media (max-width: 768px) {
+      #HeroEnv .iblock-illustration_xNNAqH .hero-product-inner, #HeroEnv .block-photo_BgqbEA .hero-product-inner {
+          transform: translate(-47%, 30%) !important;
+      }
+  } {% endcomment %}
+  @media (max-width: 425px) {
+    #HeroEnv .block-photo_BgqbEA {
+        width: 200% !important;
+    }
+
+    #HeroEnv .iblock-illustration_xNNAqH {
+        width: 200% !important;
+    }
+
+    #HeroEnv .hero-products-grid.grid--quadrants {
+      grid-template-rows: 330px 190px !important;
+    }
+
+    #HeroEnv .block-photo_BgqbEA .hero-product-inner {
+      transform: translate(-57%, 29%) !important;
+    }
+
+    #HeroEnv .iblock-illustration_xNNAqH .hero-product-inner {
+        transform: translate(-57%, 30%) !important;
+    }
+  }
+</style>
+
+<style>
+  {% comment %} @media (max-width: 1880px) {
+       #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(3),
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(3) {
+      top: 25%;
+      left: 0;
+    }
+  } {% endcomment %}
+  @media  (max-width: 1368px) and (min-width: 1024px) {
+    #HeroEnv .hero-product-inner img, #HeroEnv .hero-product-inner picture, #HeroEnv .hero-product-inner .lottie-illustration{
+      width: 80%;
+      height: 80%;
+    }
+    #HeroEnv .iblock-illustration_pHEydX .hero-product-inner {
+      transform: translate(-17%, 40%) !important;
+    }
+    #HeroEnv .block-photo_7tqGDJ .hero-product-inner {
+      transform: translate(-26%, 0%) !important;
+    }
+    #HeroEnv .iblock-illustration_xNNAqH .hero-product-inner{
+      transform: translate(-23%, 52%) !important;
+    }
+    #HeroEnv .block-photo_BgqbEA .hero-product-inner{
+      transform: translate(-23%, 50%) !important;
+    }
+    #HeroEnv .block-photo_eKAWdi .hero-product-inner {
+        transform: translate(57%, 0%) !important;
+    }
+    #HeroEnv .iblock-illustration_rAzEED .hero-product-inner {
+        transform: translate(57%, 0%) !important;
+    }
+    #HeroEnv .iblock-illustration_BzbR4d .hero-product-inner, #HeroEnv .block-photo_QpCmge .hero-product-inner {
+        transform: translate(45%, 50%) !important;
+    }
+    {% comment %} #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(1), #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(1){
+
+    }
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(2), #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(2){
+
+    }
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(3), #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(3){
+
+    }
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(4), #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(4){
+
+    } {% endcomment %}
+  }
+  @media (max-width: 768px) {
+
+    #HeroEnv .hero-product-photo, #HeroEnv .hero-product-illustration {
+        width: 290px !important;
+        height: 290px !important;
+        position: absolute !important;
+        z-index: 1;
+    }
+    /* Auto-height section */
+    #HeroEnv .hero-products-grid.grid--quadrants {
+      position: relative !important;
+      display: block !important;
+      width: 100%;
+      height: auto !important;
+      overflow: visible !important;
+    }
+
+    /* Common image styling */
+    #HeroEnv .hero-product-photo,
+    #HeroEnv .hero-product-illustration {
+      width: 200px !important;
+      height: 200px !important;
+      position: absolute !important;
+      z-index: 1;
+    }
+
+    #HeroEnv .iblock-illustration_BzbR4d .hero-product-inner,
+    #HeroEnv .block-photo_QpCmge .hero-product-inner {
+        {% comment %} transform: translate(40%, 150%) !important; {% endcomment %}
+        display: none;
+    }
+
+    #HeroEnv .hero-product-inner img,
+    #HeroEnv .hero-product-inner picture,
+    #HeroEnv .hero-product-inner .lottie-illustration {
+      width: 150% !important;
+      height: 150% !important;
+      object-fit: contain !important;
+      transform: none !important;
+    }
+
+    /* 🟢 1️⃣ First image – Top Left (20% from top) */
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(1),
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(1) {
+      top: 25%;
+      left: 0;
+    }
+
+    /* 🟢 2️⃣ Second image – Middle Right */
+       #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(2),
+       #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(2) {
+        {% comment %} top: 60%;
+        right: 230px;
+        transform: translateY(-50%); {% endcomment %}
+        top: 39%;
+        right: -60px;
+        {% comment %} transform: translateY(-80%); {% endcomment %}
+        {% comment %} transform: rotate(1.8deg); {% endcomment %}
+        transform: scalex(-1);
+    }
+
+    /* 🟢 3️⃣ Third image – Bottom Right */
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(3),
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(3) {
+      bottom: 0;
+      right: 0;
+    }
+
+    /* 🔴 Hide 4️⃣ Fourth image */
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(4),
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(4) {
+      bottom: 100px;
+      left: -140px;
+    }
+
+    {% comment %} #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(4) .hero-product-inner img{ {% endcomment %}
+     #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(4) .hero-product-inner img {
+      width: 80% !important;
+    }
+    /* Optional cleanup */
+    #HeroEnv .corner-1,
+    #HeroEnv .corner-2,
+    #HeroEnv .corner-3,
+    #HeroEnv .corner-4 {
+      padding: 0 !important;
+    }
+
+    #HeroEnv .block-photo_7tqGDJ .hero-product-inner {
+        transform: translate(-20%, 36%) !important;
+    }
+
+    #HeroEnv .triangle-highlight-section { margin-top: 0 !important; }
+
+    #HeroEnv .iblock-illustration_rAzEED .hero-product-inner {
+        transform: translate(23%, 10%) !important;
+    }
+
+    #HeroEnv .block-photo_eKAWdi .hero-product-inner {
+        {% comment %} transform: translate(51%, 41%) !important; {% endcomment %}
+                transform: translate(22%, 9%) !important;
+    }
+
+    #HeroEnv .hero-product-inner picture#overview-hero-q-4 {
+      width: 190% !important;
+    }
+  }
+
+
+   @media (max-width: 425px) {
+
+    /* Auto-height section */
+    #HeroEnv .hero-products-grid.grid--quadrants {
+      position: relative !important;
+      display: block !important;
+      width: 100%;
+      height: auto !important;
+      overflow: visible !important;
+    }
+
+    /* Common image styling */
+    #HeroEnv .hero-product-photo,
+    #HeroEnv .hero-product-illustration {
+      width: 200px !important;
+      height: 200px !important;
+      position: absolute !important;
+      z-index: 1;
+    }
+
+    #HeroEnv .iblock-illustration_BzbR4d .hero-product-inner,
+    #HeroEnv .block-photo_QpCmge .hero-product-inner {
+        {% comment %} transform: translate(40%, 150%) !important; {% endcomment %}
+        display: none;
+    }
+
+    {% comment %} #HeroEnv .hero-product-inner img,
+    #HeroEnv .hero-product-inner picture,
+    #HeroEnv .hero-product-inner .lottie-illustration {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      transform: none !important;
+    } {% endcomment %}
+
+    /* 🟢 1️⃣ First image – Top Left (20% from top) */
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(1),
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(1) {
+      top: 25%;
+      left: 0;
+    }
+
+    /* 🟢 2️⃣ Second image – Middle Right */
+       #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(2),
+       #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(2) {
+        {% comment %} top: 60%;
+        right: 230px;
+        transform: translateY(-50%); {% endcomment %}
+        top: 39%;
+        right: -170px;
+        {% comment %} transform: translateY(-80%); {% endcomment %}
+        {% comment %} transform: rotate(1.8deg); {% endcomment %}
+        transform: scalex(-1);
+    }
+
+    /* 🟢 3️⃣ Third image – Bottom Right */
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(3),
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(3) {
+      bottom: 0;
+      right: 0;
+    }
+
+    /* 🔴 Hide 4️⃣ Fourth image */
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(4),
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(4) {
+      bottom: 100px;
+      left: -190px;
+    }
+
+    {% comment %} #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(4) .hero-product-inner img{ {% endcomment %}
+     #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(4) .hero-product-inner img {
+      width: 70% !important;
+    }
+    /* Optional cleanup */
+    #HeroEnv .corner-1,
+    #HeroEnv .corner-2,
+    #HeroEnv .corner-3,
+    #HeroEnv .corner-4 {
+      padding: 0 !important;
+    }
+
+    #HeroEnv .block-photo_7tqGDJ .hero-product-inner {
+        transform: translate(2%, 49%) !important;
+    }
+
+     #HeroEnv .triangle-highlight-section { margin-top: 0 !important; }
+  }
+
+  {% comment %} @media (max-width: 480px) {
+    #HeroEnv .iblock-illustration_xNNAqH .hero-product-inner {
+        transform: translate(-32%, 60%) !important;
+    }
+    #HeroEnv .block-photo_BgqbEA .hero-product-inner {
+        transform: translate(-32.2%, 60%) !important;
+    }
+  } {% endcomment %}
+  @media (max-width: 425px) {
+    #HeroEnv .iblock-illustration_xNNAqH .hero-product-inner{
+        transform: translate(-57%, 30%) !important;
+    }
+    #HeroEnv .block-photo_eKAWdi .hero-product-inner {
+        transform: translate(3%, 10%) !important;
+    }
+    #HeroEnv .hero-headlines .hero-headline {
+        max-width: 30ch;
+        line-height: 1;
+    }
+    #HeroEnv .iblock-illustration_pHEydX .hero-product-inner {
+        transform: translate(4%, 50%) !important;
+    }
+  }
+
+  @media (max-width: 375px){
+     #HeroEnv .block-photo_7tqGDJ .hero-product-inner {
+        transform: translate(-12%, 49%) !important;
+    }
+
+    #HeroEnv .iblock-illustration_pHEydX .hero-product-inner {
+        transform: translate(-12%, 50%) !important;
+    }
+
+    #HeroEnv .hero-product-inner img,
+    #HeroEnv .hero-product-inner picture,
+    #HeroEnv .hero-product-inner .lottie-illustration{
+        width: 130% !important;
+    }
+
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(4),
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(4) {
+        bottom: 75px;
+        left: -170px;
+    }
+    #HeroEnv .hero-products-grid.grid--quadrants .hero-product-photo:nth-child(2), #HeroEnv .hero-products-grid.grid--quadrants .hero-product-illustration:nth-child(2) {
+        top: 25%;
+        right: -110px;
+        transform: scalex(-1);
+    }
+    #HeroEnv .block-photo_eKAWdi .hero-product-inner {
+        transform: translate(-6%, 8%) !important;
+    }
+    {% comment %} #HeroEnv .hero-product-inner picture#overview-hero-q-4{
+       width: 145% !important;
+    } {% endcomment %}
+
+}
+@media(max-width: 320px){
+    #HeroEnv .iblock-illustration_pHEydX .hero-product-inner {
+        transform: translate(16%, 49%) !important;
+    }
+}
+</style>

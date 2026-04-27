@@ -1,0 +1,688 @@
+{% style %}
+  .career-opportunities-section {
+    margin: 50px auto;
+    /* padding-bottom: 50px; */
+  }
+  .career-opportunities-section .container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 30px;
+  }
+  .career-opportunities-section .image-wrapper {
+    padding-bottom: 132%;
+    background: #ccc;
+  }
+  .career-opportunities-section .apply-button-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    border: 1px solid #00000030;
+    border-top: none;
+  }
+  .career-opportunities-section .apply-button-wrapper h3 {
+    font-size: 16px;
+    margin: 0;
+    padding: 14px 11px;
+    text-transform: capitalize;
+    font-weight: 400;
+  }
+  .career-opportunities-section .apply-button-wrapper a {
+    background-image: -moz-linear-gradient( 0deg, rgb(239,7,3) 0%, rgb(201,24,134) 100%);
+    background-image: -webkit-linear-gradient( 0deg, rgb(239,7,3) 0%, rgb(201,24,134) 100%);
+    background-image: -ms-linear-gradient( 0deg, rgb(239,7,3) 0%, rgb(201,24,134) 100%);
+    display: block;
+    width: auto;
+    height: 100%;
+    padding: 17px 12px;
+    color: #FFF;
+    font-size: 14px;
+  }
+  .career-opportunities-swiper .image-wrapper .image {
+    object-fit: cover;
+    object-position: center;
+  }
+  .career-opportunities-arrow .slide-arrow::after{
+    display: none;
+  }
+  .career-opportunities-arrow {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0 0;
+    gap: 20px;
+  }
+  .career-opportunities-arrow .slide-arrow {
+    position: static;
+    height: auto;
+    display: flex;
+    margin: 0;
+  }
+  .career-opportunities-arrow .slide-arrow img {
+    vertical-align: top;
+  }
+  .career-opportunities-arrow .slide-arrow img.left-arrow {
+    transform: rotate(180deg);
+  }
+  /* Popup Design Start */
+  .career-popup-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 20;
+    /* display: flex; */
+    align-items: center;
+    justify-content: center;
+    display: none;
+    cursor: crosshair;
+  }
+  .career-popup-wrapper.open {
+    display: flex;
+  }
+  .career-popup-inner-wrapper {
+    max-width: 680px;
+    width: 100%;
+    background: #FFF;
+    margin: 0 auto;
+    padding: 0px 30px 10px;
+    height: 90%;
+    overflow: auto;
+    border-radius: 50px;
+    cursor: auto;
+  }
+  .career-popup-inner-wrapper .section-heading {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    color: #FFF;
+    padding: 34px 20px;
+    margin: 0;
+  }
+
+  .career-popup-inner-wrapper .section-heading::before {
+    content: '';
+    position: absolute;
+    top: -110%;
+    left: 0;
+    width: 100%;
+    height: 200%;
+    background-image: linear-gradient(to right top, #11d4b2, #00b1c0, #008bc4, #0062b4, #20348b);
+    z-index: -1;
+    border-bottom-left-radius: 100%;
+    border-bottom-right-radius: 100%;
+    box-shadow: 0 0 6px 3px rgba(0,0,0,0.3);
+  }
+  .career-popup-wrapper .content-wrapper {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .content-wrapper h3 {
+    margin-bottom: 4px;
+  }
+  .content-wrapper h4 {
+    margin: 0;
+    font-size: 17px;
+  }
+  .content-wrapper p {
+    font-size: 16px;
+    margin: 0;
+  }
+
+  .content-wrapper .inner-wrapper {
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .content-wrapper .inner-wrapper::before {
+    content: '';
+    position: absolute;
+    top: auto;
+    left: 0;
+    bottom: 0;
+    width: 30%;
+    height: 2px;
+    background: #ccc;
+  }
+  .content-wrapper .speak-info-wrapper.inner-wrapper {
+    padding-bottom: 0;
+  }
+  .content-wrapper .speak-info-wrapper.inner-wrapper::before {
+    display: none;
+  }
+  .content-wrapper .inner-wrapper ul {
+    margin: 0 0 0 34px;
+  }
+  .working-time-wrapper p {
+    line-height: 1.5;
+  }
+  .popup-apply-butto {
+    padding: 5px;
+    text-align: center;
+    display: block;
+    max-width: 110px;
+    margin: 0 auto;
+    background: #114a99;
+    color: #FFF;
+    border-radius: 12px;
+    font-weight: 700;
+    border: 1px solid #114a99;
+  }
+  .popup-apply-butto:hover {
+    background: #FFF;
+    color: #114a99;
+  }
+  .career-popup-inner-wrapper::-webkit-scrollbar {
+    width: 7px;
+  }
+  .career-popup-inner-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  .career-popup-inner-wrapper::-webkit-scrollbar-thumb {
+    background: #888;
+  }
+  .career-popup-inner-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+  /* Popup Design End */
+
+
+
+
+
+  @media screen and (max-width: 1300px){
+    .career-opportunities-section .apply-button-wrapper h4{
+        letter-spacing: 1px;
+    }
+  }
+  @media screen and (max-width: 1130px){
+    .career-opportunities-section .container{
+        padding: 0 10px;
+        margin: 25px auto;
+    }
+    .career-opportunities-section .apply-button-wrapper h4 {
+        letter-spacing: 0;
+        padding: 14px 8px;
+    }
+  }
+  @media screen and (max-width: 767px){
+    .career-opportunities-section{
+      margin: 25px auto;
+    }
+    .career-opportunities-swiper .swiper-slide {
+        padding-right: 200px;
+    }
+    .career-opportunities-swiper .swiper-slide.swiper-slide-next {
+        margin-left: -200px;
+    }
+  }
+  @media screen and (max-width: 480px){
+    .career-opportunities-swiper .swiper-slide {
+        padding-right: 100px;
+    }
+    .career-opportunities-swiper .swiper-slide.swiper-slide-next {
+        margin-left: -100px;
+    }
+  }
+  @media screen and (max-width: 380px){
+    .career-opportunities-swiper .swiper-slide {
+        padding-right: 70px;
+    }
+    .career-opportunities-swiper .swiper-slide.swiper-slide-next {
+        margin-left: -70px;
+    }
+  }
+{% endstyle %}
+
+{% if section.settings.show_opportunities %}
+  <section class="career-opportunities-section section-{{ section.id }}">
+    <div class="container">
+      <div class="heading-arrow">
+        {% if section.settings.show_arrow %}
+          {% if section.settings.arrow_position == 'top' %}
+            <div class="career-opportunities-arrow-top {{ section.settings.alignment }}">
+              <div class="swiper-button-prev slide-arrow">
+                <img
+                  class="left-arrow"
+                  src="https://cdn.shopify.com/s/files/1/0571/6223/6113/files/next.png?v=1703270337"
+                  width="auto"
+                  height="auto"
+                  alt="Next Slide Arrow"
+                >
+              </div>
+              <div class="swiper-button-next slide-arrow">
+                <img
+                  class="right-arrow"
+                  src="https://cdn.shopify.com/s/files/1/0571/6223/6113/files/next.png?v=1703270337"
+                  width="auto"
+                  height="auto"
+                  alt="Previous Slide Arrow"
+                >
+              </div>
+            </div>
+          {% endif %}
+        {% endif %}
+      </div>
+      <!-- Swiper -->
+      <div class="swiper career-opportunities-swiper">
+        <div class="swiper-wrapper">
+          {% if section.blocks.size > 0 %}
+            {% for block in section.blocks %}
+              <div class="swiper-slide career-oppurtunities-block" data-block-index="{{ forloop.index }}">
+                <div class="image-wrapper">
+                  {% if block.settings.image != blank %}
+                    <img
+                      class="image"
+                      src="{{ block.settings.image | image_url }}"
+                      width="auto"
+                      height="auto"
+                      alt="{{ block.settings.image.alt }}"
+                    >
+                  {% else %}
+                    {{ 'product-5' | placeholder_svg_tag: 'image' }}
+                  {% endif %}
+                </div>
+                <div class="apply-button-wrapper">
+                  <h3>{{ block.settings.apply_heading }}</h3>
+                  <a href="javascript:void(0);">{{ block.settings.button_title }}</a>
+                </div>
+              </div>
+              {{ block.settings.jobposting_schema }}
+            {% endfor %}
+          {% else %}
+            {% for i in (1..6) %}
+              <div class="swiper-slide">
+                <div class="image-wrapper">
+                  {{ 'product-5' | placeholder_svg_tag: 'image' }}
+                </div>
+                <div class="apply-button-wrapper">
+                  <h4>{{ block.settings.apply_heading }}</h4>
+                  <a href="javascript:void(0);">Apply Now</a>
+                </div>
+              </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+        {% if section.settings.show_arrow %}
+          {% if section.settings.arrow_position == 'bottom' %}
+            <div class="career-opportunities-arrow">
+              <div class="swiper-button-prev slide-arrow">
+                <img
+                  class="left-arrow"
+                  src="https://cdn.shopify.com/s/files/1/0571/6223/6113/files/next.png?v=1703270337"
+                  width="auto"
+                  height="auto"
+                  alt="Next Slide Arrow"
+                >
+              </div>
+              <div class="swiper-button-next slide-arrow">
+                <img
+                  class="right-arrow"
+                  src="https://cdn.shopify.com/s/files/1/0571/6223/6113/files/next.png?v=1703270337"
+                  width="auto"
+                  height="auto"
+                  alt="Previous Slide Arrow"
+                >
+              </div>
+            </div>
+          {% endif %}
+        {% endif %}
+        <!-- <div class="swiper-pagination"></div> -->
+      </div>
+    </div>
+    {% if section.blocks.size > 0 %}
+      {% for block in section.blocks %}
+        <div class="career-popup-wrapper" data-forloop-index="{{ forloop.index }}">
+          <div class="career-popup-inner-wrapper">
+            <!-- Close Button -->
+            <!-- <button class="popup-close-button">×</button> -->
+            <h2 class="section-heading">{{ block.settings.popup_main_heading }}</h2>
+            <div class="content-wrapper">
+              {% if block.settings.job_details_content != blank %}
+                <div class="heading-wrapper inner-wrapper">
+                  {{ block.settings.job_details_content }}
+                </div>
+              {% endif %}
+
+              {% if block.settings.resposibility_content != blank %}
+                <div class="resposibility-wrapper inner-wrapper">
+                  {{ block.settings.resposibility_content }}
+                </div>
+              {% endif %}
+
+              {% if block.settings.requirements_skills_content != blank %}
+                <div class="skills-wrapper inner-wrapper">
+                  {{ block.settings.requirements_skills_content }}
+                </div>
+              {% endif %}
+
+              {% if block.settings.about_job != blank %}
+                <div class="working-time-wrapper inner-wrapper">
+                  {{ block.settings.about_job }}
+                </div>
+              {% endif %}
+
+              {% if block.settings.speak_info__content != blank %}
+                <div class="speak-info-wrapper inner-wrapper">
+                  {{ block.settings.speak_info__content }}
+                </div>
+              {% endif %}
+
+              {% if block.settings.apply_button_text != blank %}
+                <a
+                  class="popup-apply-butto"
+                  href="{% if block.settings.apply_button_url != blank %}{{ block.settings.apply_button_url }}{% else %}javascript:void(0);{% endif %}"
+                >
+                  {{- block.settings.apply_button_text -}}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </section>
+{% endif %}
+{% if section.settings.show_newsection %}
+  <section class="careers-superwork">
+    {% comment %} <iframe
+      id="sfcareers"
+      width="100%"
+      height="315"
+      src="https://sf-careers.superworks.com/job/listing"
+      title="Style Feathers Job Listing"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+    >
+    </iframe> {% endcomment %}
+    {% comment %} <iframe
+      id="sfcareers"
+      src="https://sf-careers.superworks.com/job/listing"
+      title="Style Feathers Job Listing"
+      style="display:block; width:100%; border:0; height:100dvh;"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+    ></iframe>
+
+    <script>
+      const f = document.getElementById('myIframe');
+      function fit() {
+        const d = f.contentWindow.document;
+        f.style.height = Math.max(
+          d.body.scrollHeight, d.documentElement.scrollHeight
+        ) + 'px';
+      }
+      f.addEventListener('load', fit);
+      window.addEventListener('resize', fit);
+      // optional: poll late content once or twice
+      setTimeout(fit, 600); setTimeout(fit, 1600);
+    </script> {% endcomment %}
+{% comment %} <iframe id="myFrame" src="https://sf-careers.superworks.com/job/listing" style="width:100%; border:none;"></iframe>
+<script>
+</script>
+<script>
+  const iframe = document.getElementById('myFrame');
+  console.log("Before");
+  setTimeout(() => {
+    console.log("Inside");
+    {% comment %} iframe.onload = function () { {% endcomment %}
+      const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+      console.log(iframeDoc);
+      const height = iframeDoc.body.scrollHeight; // or iframeDoc.documentElement.scrollHeight
+      iframe.style.height = height + 'px';
+      {% comment %} }; {% endcomment %}
+      console.log("YOPO");
+  }, 2000)
+  console.log("after");
+
+</script>  {% endcomment %}
+<iframe
+  id="sfcareers"
+  src="https://sf-careers.superworks.com/job/listing"
+  title="Style Feathers Job Listing"
+  style="display:block;width:100%;border:0;min-height:70vh;"
+  loading="lazy"
+></iframe>
+
+<script>
+(function () {
+  const IFRAME_ORIGIN = "https://sf-careers.superworks.com";
+  const PARENT_ORIGIN = window.location.origin; // e.g. https://sylvi.in
+  const iframe = document.getElementById("sfcareers");
+
+  // Listen for height messages from the child
+  window.addEventListener("message", (event) => {
+    if (event.origin !== IFRAME_ORIGIN) return;
+    const data = event.data || {};
+    if (data.type === "SFCAREERS_SIZE" && typeof data.height === "number") {
+      // clamp to a sensible min to avoid jumpy UI
+      const newH = Math.max(400, Math.ceil(data.height));
+      iframe.style.height = newH + "px";
+    }
+  });
+
+  // Ask the child to report size (initial + on-demand)
+  function pingChild() {
+    try {
+      iframe.contentWindow.postMessage({ type: "SFCAREERS_PING", parent: PARENT_ORIGIN }, IFRAME_ORIGIN);
+    } catch (e) {
+      // ignore if not ready yet
+    }
+  }
+
+  // Ping when iframe loads and on resizes (mobile orientation etc.)
+  iframe.addEventListener("load", pingChild);
+  window.addEventListener("resize", () => { clearTimeout(window.__sfPingT); window.__sfPingT = setTimeout(pingChild, 150); });
+
+  // Fallback: keep a gentle ping for dynamic content changes
+  let count = 0;
+  const interval = setInterval(() => {
+    if (count++ > 40) return clearInterval(interval); // ~20s
+    pingChild();
+  }, 500);
+})();
+</script>
+  </section>
+  <style>
+      .careers-superwork{
+       display: flex;
+       justify-content: center;
+     }
+    #sfcareers .u_jobs{
+       max-width: 100% !important;
+      }
+     .u_jobs-footer {
+       display: none;
+     }
+
+      {% comment %} iframe#sfcareers {
+        height: 700px;
+      }
+
+    @media(max-width: 767px){
+        iframe#sfcareers {
+        height: 1000PX;
+      } {% endcomment %}
+    }
+  </style>
+{% endif %}
+{%- if section.settings.divider -%}<hr class="footer_hr">{%- endif -%}
+
+<script>
+  var swiper = new Swiper(".career-opportunities-swiper", {
+    slidesPerView: 1,
+    spaceBetween: 20,
+    centeredSlides: true,
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    breakpoints: {
+      768: {
+        slidesPerView: 3,
+        spaceBetween: 20,
+         centeredSlides: false,
+      },
+      1080: {
+        slidesPerView: 4,
+        spaceBetween: 30,
+        centeredSlides: false,
+      },
+      1200: {
+        slidesPerView: 4,
+        spaceBetween: 50,
+        centeredSlides: false,
+      },
+    },
+  });
+
+
+
+  $(document).ready(function () {
+    $(document).on('click', '.apply-button-wrapper', function () {
+      var clicked_block = $(this).parents('.career-oppurtunities-block').attr('data-block-index');
+      // console.log(clicked_block);
+      $('.career-popup-wrapper').each(function(index) {
+        var plus_index = index + 1;
+        // console.log(plus_index);
+        if (plus_index == clicked_block) {
+          $(this).addClass('open');
+        }
+      });
+      $('body').css('overflow', 'hidden');
+    })
+    $(document).on('click', '.career-popup-wrapper', function () {
+      $(this).removeClass('open');
+      $('body').css('overflow', 'auto');
+    })
+    $(document).on('click', '.career-popup-wrapper .career-popup-inner-wrapper', function (e) {
+      e.stopPropagation();
+    })
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Career opportunities",
+  "settings": [
+     {
+        "type": "checkbox",
+        "id": "show_newsection",
+        "label": "show_newsection",
+        "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_opportunities",
+      "label": "show_opportunities",
+      "default":false
+    },
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section Heading",
+      "default": "Opportunities at sylvi"
+    },
+    {
+    "type": "checkbox",
+    "id": "divider",
+    "label": "Divider",
+    "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Slide",
+      "type": "slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "position_title",
+          "label": "Position Title",
+          "default": "Customer Care"
+        },
+        {
+          "id" : "apply_heading",
+          "type" : "text",
+          "label" : "Apply Heading"
+        },
+        {
+          "type": "text",
+          "id": "button_title",
+          "label": "Button Title",
+          "default": "Apply Now"
+        },
+        {
+          "type": "header",
+          "content": "Popup Settings"
+        },
+        {
+          "type": "text",
+          "id": "popup_main_heading",
+          "label": "Popup Main Heading",
+          "default": "CUSTOMER SUPPORT"
+        },
+        {
+          "type": "richtext",
+          "id": "job_details_content",
+          "label": "Job details content",
+          "default": "<h3>Job Details</h3><p>No. of Position: 1</p>"
+        },
+        {
+          "type": "richtext",
+          "id": "resposibility_content",
+          "label": "Resposibility content",
+          "default": "<h4>Resposibility</h4><ul><li><p>lorem ipsum dolar sit amet.</p></li><li><p>lorem ipsum dolar sit amet.</p></li><li><p>lorem ipsum dolar sit amet.</p></li></ul>"
+        },
+        {
+          "type": "richtext",
+          "id": "requirements_skills_content",
+          "label": "Requirements & Skills content",
+          "default": "<h4>Requirements & Skills</h4><ul><li><p>lorem ipsum dolar sit amet.</p></li><li><p>lorem ipsum dolar sit amet.</p></li><li><p>lorem ipsum dolar sit amet.</p></li></ul>"
+        },
+        {
+          "type": "richtext",
+          "id": "about_job",
+          "label": "About job",
+          "default": "<p><strong>Job Type: </strong>Full-time (9:00 am to 6:00pm)</p><p><strong>Salary: </strong>Up to Rs. 18,000.00 per month</p><p><strong>Benefits: </strong>Health Insurance, Paid sick time</p><p><strong>Language: </strong>Gujarati, English(Prefered)</p>"
+        },
+        {
+          "type": "richtext",
+          "id": "speak_info__content",
+          "label": "Speak info content",
+          "default": "<p>Speak with the Employer</p><p>+91 81548 40234</p>"
+        },
+        {
+          "type": "text",
+          "id": "apply_button_text",
+          "label": "Apply Button Text",
+          "default": "APPLY NOW"
+        },
+        {
+          "type": "url",
+          "id": "apply_button_url",
+          "label": "Apply Button URL"
+        },
+        {
+          "type": "textarea",
+          "id": "jobposting_schema",
+          "label": "Job Posting Schema"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Career opportunities"
+    }
+  ]
+}
+{% endschema %}

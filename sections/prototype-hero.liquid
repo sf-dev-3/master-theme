@@ -1,0 +1,308 @@
+{{ 'prototype.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .landing-hero-section {
+    padding: 10% 0 15%;
+    min-height: auto;
+    height: 100%;
+    {% if section.settings.background_image != blank %}background: url('{{ section.settings.background_image | img_url: 'original' }}'){% endif %};
+    background-color: {{section.settings.hero_bg_color}};
+    background-position: center;
+    background-repeat: repeat;
+    background-size: cover;
+  }
+
+  .hero-heading {
+    font-size: {{ section.settings.hero_text_desktop_size }}px;
+    color: {{ section.settings.hero_text_color }};
+    text-transform: uppercase;
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto 2%;
+    line-height: 1.2;
+  }
+
+  p.section-heading {
+    font-size: {{section.settings.hero_sub_text_desktop_size}}px;
+    color: {{ section.settings.hero_sub_text_color }};
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 4.5%;
+    font-weight: 100;
+    line-height: 1;
+  }
+
+  .countdown{
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .countdown > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    text-transform: uppercase;
+    font-weight: 300;
+    color: {{ section.settings.timer_font_color }};
+    min-width: 180px;
+    min-height: 180px;
+    flex-direction: column;
+    background: rgb(255 255 255 / 15%);
+  }
+
+  .countdown > div span.number {
+    font-size: 50px;
+    line-height: 1;
+    margin: 0 0 10px;
+  }
+  .countdown > div span{
+      font-size: 20px;
+  }
+
+  .countdown > div:nth-child(1) {
+    display: none;
+  }
+
+  @media only screen and (max-width: 1440px) {
+    p.section-heading {
+      margin-bottom: 3%;
+    }
+    .countdown > div {
+      font-size: 20px;
+      min-width: 120px;
+      min-height: 120px;
+    }
+    .countdown > div span.number {
+      font-size: 40px;
+    }
+  }
+
+
+  @media only screen and (max-width: 600px) {
+    .landing-hero-section{
+      padding: 25px 0;
+      margin: 25px auto;
+    }
+    .hero-heading {
+      font-size: {{ section.settings.hero_text_tablet_size }}px;
+      margin-bottom: 4%;
+    }
+    p.section-heading {
+      font-size: {{section.settings.hero_sub_text_mobile_size}};
+      line-height: 1.2;
+    }
+    .countdown > div {
+      font-size: 14px;
+      min-width: 80px;
+      min-height: 80px;
+    }
+    .countdown > div span.number {
+      font-size: 24px;
+    }
+    .countdown > div span{
+        font-size: 12px;
+    }
+  }
+
+  @media only screen and (max-width: 480px) {
+    .hero-heading {
+      font-size: {{ section.settings.hero_text_mobile_size }}px;
+    }
+    p.section-heading {
+      font-size: 22px;
+    }
+    .countdown > div {
+      font-size: 10px;
+      min-width: 80px;
+      min-height: 100px;
+    }
+    .countdown > div span.number {
+      font-size: 22px;
+    }
+  }
+</style>
+
+<section class="landing-hero-section">
+  <div class="container prototype-container">
+    <h1 class="hero-heading">{{ section.settings.hero_text }}</h1>
+    <div class="row">
+      <div class="col-12">
+        <div class="main">
+          <p class="section-heading">{{ section.settings.hero_sub_text }}</p>
+          {% if section.settings.full_date != blank %}
+            <div class="countdown">
+              <div>
+                <span class="number months"></span>
+                <span>Months</span>
+              </div>
+              <div>
+                <span class="number days"></span>
+                <span>Days</span>
+              </div>
+              <div>
+                <span class="number hours"></span>
+                <span>Hours</span>
+              </div>
+              <div>
+                <span class="number minutes"></span>
+                <span>Minutes</span>
+              </div>
+              <div>
+                <span class="number seconds"></span>
+                <span>Seconds</span>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // my next birthday
+  // September 14, 2023
+  const newDate = new Date(`{{ section.settings.full_date }}`).getTime()
+  const countdown = setInterval(() => {
+
+    const date = new Date().getTime()
+    const diff = newDate - date
+    // console.log(diff)
+
+    const month =  Math.floor((diff % (1000 * 60 * 60 * 24 * (365.25 / 12) * 365)) / (1000 * 60 * 60 * 24 * (365.25 / 12)))
+    const days = Math.floor(diff % (1000 * 60 * 60 * 24 * (365.25 / 12)) / (1000 * 60 * 60 * 24))
+    const hours =  Math.floor(diff % (1000 * 60 * 60 * 24) / (1000 * 60 * 60))
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000)
+
+    // console.log(month, days, hours, minutes, seconds)
+
+    document.querySelector(".seconds").innerHTML = seconds < 10 ? '0' + seconds * 1 : seconds
+    document.querySelector(".minutes").innerHTML = minutes < 10 ? minutes * 1 :minutes
+    document.querySelector(".hours").innerHTML = hours < 10 ? hours * 1 : hours
+    document.querySelector(".days").innerHTML = days < 10 ? days * 1 : days
+    document.querySelector(".months").innerHTML = month < 10 ? '0' + month * 1 : month
+
+    if(diff === 0){
+      clearInterval(countdown)
+      document.querySelector(".countdown").innerHTML = 'Prototype Launched....'
+    }
+  }, 1000)
+</script>
+
+{% schema %}
+{
+    "name": "Prototype Hero",
+    "settings": [
+        {
+            "type": "image_picker",
+            "id": "background_image",
+            "label": "Image"
+        },
+         {
+            "type": "color",
+            "id": "hero_bg_color",
+            "label": "Hero BG Color",
+            "default": "#d3d3d3"
+        },
+        {
+            "type": "text",
+            "id": "hero_text",
+            "label": "Hero Title Text"
+        },
+        {
+          "type": "color",
+          "id": "hero_text_color",
+          "label": "Hero Title Color",
+          "default":"#f98d08"
+        },
+        {
+          "type": "range",
+          "id": "hero_text_desktop_size",
+          "label": "Hero Title Desktop Size",
+          "min":10,
+          "max":100,
+          "step":5,
+          "default":50
+        },
+        {
+          "type": "range",
+          "id": "hero_text_tablet_size",
+          "label": "Hero Title Tablet Size",
+          "min":10,
+          "max":100,
+          "step":5,
+          "default":35
+        },
+        {
+          "type": "range",
+          "id": "hero_text_mobile_size",
+          "label": "Hero Title Mobile Size",
+          "min":10,
+          "max":100,
+          "step":5,
+          "default":20
+        },
+        {
+            "type": "text",
+            "id": "hero_sub_text",
+            "label": "Hero Sub Text"
+        },
+
+        {
+          "type": "color",
+          "id": "hero_sub_text_color",
+          "label": "Hero Sub Text Color",
+          "default":"#000000"
+        },
+        {
+          "type": "range",
+          "id": "hero_sub_text_desktop_size",
+          "label": "Hero Sub Text Desktop Size",
+          "min":10,
+          "max":100,
+          "step":5,
+          "default":30
+        },
+        {
+          "type": "range",
+          "id": "hero_sub_text_tablet_size",
+          "label": "Hero Sub Text Tablet Size",
+          "min":10,
+          "max":100,
+          "step":5,
+          "default":20
+        },
+        {
+          "type": "range",
+          "id": "hero_sub_text_mobile_size",
+          "label": "Hero Sub Text Mobile Size",
+          "min":10,
+          "max":100,
+          "step":5,
+          "default":15
+        },
+
+        {
+            "type": "text",
+            "id": "full_date",
+            "label": "Date",
+            "default": "September 14, 2025",
+            "info": "Format: January 1, 2023 00:00:01"
+        },
+        {
+          "type": "color",
+          "id": "timer_font_color",
+          "label": "Timer Font Color",
+          "default":"#ffffff"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Prototype Hero"
+        }
+    ]
+}
+{% endschema %}

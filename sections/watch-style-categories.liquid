@@ -1,0 +1,357 @@
+<section class="watch-style-section">
+  <div class="watch-style-wrapper page-width">
+
+    <!-- SECTION HEADING -->
+    <div class="section-header">
+      <a href="{{ section.settings.new_code_link }}">
+        <h2>{{ section.settings.heading }}</h2>
+      </a>
+    </div>
+
+    <!-- SLIDER -->
+    <div class="watch-style-slider">
+      {% for block in section.blocks %}
+        <div class="watch-style-item" {{ block.shopify_attributes }}>
+          <a href="{{ block.settings.link }}">
+
+            <div class="watch-style-image-wrap">
+
+              <!-- ROTATING BORDER -->
+              <div class="watch-style-anchor-line"></div>
+
+              <!-- IMAGE -->
+              <div class="watch-style-image">
+                {% if block.settings.image != blank %}
+                  <img
+                    src="{{ block.settings.image | image_url: width: 400 }}"
+                    alt="{{ block.settings.title }}"
+                    loading="lazy">
+                {% endif %}
+              </div>
+
+            </div>
+
+            <span class="watch-style-title">
+              {{ block.settings.title }}
+            </span>
+
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* ========================= */
+/* SECTION SPACING (DYNAMIC) */
+/* ========================= */
+.watch-style-section {
+  padding: 0;
+  background: #fff;
+
+  /* DESKTOP */
+  margin-top: {{ section.settings.margin_top_desktop }}px;
+  margin-bottom: {{ section.settings.margin_bottom_desktop }}px;
+}
+
+@media (max-width: 62rem) { /* 992px - TABLET */
+  .watch-style-section {
+    margin-top: {{ section.settings.margin_top_tablet }}px;
+    margin-bottom: {{ section.settings.margin_bottom_tablet }}px;
+  }
+}
+
+@media (max-width: 48rem) { /* 768px - MOBILE */
+  .watch-style-section {
+    margin-top: {{ section.settings.margin_top_mobile }}px;
+    margin-bottom: {{ section.settings.margin_bottom_mobile }}px;
+  }
+}
+
+/* ========================= */
+/* WRAPPER */
+/* ========================= */
+.watch-style-wrapper {
+  padding: 0;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.watch-style-wrapper .slick-slide {
+  margin: 0 1.875rem;
+}
+
+/* ========================= */
+/* ITEM */
+/* ========================= */
+.watch-style-item {
+  text-align: center;
+}
+
+.watch-style-item a {
+  text-decoration: none;
+  color: #000;
+}
+
+/* ========================= */
+/* IMAGE WRAP */
+/* ========================= */
+.watch-style-image-wrap {
+  position: relative;
+  width: 9.375rem;
+  height: 9.375rem;
+  margin: 0 auto;
+}
+
+/* ROTATING PARTIAL BORDER */
+.watch-style-anchor-line {
+  position: absolute;
+  inset: -0.625rem;
+  border: 0.09375rem solid transparent;
+  border-top-color: #000;
+  border-left-color: #000;
+  border-radius: 9999px;
+  transform: rotate(255deg);
+  transition: transform 0.7s ease-in-out;
+  pointer-events: none;
+}
+
+/* IMAGE */
+.watch-style-image {
+  width: 9.375rem;
+  height: 9.375rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.watch-style-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* HOVER */
+.watch-style-item:hover .watch-style-anchor-line {
+  transform: rotate(175deg);
+}
+
+/* TITLE */
+.watch-style-title {
+  display: block;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* SLICK FIX */
+.watch-style-item.slick-slide {
+  display: flex;
+  justify-content: center;
+}
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+@media (max-width: 62rem) {
+  .watch-style-image-wrap,
+  .watch-style-image {
+    width: 9.375rem;
+    height: 9.375rem;
+  }
+
+  .watch-style-anchor-line {
+    inset: -0.5rem;
+  }
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+@media (max-width: 48rem) {
+  .watch-style-image-wrap,
+  .watch-style-image {
+    width: 6.25rem;
+    height: 6.25rem;
+  }
+
+  .watch-style-anchor-line {
+    inset: -0.375rem;
+  }
+
+  .watch-style-title {
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .watch-style-wrapper .slick-slide {
+    margin: 0 0.9375rem;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 23.4375rem) {
+  .watch-style-image-wrap,
+  .watch-style-image {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof jQuery === "undefined" || !jQuery.fn.slick) return;
+
+  const $slider = jQuery(".watch-style-slider");
+  if ($slider.hasClass("slick-initialized")) return;
+
+  $slider.slick({
+    slidesToShow: 6,
+    slidesToScroll: 1,
+    autoplay: {{ section.settings.enable_autoplay | json }},
+    autoplaySpeed: {{ section.settings.autoplay_speed | default: 3000 }},
+    arrows: false,
+    dots: false,
+    infinite: false,
+    swipeToSlide: true,
+    touchThreshold: 10,
+    pauseOnHover: true,
+
+    responsive: [
+      { breakpoint: 1200, settings: { slidesToShow: 5 } },
+      { breakpoint: 992, settings: { slidesToShow: 5 } },
+      { breakpoint: 768, settings: { slidesToShow: 4 } },
+      { breakpoint: 480, settings: { slidesToShow: 3 } },
+      { breakpoint: 375, settings: { slidesToShow: 3 } }
+    ]
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Watch Style Slider",
+  "settings": [
+    {
+      "type": "url",
+      "id": "new_code_link",
+      "label": "Title Link"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Shop By Style"
+    },
+
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "label": "Margin Top – Desktop",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "label": "Margin Bottom – Desktop",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "margin_top_tablet",
+      "label": "Margin Top – Tablet",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_tablet",
+      "label": "Margin Bottom – Tablet",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "label": "Margin Top – Mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "label": "Margin Bottom – Mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 30
+    },
+
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable Autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay Speed (ms)",
+      "min": 1000,
+      "max": 8000,
+      "step": 500,
+      "default": 3000
+    }
+  ],
+  "blocks": [
+    {
+      "type": "style",
+      "name": "Style Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Style Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Style Name",
+          "default": "Luxury"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Watch Style Slider",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

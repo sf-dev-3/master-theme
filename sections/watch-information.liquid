@@ -1,0 +1,693 @@
+{% style %}
+.watch-information .page-width {
+  max-width: 1730px;
+  width: 100%;
+  display: block;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.watch-information .image-content img {
+  max-width: 100%;
+  margin: 0 auto;
+  width: 65%;
+  object-fit: contain;
+  aspect-ratio: 0.8/1;
+}
+
+.watch-information {
+  padding: 20px 0 0 0;
+  margin-bottom: -5%;
+}
+
+.watch-information .plus-image svg {
+  height: 40px;
+  width: 40px;
+  display: flex;
+  margin: 50px auto 0;
+}
+
+.watch-information .content-title {
+  background: #000;
+  border-radius: 16px;
+  height: 100%;
+  width: 100%;
+  padding: 36px 29px 20px 29px;
+  z-index: 2;
+  position: relative;
+  box-shadow: 0 1px 3px #0000002e, 0 -1px #00000008;
+}
+
+.watch-information .content-title h2 {
+  font-weight: 400;
+  color: #fff;
+  margin: 0 0 51px 0;
+  text-align: center;
+  position: relative;
+}
+
+/* .watch-information .content-title h2:after {
+  position: absolute;
+  content: '';
+  background: #fff;
+  height: 2px;
+  width: 90px;
+  bottom: -36px;
+  right: 40.8%;
+} */
+
+.watch-information .content-title p {
+  font-weight: 400;
+  color: #fff;
+  margin: 0;
+}
+
+.watch-information .content-title a:hover {
+  text-decoration: none;
+}
+
+.watch-information .content-title a {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  display: block;
+  transition: 0.2s ease;
+  padding: 4px 14px !important;
+  width: max-content;
+  margin: 10px auto 0;
+  background: #616161;
+}
+
+.watch-information .image-content-box {
+  position: absolute;
+  bottom: 100%;
+  opacity: 0;
+}
+
+.watch-information .plus-image {
+  cursor: pointer;
+  max-width: 40px;
+  margin: 0 auto;
+}
+
+.watch-information .image-content {
+  margin-top: 50px;
+  position: relative;
+}
+
+.watch-information .watch-image-box {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+}
+
+.watch-information .watch-image {
+  width: 28%;
+}
+
+.watch-image {
+  position: relative;
+}
+
+.image-content-box[data-position='top'] {
+  bottom: 20%;
+}
+
+.image-content-box[data-position='bottom'] {
+  top: 100%;
+  right: 0;
+}
+
+.image-content-box[data-position='left'] {
+  left: 60%;
+  top: 60%;
+}
+
+.image-content-box[data-position='right'] {
+  right: 60%;
+  top: 60%;
+}
+
+  /* Media Queries */
+
+@media screen and (max-width: 1024px) {
+  .watch-information .watch-image-box {
+      gap: 35px;
+  }
+
+  .watch-information .page-width {
+      padding: 0 35px;
+  }
+
+  .watch-information {
+      padding: 0 0 80px 0;
+  }
+
+  .watch-information .image-content {
+      margin-top: 80px;
+  }
+
+  .watch-information .plus-image svg {
+      height: 25px;
+      width: 25px;
+      margin: 40px auto 0;
+  }
+
+  .watch-information .content-title {
+      width: 100%;
+      padding: 20px;
+      height: auto;
+  }
+
+  /* .watch-information .content-title h2:after {
+      bottom: -40px;
+  } */
+}
+
+@media screen and (min-width: 768px) {
+  .close-btn {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .watch-information .image-content img {
+    width: 65%;
+    object-fit: contain;
+    aspect-ratio: 0.8/1;
+  }
+
+  body.page_linieform.template-page.Overflow-visibel section.watch-information {
+    transform: none;
+  }
+
+  .image-content-box[data-position='bottom'],
+  .image-content-box[data-position='top'],
+  .image-content-box[data-position='left'],
+  .image-content-box[data-position='right'] {
+    bottom: 0;
+    left: 0;
+    z-index: 9;
+    top: 0;
+    position: fixed;
+    right: 0;
+    transform: none;
+    display: block !important;
+    align-items: center;
+    justify-content: center;
+    padding: 0 15px;
+    background: rgba(0, 0, 0, 0.8);
+  }
+
+  .content-title span.close-btn {
+    color: #fff;
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    background: gray;
+    padding: 11px;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+  }
+
+  section.watch-information {
+    margin-bottom: 0px;
+    padding: 25px 0;
+  }
+
+  .plus-image.active .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #000;
+    z-index: 4;
+    opacity: 0.7;
+    display: block;
+    justify-content: center;
+    align-items: center;
+  }
+
+  body.page_linieform.template-page.Overflow-visibel {
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  .watch-information .plus-image svg path {
+    fill: #fff;
+    stroke: #fff;
+  }
+
+  .watch-information .watch-image {
+    width: 100%;
+  }
+
+  .watch-information .watch-image-box {
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .watch-information {
+    padding: 60px 0 60px 0;
+    background: #000;
+  }
+
+  .watch-information .image-content {
+    margin-top: 60px;
+  }
+
+  .watch-information .image-content img {
+    max-width: 67%;
+  }
+
+  .watch-information .plus-image svg {
+    margin: 38px auto 0;
+  }
+
+  section.watch-information {
+    animation: none;
+  }
+}
+
+  /* Keyframes */
+
+.watch-information {
+  animation: watch-up linear;
+  animation-timeline: view();
+  animation-range: entry 10% cover 100%;
+}
+
+.watch-information .image-content img {
+  animation: watch-zoom linear;
+  animation-timeline: view();
+  animation-range: entry 10% cover 90%;
+}
+
+@keyframes watch-up {
+  from {
+      transform: translateY(0%);
+  }
+
+  to {
+      transform: translateY(-25%);
+  }
+}
+
+@keyframes watch-zoom {
+  from {
+      transform: scale(1);
+  }
+
+  to {
+      transform: scale(1.9);
+  }
+}
+{% endstyle %}
+
+<section class="watch-information">
+  <div class="page-width">
+    <div class="watch-image-box">
+      <div class="watch-image">
+        <div class="image-list" style="height:1">
+          {% for block in section.blocks %}
+            {% if block.settings.image_box_first != blank %}
+              <div class="image">
+                {%- case block.type -%}
+                  {%- when 'image-box-first' -%}
+                    <img src="{{ block.settings.image_box_first | image_url }}" height="auto" width="auto">
+                {%- endcase -%}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="image-content">
+          <div class="image-list">
+            {% for block in section.blocks %}
+              {% if block.settings.image_first != blank %}
+                <div class="image">
+                  {%- case block.type -%}
+                    {%- when 'image-first' -%}
+                      <img src="{{ block.settings.image_first | image_url }}" height="auto" width="auto">
+                  {%- endcase -%}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="content-position">
+            <div class="plus-image">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                version="1.0"
+                width="40px"
+                height="40px"
+                viewBox="0 0 60.000000 60.000000"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <g transform="translate(0.000000,60.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none">
+                  <path
+                    d="M262 588 c-8 -8 -12 -50 -12 -125 l0 -113 -113 0 c-122 0 -137 -6 -137 -50 0 -44 15 -50 137 -50 l113 0 0 -113 c0 -122 6 -137 50 -137 44 0 50 15 50 137 l0 113 113 0 c122 0 137 6 137 50 0 44 -15 50 -137 50 l-113 0 0 113 c0 122 -6 137 -50 137 -14 0 -31 -5 -38 -12z"
+                  />
+                </g>
+              </svg>
+              <div class="overlay"></div>
+            </div>
+            <div class="image-content-box">
+              {% for block in section.blocks %}
+                {% if block.settings.title != blank %}
+                  <div class="content-title">
+                    <span class="close-btn">&#x2716;</span>
+                    {%- case block.type -%}
+                      {%- when 'image-first' -%}
+                        <h2>{{ block.settings.title }}</h2>
+                        {% if block.settings.content != blank %} {{ block.settings.content }} {% endif %}
+                        {% if block.settings.button_name != blank %}
+                          <a href="{{ block.settings.button_url }}">{{ block.settings.button_name }}</a>
+                        {% endif %}
+                    {%- endcase -%}
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="watch-image">
+        <div class="image-list">
+          {% for block in section.blocks %}
+            {% if block.settings.image_box_second != blank %}
+              <div class="image-second">
+                {%- case block.type -%}
+                  {%- when 'image-box-second' -%}
+                    <img src="{{ block.settings.image_box_second | image_url }}">
+                {%- endcase -%}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="image-content">
+          <div class="image-list">
+            {% for block in section.blocks %}
+              {% if block.settings.image_second != blank %}
+                <div class="image-second">
+                  {%- case block.type -%}
+                    {%- when 'image-second' -%}
+                      <img src="{{ block.settings.image_second | image_url }}">
+                  {%- endcase -%}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="content-position">
+            <div class="plus-image">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                version="1.0"
+                width="40px"
+                height="40px"
+                viewBox="0 0 60.000000 60.000000"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <g transform="translate(0.000000,60.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none">
+                  <path
+                    d="M262 588 c-8 -8 -12 -50 -12 -125 l0 -113 -113 0 c-122 0 -137 -6 -137 -50 0 -44 15 -50 137 -50 l113 0 0 -113 c0 -122 6 -137 50 -137 44 0 50 15 50 137 l0 113 113 0 c122 0 137 6 137 50 0 44 -15 50 -137 50 l-113 0 0 113 c0 122 -6 137 -50 137 -14 0 -31 -5 -38 -12z"
+                  />
+                </g>
+              </svg>
+              <div class="overlay"></div>
+            </div>
+            <div class="image-content-box">
+              {% for block in section.blocks %}
+                {% if block.settings.title2 != blank %}
+                  <div class="content-title">
+                    <span class="close-btn">&#x2716;</span>
+                    {%- case block.type -%}
+                      {%- when 'image-second' -%}
+                        <h2>{{ block.settings.title2 }}</h2>
+                        {% if block.settings.content2 != blank %} {{ block.settings.content2 }} {% endif %}
+                        {% if block.settings.button_name2 != blank %}
+                          <a href="{{ block.settings.button_url2 }}">{{ block.settings.button_name2 }}</a>
+                        {% endif %}
+                    {%- endcase -%}
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="watch-image">
+        <div class="image-list">
+          {% for block in section.blocks %}
+            {% if block.settings.image_box_third != blank %}
+              <div class="image-third">
+                {%- case block.type -%}
+                  {%- when 'image-box-third' -%}
+                    <img src="{{ block.settings.image_box_third | image_url }}">
+                {%- endcase -%}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="image-content">
+          <div class="image-list">
+            {% for block in section.blocks %}
+              {% if block.settings.image_third != blank %}
+                <div class="image-third">
+                  {%- case block.type -%}
+                    {%- when 'image-third' -%}
+                      <img src="{{ block.settings.image_third | image_url }}">
+                  {%- endcase -%}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="content-position">
+            <div class="plus-image">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                version="1.0"
+                width="40px"
+                height="40px"
+                viewBox="0 0 60.000000 60.000000"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <g transform="translate(0.000000,60.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none">
+                  <path
+                    d="M262 588 c-8 -8 -12 -50 -12 -125 l0 -113 -113 0 c-122 0 -137 -6 -137 -50 0 -44 15 -50 137 -50 l113 0 0 -113 c0 -122 6 -137 50 -137 44 0 50 15 50 137 l0 113 113 0 c122 0 137 6 137 50 0 44 -15 50 -137 50 l-113 0 0 113 c0 122 -6 137 -50 137 -14 0 -31 -5 -38 -12z"
+                  />
+                </g>
+              </svg>
+              <div class="overlay"></div>
+            </div>
+            <div class="image-content-box">
+              {% for block in section.blocks %}
+                {% if block.settings.title3 != blank %}
+                  <div class="content-title">
+                    <span class="close-btn">&#x2716;</span>
+                    {%- case block.type -%}
+                      {%- when 'image-third' -%}
+                        <h2>{{ block.settings.title3 }}</h2>
+                        {% if block.settings.content3 != blank %} {{ block.settings.content3 }} {% endif %}
+                        {% if block.settings.button_name3 != blank %}
+                          <a href="{{ block.settings.button_url3 }}">{{ block.settings.button_name3 }}</a>
+                        {% endif %}
+                    {%- endcase -%}
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  $(document).ready(function () {
+    $('.slick-list').css('height', 'initial');
+
+
+
+    var $currentBox = null;
+    $('.watch-information').closest('.content-position').find('.image-content-box').css({
+      opacity: '0',
+      'pointer-events': 'none',
+    });
+    $('.watch-information .plus-image svg').on('click', function (e) {
+      e.stopPropagation();
+      var $imageContentBox = $(this).closest('.content-position').find('.image-content-box');
+      if ($currentBox && $currentBox[0] === $imageContentBox[0]) {
+        $currentBox.css({
+          opacity: '0',
+          'pointer-events': 'none',
+        });
+        $currentBox = null;
+      } else {
+        if ($currentBox) {
+          $currentBox.css({
+            opacity: '0',
+            'pointer-events': 'none',
+          });
+        }
+        $imageContentBox.css({
+          opacity: '1',
+          'pointer-events': 'auto',
+        });
+        $currentBox = $imageContentBox;
+      }
+    });
+    $(document).on('click', function (e) {
+      if ($currentBox && !$(e.target).closest('.watch-information .plus-image svg').length) {
+        $currentBox.css({
+          opacity: '0',
+          'pointer-events': 'none',
+        });
+        $currentBox = null;
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Watch information",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "image-first",
+      "name": "Image first",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_first",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "text",
+          "id": "button_name",
+          "label": "Button name"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button URL"
+        }
+      ]
+    },
+    {
+      "type": "image-second",
+      "name": "Image second",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_second",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title2",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content2",
+          "label": "Content"
+        },
+        {
+          "type": "text",
+          "id": "button_name2",
+          "label": "Button name"
+        },
+        {
+          "type": "url",
+          "id": "button_url2",
+          "label": "Button URL"
+        }
+      ]
+    },
+    {
+      "type": "image-third",
+      "name": "Image third",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_third",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title3",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content3",
+          "label": "Content"
+        },
+        {
+          "type": "text",
+          "id": "button_name3",
+          "label": "Button name"
+        },
+        {
+          "type": "url",
+          "id": "button_url3",
+          "label": "Button URL"
+        }
+      ]
+    },
+    {
+      "type": "image-box-first",
+      "name": "Image box first",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_box_first",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "image-box-second",
+      "name": "Image box second",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_box_second",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "image-box-third",
+      "name": "Image box third",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_box_third",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Watch information"
+    }
+  ]
+}
+{% endschema %}
