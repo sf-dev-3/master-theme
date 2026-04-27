@@ -1,0 +1,109 @@
+<style>
+    section.prototype-image {
+        padding: 0;
+      margin: 50px auto;
+    }
+    section.prototype-image .container .row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 27px;
+    }
+    section.prototype-image .container .row .col-4 {
+        width: 100%;
+        max-width: 100%;
+    }
+    section.prototype-image .container .row .center-column .image-wrapper{
+        display: flex;
+        flex-direction: column;
+        row-gap: 10px;
+        justify-content: space-between;
+        height: 100%;
+    }
+    .prototype-image img {
+        vertical-align: top;
+    }
+    .prototype-image .image-wrapper img {
+        width: 100%;
+    }
+    @media screen and (max-width: 767px){
+        section.prototype-image{
+            padding: 0;
+          margin: 25px auto;
+        }
+        section.prototype-image .container .row .center-column .image-wrapper{
+            gap: 10px;
+        }
+        section.prototype-image .container .row{
+            gap: 10px;
+        }
+        section.prototype-image .container .row .col-4 .image-wrapper{
+            height: 100%;
+        }
+        section.prototype-image .container .row .col-4 .image-wrapper img{
+            height: 100%;
+        }
+    }
+</style>
+
+<section class="prototype-image">
+    <div class="container">
+        <div class="row">
+            <div class="col-4">
+                <div class="image-wrapper">
+                    <img src="{{ section.settings.pt_img_1 | img_url: 'master' }}" alt="{{ section.settings.pt_img_1.alt }}">
+                </div>
+            </div>
+            <div class="col-4 center-column">
+                <div class="image-wrapper">
+                    <img src="{{ section.settings.pt_img_2 | img_url: 'master' }}" alt="{{ section.settings.pt_img_2.alt }}">
+                    <img src="{{ section.settings.pt_img_3 | img_url: 'master' }}" alt="{{ section.settings.pt_img_3.alt }}">
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="image-wrapper">
+                    <img src="{{ section.settings.pt_img_4 | img_url: 'master' }}" alt="{{ section.settings.pt_img_4.alt }}">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% schema %}
+  {
+    "name": "Prototype Images",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "pt_img_1",
+        "label": "Section Image 1"
+      },
+      {
+        "type": "image_picker",
+        "id": "pt_img_2",
+        "label": "Section Image 2"
+      },
+      {
+        "type": "image_picker",
+        "id": "pt_img_3",
+        "label": "Section Image 3"
+      },
+      {
+        "type": "image_picker",
+        "id": "pt_img_4",
+        "label": "Section Image 4"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Prototype Images"
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

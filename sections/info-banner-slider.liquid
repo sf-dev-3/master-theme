@@ -1,0 +1,125 @@
+<style>
+  .linieform-slider {
+    position: relative;
+    max-width: 100%;
+  }
+
+  .slider-wrapp {
+    width: 100%;
+  }
+
+  .slide-slide img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .slide-slide {
+    position: relative;
+  }
+
+  .slide-slide img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .linieform-slider .slick-prev:before,
+  .slick-next:before {
+    opacity: 0;
+  }
+
+  .linieform-slider button.slick-prev.slick-arrow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 50%;
+    background: transparent;
+    display: block;
+    font-size: 0;
+    z-index: 1111;
+    transform: translate(0%, 0%);
+    color: transparent;
+    cursor: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%3E%3Cpath%20d%3D%22M15.293%203.293%206.586%2012l8.707%208.707%201.414-1.414L9.414%2012l7.293-7.293-1.414-1.414z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E') 24 24, auto;
+  }
+
+  .linieform-slider button.slick-next.slick-arrow {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 50%;
+    background: transparent;
+    display: block;
+    font-size: 0;
+    z-index: 1111;
+    transform: translate(0%, 0%);
+    color: transparent;
+    cursor: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%3E%3Cpath%20d%3D%22M7.293%204.707%2014.586%2012l-7.293%207.293%201.414%201.414L17.414%2012%208.707%203.293%207.293%204.707z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E') 24 24, auto;
+  }
+
+  .linieform-slider {
+    position: relative;
+  }
+</style>
+
+<div class="linieform-slider">
+  <div class="slider-wrapp">
+    {% for block in section.blocks %}
+      <div class="slide-slide" style="padding-bottom: {{ section.settings.image_size }}vw">
+        <img src="{{ block.settings.image | image_url }}" alt="Slide Image" height="auto" width="auto">
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+  $(document).ready(function(){
+     $('.slider-wrapp').slick({
+       infinite: true,
+       autoplay: true,
+       autoplaySpeed: 5000,
+       dots: false,
+       arrows: true,
+       slidesToShow: 1,
+       slidesToScroll: 1
+     });
+   });
+</script>
+
+{% schema %}
+{
+  "name": "Linieform Slider",
+  "settings": [
+    {
+      "type": "range",
+      "id": "image_size",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "vw",
+      "label": "Image Heigth",
+      "default": 16
+    },
+  ],
+  "blocks": [
+     {
+       "name": "Slide",
+       "type": "slide",
+       "settings": [
+         {
+           "type": "image_picker",
+           "id": "image",
+           "label": "Image"
+         }
+       ]
+     }
+  ],
+  "presets": [
+    {
+      "name": "Linieform Slider"
+    }
+  ]
+}
+{% endschema %}

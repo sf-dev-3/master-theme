@@ -1,0 +1,57 @@
+<div class="upcoming_container">
+  <div class="upcoming_item">
+    <img src="{{ section.settings.img_1 | img_url: 'original'  }}" alt="{{ section.settings.img_1.alt }}"/>
+  </div>
+  <div class="upcoming_item">
+    <img src="{{ section.settings.img_2 | img_url: 'original'  }}" alt="{{ section.settings.img_2.alt }}"/>
+  </div>
+</div>
+
+{% style %}
+.upcoming_container {
+  max-width:1300px;
+  margin:0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 5px;
+}
+
+.upcoming_item {
+  padding: 5px;
+  text-align: center;
+}
+
+.upcoming_item img {
+  max-width: 100%;
+}
+
+@media (max-width: 680px) {
+  .upcoming_container {
+    grid-template-columns: 1fr;
+  }
+}
+
+{% endstyle %}
+{% schema %}
+{
+  "name": "Responsive Grid",
+  "settings": [
+        {
+          "type": "image_picker",
+          "id": "img_1",
+          "label": "Image 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_2",
+          "label": "Image 2"
+        }
+  ],
+  "presets": [
+    {
+      "name": "Responsive Grid"
+    }
+  ]
+}
+{% endschema %}

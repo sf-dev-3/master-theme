@@ -1,0 +1,761 @@
+{% comment %}
+  ============================================================
+  product-grid-item.liquid
+  Unified Tag Engine v2 — Single tag, zero duplicates
+  Tag Priority: _label_ tag > metafield label > Lightning > Regular Sale > Default Sale
+  ============================================================
+{% endcomment %}
+{% unless product.tags contains 'kwikcart-freebie'
+  or product.selected_or_first_available_variant.id == settings.freeProduct_id.selected_or_first_available_variant.id
+%}
+  {%- liquid
+    unless grid_item_width
+      assign grid_item_width = 'medium-up--one-quarter small--one-half'
+    endunless
+    assign on_sale = false
+    if product.compare_at_price > product.price
+      assign on_sale = true
+    endif
+    assign current_time = 'now' | date: '%s'
+    assign now_s = current_time
+
+    # ============================================================
+    # MASTER SALE MODE GATE
+    # If Enable Sale Mode is OFF, skip all deal/sale logic entirely
+    # ============================================================
+    assign sale_mode_enabled = settings.enable_sale_mode | default: false
+
+    # ============================================================
+    # DEAL METAFIELD LOGIC (always computed — used by price pill)
+    # ============================================================
+    # ---- Regular deal (custom.deal_price) ----
+    assign deal_ref = product.metafields.custom.deal_price
+    assign deal_obj = deal_ref.value | default: deal_ref
+    assign deal_pct = 0
+    assign deal_active = false
+    assign d_start_s = blank
+    assign d_end_s = blank
+    if sale_mode_enabled
+      if deal_obj
+        if deal_obj.deal_percentage
+          assign deal_pct = deal_obj.deal_percentage | plus: 0
+        endif
+        if deal_obj.start_date_and_time and deal_obj.end_date_and_time
+          assign d_start_s = deal_obj.start_date_and_time | date: '%s'
+          assign d_end_s = deal_obj.end_date_and_time | date: '%s'
+          if now_s >= d_start_s and now_s <= d_end_s
+            assign deal_active = true
+          endif
+        endif
+      endif
+    endif
+
+    # ---- Extra deal (custom.extra_deal_price) ----
+    assign extra_ref = product.metafields.custom.extra_deal_price
+    assign extra_obj = extra_ref.value | default: extra_ref
+    assign extra_pct = 0
+    assign extra_active = false
+    assign x_start_s = blank
+    assign x_end_s = blank
+    assign extra_deal_mode_enabled = settings.enable_extra_deal_mode | default: false
+    if sale_mode_enabled and extra_deal_mode_enabled
+      if extra_obj
+        if extra_obj.deal_percentage
+          assign extra_pct = extra_obj.deal_percentage | plus: 0
+        endif
+        if extra_obj.start_date_and_time and extra_obj.end_date_and_time
+          assign x_start_s = extra_obj.start_date_and_time | date: '%s'
+          assign x_end_s = extra_obj.end_date_and_time | date: '%s'
+          if now_s >= x_start_s and now_s <= x_end_s
+            assign extra_active = true
+          endif
+        endif
+      endif
+    endif
+
+    # deal_window_active drives price pill visibility downstream
+    assign deal_window_active = false
+    if sale_mode_enabled
+      assign deal_window_active = deal_active
+    endif
+
+    # ============================================================
+    # TAG COLOR RESOLUTION
+    # ============================================================
+
+    # ---- Regular Deal Tag Colors ----
+    assign tag_bg_color = false
+    assign tag_text_color = false
+    if sale_mode_enabled
+      if settings.enable_per_product_metaobject and settings.use_per_product_tag_colors
+        if extra_active == false and deal_active and deal_obj and deal_obj.tag_background != blank
+          assign tag_bg_color = deal_obj.tag_background
+          if deal_obj.tag_text_color != blank
+            assign tag_text_color = deal_obj.tag_text_color
+          endif
+        endif
+      endif
+      # REGULAR TAG FALLBACK: Global custom tag colors
+      if tag_bg_color == false
+        if settings.Show_custom_tag_color
+          assign tag_bg_color = settings.custom_tag_backgground_color
+          assign tag_text_color = settings.custom_tag_text_color
+        endif
+      endif
+    endif
+
+    # ---- Lightning Deal Tag Colors ----
+    assign lightning_tag_bg_color = false
+    assign lightning_tag_text_color = false
+    assign burst_bg_color = false
+    assign burst_text_color = false
+    assign show_extra_deal_ui = false
+    if sale_mode_enabled and extra_deal_mode_enabled
+      if settings.show_event_extra_tag and extra_active and extra_obj and extra_pct > 0
+        assign show_extra_deal_ui = true
+      endif
+    endif
+
+    # LIGHTNING TAG COLORS LOGIC
+    if show_extra_deal_ui
+      if settings.enable_per_product_metaobject and settings.use_per_product_lightning_tag_colors
+        if extra_obj.tag_background != blank
+          assign lightning_tag_bg_color = extra_obj.tag_background
+        endif
+        if extra_obj.tag_text_color != blank
+          assign lightning_tag_text_color = extra_obj.tag_text_color
+        endif
+      endif
+    endif
+
+    # ============================================================
+    # BURST BADGE COLORS — FIXED
+    # ============================================================
+    if show_extra_deal_ui
+      if settings.enable_per_product_metaobject and settings.use_per_product_burst_colors
+        if extra_obj
+          if extra_obj.extra_deal_background != blank
+            assign burst_bg_color = extra_obj.extra_deal_background
+          elsif extra_obj.extra_deal_percentage_background != blank
+            assign burst_bg_color = extra_obj.extra_deal_percentage_background
+          elsif extra_obj.extra_deal_burst_background != blank
+            assign burst_bg_color = extra_obj.extra_deal_burst_background
+          elsif extra_obj.burst_background != blank
+            assign burst_bg_color = extra_obj.burst_background
+          endif
+
+          if extra_obj.extra_deal_text_color != blank
+            assign burst_text_color = extra_obj.extra_deal_text_color
+          elsif extra_obj.extra_deal_percentage_text_color != blank
+            assign burst_text_color = extra_obj.extra_deal_percentage_text_color
+          elsif extra_obj.extra_deal_burst_text_color != blank
+            assign burst_text_color = extra_obj.extra_deal_burst_text_color
+          elsif extra_obj.burst_text_color != blank
+            assign burst_text_color = extra_obj.burst_text_color
+          endif
+        endif
+      endif
+    endif
+
+    # LIGHTNING TAG FALLBACK
+    if show_extra_deal_ui
+      if lightning_tag_bg_color == false
+        if settings.Show_extra_deal_tag_color
+          assign lightning_tag_bg_color = settings.custom_extra_deal_tag_background_color
+          assign lightning_tag_text_color = settings.custom_extra_deal_tag_text_color
+        endif
+      endif
+    endif
+
+    # BURST BACKGROUND FALLBACK
+    if show_extra_deal_ui
+      if burst_bg_color == false
+        assign burst_bg_color = settings.custom_burst_color
+      endif
+      if burst_text_color == false
+        assign burst_text_color = settings.custom_burst_text_color | default: '#ffffff'
+      endif
+    endif
+
+    # ============================================================
+    # SALE PRICE BACKGROUND IMAGE RESOLUTION
+    # ============================================================
+    assign sale_price_bg_url = false
+    if sale_mode_enabled
+      if settings.enable_per_product_metaobject and settings.use_per_product_sale_price_bg
+        if extra_active and extra_obj and extra_obj.sale_price_background_image != blank
+          assign sale_price_bg_url = extra_obj.sale_price_background_image | image_url
+        elsif deal_active and deal_obj and deal_obj.sale_price_background_image != blank
+          assign sale_price_bg_url = deal_obj.sale_price_background_image | image_url
+        endif
+      endif
+      if sale_price_bg_url == false
+        if settings.sale_price_background_image != blank
+          assign sale_price_bg_url = settings.sale_price_background_image | image_url
+        endif
+      endif
+    endif
+
+    # ============================================================
+    # UNIFIED TAG PRIORITY ENGINE
+    # ============================================================
+    assign final_tag_type = ''
+    assign final_tag_text = ''
+    for tag in product.tags
+      if tag contains '_label_'
+        assign final_tag_text = tag | replace: '_label_', ''
+        assign final_tag_type = 'label'
+        break
+      endif
+    endfor
+    if final_tag_type == ''
+      if product.metafields.theme.label and product.metafields.theme.label != blank
+        assign final_tag_text = product.metafields.theme.label.value
+        assign final_tag_type = 'label'
+      endif
+    endif
+    if sale_mode_enabled
+      if final_tag_type == ''
+        if settings.show_event_extra_tag and extra_deal_mode_enabled and extra_active and product.metafields.custom.extra_deal_price != blank and extra_pct > 0
+          assign final_tag_type = 'lightning'
+        endif
+      endif
+      if final_tag_type == ''
+        if settings.show_event_tag and deal_active and product.metafields.custom.deal_price != blank and deal_pct > 0
+          assign final_tag_type = 'regular'
+        endif
+      endif
+      if final_tag_type == ''
+        if on_sale and settings.product_save_amount
+          assign final_tag_type = 'sale'
+        endif
+      endif
+    endif
+    assign show_regular_sale_tag = false
+    assign show_lightning_tag = false
+    if final_tag_type == 'regular'
+      assign show_regular_sale_tag = true
+    endif
+    if final_tag_type == 'lightning'
+      assign show_lightning_tag = true
+    endif
+    assign has_custom_label = false
+    assign custom_label = ''
+    if final_tag_type == 'label'
+      assign has_custom_label = true
+      assign custom_label = final_tag_text
+    endif
+  -%}
+  <div
+    class="grid__item grid-product {{ grid_item_width }}{% if settings.quick_shop_enable %} grid-product__has-quick-shop{% endif %}{% if product.available %} available{% else %} sold-out{% endif %}"
+    data-aos="row-of-{{ per_row }}"
+    data-product-handle="{{ product.handle }}"
+    data-product-id="{{ product.id }}"
+  >
+    <div class="grid-product__content">
+      {%- comment -%} SINGLE TAG RENDER BLOCK {%- endcomment -%}
+      {%- if settings.enable_tag_display != false -%}
+        {%- if product.available -%}
+          {%- case final_tag_type -%}
+            {%- when 'label' -%}
+              <div class="grid-product__tag grid-product__tag--custom">
+                {{ final_tag_text }}
+              </div>
+            {%- when 'lightning' -%}
+              <div class="grid-product__tag extra-deal-tag">
+                {%- if show_extra_deal_ui -%}
+                  {% if settings.show_event_extra_deal_icon -%}
+                    <svg
+                      class="lightning-icon"
+                      viewBox="0 0 64 64"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path d="M29 2 L12 34 H28 L20 62 L52 26 H34 L43 2 Z"/>
+                    </svg>
+                  {%- endif -%}
+                  {{ settings.extra_deal_name }}
+                {%- endif -%}
+              </div>
+            {%- when 'regular' -%}
+              <div class="grid-product__tag grid-product__tag--custom regular-sale-tag">
+                {{ settings.sale_tag_name }}
+              </div>
+            {%- when 'sale' -%}
+              <div class="grid-product__tag grid-product__tag--sale">
+                {%- if settings.product_save_type == 'dollar' -%}
+                  {%- capture saved_amount -%}{{ product.compare_at_price | minus: product.price | money | remove: '.00' }}{%- endcapture -%}
+                {%- else -%}
+                  {%- capture saved_amount -%}{{ product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round }}%{%- endcapture -%}
+                {%- endif -%}
+                {{ 'products.general.save_html' | t: saved_amount: saved_amount }}
+              </div>
+          {%- endcase -%}
+        {%- else -%}
+          {%- if settings.show_custom_sold_out_text -%}
+            <div class="grid-product__tag grid-product__tag--sold-out">
+              {{ settings.sold_out_text }}
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- comment -%} END SINGLE TAG RENDER BLOCK {%- endcomment -%}
+      {%- if settings.quick_shop_enable -%}
+        <div class="quick-product__btn quick-product__btn--not-ready js-modal-open-quick-modal-{{ product.id }} small--hide">
+          <span class="quick-product__label">{{ settings.quick_shop_text }}</span>
+        </div>
+      {%- endif -%}
+      {%- liquid
+        assign fixed_aspect_ratio = false
+        unless settings.product_grid_image_size == 'natural'
+          assign fixed_aspect_ratio = true
+        endunless
+      -%}
+      {%- assign preview_image = product.featured_media.preview_image -%}
+      {%- assign img_url = preview_image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+      {%- comment -%} FRAME OVERLAY RESOLUTION {%- endcomment -%}
+      {%- assign disable_frame = product.metafields.sale_event.disable_frame.value -%}
+      {%- assign frame_image_url = false -%}
+      {%- unless disable_frame -%}
+        {%- if sale_mode_enabled -%}
+          {%- if settings.enable_per_product_metaobject and settings.multiple_frame -%}
+            {%- if extra_active and extra_obj and extra_obj.sale_frame_image != blank -%}
+              {%- assign frame_image_url = extra_obj.sale_frame_image | image_url -%}
+            {%- elsif deal_active and deal_obj and deal_obj.sale_frame_image != blank -%}
+              {%- assign frame_image_url = deal_obj.sale_frame_image | image_url -%}
+            {%- elsif settings.frame_image_single_url != blank -%}
+              {%- if deal_active or extra_active -%}
+                {%- assign frame_image_url = settings.frame_image_single_url | image_url -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- else -%}
+            {%- if settings.frame_image_single_url != blank -%}
+              {%- if deal_active or extra_active -%}
+                {%- assign frame_image_url = settings.frame_image_single_url | image_url -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endunless -%}
+      {%- comment -%} Zepto collection: swap product image with custom metafield image {%- endcomment -%}
+      {%- if collection.template_suffix == 'zepto' -%}
+        {%- assign custom_image = product.metafields.custom.new_image.value -%}
+        {%- if custom_image != blank -%}
+          {%- assign preview_image = custom_image -%}
+          {%- assign img_url = custom_image | image_url: width: 600 -%}
+        {%- endif -%}
+      {%- endif -%}
+      <div
+        class="grid-product__image-mask"
+        {% if frame_image_url %}
+          style="--frame-url: url('{{ frame_image_url }}')"
+        {% endif %}
+      >
+        <a href="{{ product.url | within: collection }}" class="grid-product__link">
+          <div class="image-wrap" style="height:0;padding-bottom: {{ 100 | divided_by: preview_image.aspect_ratio }}%;">
+            <img
+              class="grid-product__image lazyload"
+              data-src="{{ img_url }}"
+              data-widths="[180,360,540,720,900,1080]"
+              data-aspectratio="{{ preview_image.aspect_ratio }}"
+              data-sizes="auto"
+              alt="{{ product.title }}"
+            >
+          </div>
+        </a>
+        {% if product.has_only_default_variant %}
+          <div class="hover-button">
+            {%- unless product.available -%}
+              <button
+                name="add-to-cart"
+                data-add-to-cart
+                class="btn add-to-cart add-to-cart--secondary sold-out-button"
+                variant-id="{{ product.variants[0].id }}"
+                data-is-prototype="false"
+                disabled
+              >
+                <span data-add-to-cart-text data-default-text="Add to cart">Sold Out</span>
+              </button>
+            {% else %}
+              {% if product.tags contains 'preorder' %}
+                <a
+                  href="{{ product.url | within: collection }}"
+                  class="btn add-to-cart add-to-cart--secondary preorder-link"
+                >
+                  <span>View Product</span>
+                </a>
+              {% else %}
+                <button
+                  name="add-to-cart"
+                  data-add-to-cart
+                  class="btn add-to-cart add-to-cart--secondary"
+                  variant-id="{{ product.variants.first.id }}"
+                  data-variant-id="{{ product.variants.first.id }}"
+                  data-is-prototype="{% if product.tags contains 'Prototype' %}1{% else %}0{% endif %}"
+                >
+                  <span>Add to cart</span>
+                </button>
+              {% endif %}
+            {%- endunless -%}
+          </div>
+        {% endif %}
+      </div>
+      {%- comment -%} END grid-product__image-mask {%- endcomment -%}
+      {%- comment -%} ---- Tag & Frame CSS (scoped, inline) ---- {%- endcomment -%}
+      <style>
+        .regular-sale-tag {
+          z-index: 3;
+          left: 0;
+          right: auto;
+          {% if tag_bg_color %}
+            background: {{ tag_bg_color }};
+          {% endif %}
+          {% if tag_text_color %}
+            color: {{ tag_text_color }};
+          {% endif %}
+        }
+        .extra-deal-tag {
+          display: flex;
+          align-items: center;
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: auto;
+          z-index: 3;
+          {% if lightning_tag_bg_color %}
+            background: {{ lightning_tag_bg_color }};
+          {% endif %}
+          {% if lightning_tag_text_color %}
+            color: {{ lightning_tag_text_color }};
+          {% endif %}
+        }
+        .template-product .grid-product__tag.regular-sale-tag,
+        .template-product .grid-product__tag.extra-deal-tag { display: none; }
+        .lightning-icon {
+          width: 7px; height: 7px; margin-right: 5px;
+          fill: #f7f75c;
+          filter: drop-shadow(0 0 1px #f7f75c);
+          animation: flicker 1.8s infinite, shake .6s ease-in-out infinite, pluslate 2.5s ease-in-out infinite;
+          transform-origin: center;
+        }
+        @media (max-width: 1199px) { .lightning-icon { width: 4px !important; height: 4px !important; } }
+        @media (max-width:  767px) { .lightning-icon { width: 7px !important; height: 7px !important; } }
+        @media (max-width:  575px) { .lightning-icon { width: 4px !important; height: 4px !important; } }
+        @keyframes flicker  {
+          0%,100% { opacity:1; filter:drop-shadow(0 0 1px #f7f75c); }
+          15%  { opacity:.7; filter:drop-shadow(0 0 2px #fef18b); }
+          25%  { opacity:.5; filter:drop-shadow(0 0 0 transparent); }
+          35%  { opacity:1;  filter:drop-shadow(0 0 3px #fff06b); }
+          60%  { opacity:.8; }
+        }
+        @keyframes shake {
+          0%   { transform: translate(0,0)     rotate(0);      }
+          10%  { transform: translate(-3px,2px) rotate(-2deg); }
+          20%  { transform: translate(3px,-1px) rotate(2deg);  }
+          30%  { transform: translate(-2px,3px) rotate(-1.5deg);}
+          40%  { transform: translate(2px,-2px) rotate(1.5deg);}
+          50%  { transform: translate(-1px,2px) rotate(-1deg); }
+          60%  { transform: translate(1px,-1px) rotate(1deg);  }
+          70%  { transform: translate(-2px,1px) rotate(-1deg); }
+          80%  { transform: translate(1px,-3px) rotate(1deg);  }
+          90%  { transform: translate(-1px,2px) rotate(0);     }
+          100% { transform: translate(0,0)     rotate(0);      }
+        }
+        @keyframes pluslate {
+          0%,100% { transform:scale(1);   filter:drop-shadow(0 0 1px #f7f75c); }
+          50%     { transform:scale(1.1); filter:drop-shadow(0 0 4px #ffff99); }
+        }
+        {% if frame_image_url %}
+          .grid-product__image-mask { position: relative; }
+          .grid-product__image-mask img { position: relative; z-index: 1; }
+          .grid-product__image-mask::after {
+            content: "";
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--frame-url) no-repeat center / cover;
+            z-index: 2;
+            pointer-events: none;
+          }
+          .grid-product__tag.grid-product__tag--custom,
+          .hover-button,
+          .grid-product__tag { z-index: 3; }
+        {% endif %}
+      </style>
+      <div class="grid-product__meta">
+        {%- if settings.vendor_enable -%}
+          <div class="grid-product__vendor">{{ product.vendor }}</div>
+        {%- endif -%}
+        <div class="grid-product__title">{{ product.title }}</div>
+        {% render 'judgeme_widgets',
+          widget_type: 'judgeme_preview_badge',
+          jm_style: '',
+          concierge_install: true,
+          product: product
+        %}
+        <div class="grid-product__price">
+          {%- comment -%} Regular price — hidden when deal pill is active {%- endcomment -%}
+          {%- if product.price_varies -%}
+            {%- assign price = product.price_min | money -%}
+            <span
+              {% if on_sale %}
+                class="sale-price"
+              {% endif %}
+              {% if deal_window_active %}
+                style="display:none;"
+              {% endif %}
+            >
+              {{ 'products.general.from_text_html' | t: price: price }}
+            </span>
+          {%- else -%}
+            <span
+              {% if on_sale %}
+                class="sale-price"
+              {% endif %}
+              {% if deal_window_active %}
+                style="display:none;"
+              {% endif %}
+            >
+              {{ product.price | money | remove: ',' }}
+            </span>
+          {%- endif -%}
+          {%- comment -%} Discount % badge (hidden by default via CSS) {%- endcomment -%}
+          {% unless product.tags contains 'Prototype' or product.tags contains 'Certified Imperfect' %}
+            <style>
+              .discount_percentage { display: none; }
+            </style>
+            <span class="discount_percentage">
+              {%- assign base_discount = 0 -%}
+              {% if product.compare_at_price > product.price and product.compare_at_price > 0 %}
+                {% assign base_discount = product.compare_at_price
+                  | minus: product.price
+                  | times: 100.0
+                  | divided_by: product.compare_at_price
+                  | money_without_currency
+                  | times: 100
+                  | remove: '.0'
+                %}
+              {% endif %}
+              {{ base_discount }}%
+              {% if sale_mode_enabled %}
+                {% if deal_active and deal_pct > 0 %} + Extra {{ deal_pct }}%{% endif %}
+                {% if extra_active and extra_pct > 0 %} + Lightning {{ extra_pct }}%{% endif %}
+              {% endif %}
+              Off
+            </span>
+          {% endunless %}
+          {%- comment -%}
+            SALE PRICE PILL — only renders when deal window is active
+            Shows MRP + discounted deal price + optional extra% burst badge
+          {%- endcomment -%}
+          {% if deal_window_active %}
+            {%- assign original_price = product.price -%}
+            {%- assign total_pct = 0 -%}
+            {%- if deal_pct > 0 -%}{%- assign total_pct = total_pct | plus: deal_pct -%}{%- endif -%}
+            {%- assign discount_amount = original_price | times: total_pct | divided_by: 100 -%}
+            {%- assign discounted_price = original_price | minus: discount_amount -%}
+            <div class="price-row">
+              {% if product.compare_at_price > product.price %}
+                <div class="mrp">
+                  <small>MRP</small>
+                  <span class="mrp-value">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
+                </div>
+              {% endif %}
+              <div class="price-pill {% if extra_active and extra_pct > 0 %}pill--deal{% else %}pill--stc{% endif %}">
+                <div class="pill-left">
+                  <span class="pill-sub">REGULAR PRICE</span>
+                  <strong class="pill-strike"
+                    >₹{{ product.price | money_without_trailing_zeros | remove_first: 'Rs.' | split: '.' | first -}}
+                  </strong>
+                </div>
+                <div class="pill-right">
+                  <span class="pill-sub">DEAL PRICE</span>
+                  <strong>₹{{ discounted_price | money | remove_first: 'Rs.' | split: '.' | first }}</strong>
+                  {%- comment -%} Burst badge: Show only when show_extra_deal_ui is true AND extra_pct > 0 {%- endcomment -%}
+                  {% if show_extra_deal_ui and extra_pct > 0 %}
+                    <span class="burst">
+                      <svg
+                        class="butst-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        version="1.0"
+                        width="1280.000000pt"
+                        height="1280.000000pt"
+                        viewBox="0 0 1280.000000 1280.000000"
+                        preserveAspectRatio="xMidYMid meet"
+                      >
+                        <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none">
+                          <path d="M5614 12635 c-305 -56 -594 -324 -865 -803 -33 -59 -64 -110 -68 -114 -4 -4 -71 21 -149 57 -313 143 -552 205 -787 206 -255 1 -441 -74 -597 -239 -191 -203 -322 -573 -363 -1022 l-7 -75 -216 3 c-319 5 -515 -20 -721 -94 -133 -47 -222 -104 -322 -203 -98 -99 -152 -192 -194 -335 -73 -253 -44 -611 84 -1023 l19 -62 -52 -17 c-102 -33 -299 -115 -404 -168 -343 -172 -535 -367 -624 -632 -20 -60 -23 -88 -23 -219 1 -127 4 -163 25 -235 62 -224 192 -457 397 -715 l84 -106 -180 -177 c-180 -178 -293 -316 -367 -447 -51 -93 -101 -219 -119 -304 -19 -92 -19 -257 0 -341 23 -96 104 -253 180 -348 127 -158 362 -340 627 -487 59 -33 108 -65 108 -70 0 -6 -16 -44 -36 -85 -307 -637 -311 -1122 -12 -1421 60 -61 170 -140 255 -182 190 -97 490 -173 793 -203 l66 -6 -1 -256 c0 -164 5 -289 13 -347 77 -518 292 -784 705 -869 117 -24 362 -22 523 4 120 20 314 67 426 103 l47 15 27 -72 c227 -606 445 -886 779 -1002 73 -26 93 -28 225 -29 167 0 234 13 394 76 166 65 338 169 535 323 56 45 111 87 121 94 15 11 27 2 101 -75 311 -327 505 -468 762 -555 116 -39 287 -49 405 -24 299 63 574 323 846 798 37 65 71 118 76 118 4 0 51 -20 103 -45 216 -99 390 -159 587 -201 119 -26 367 -26 465 0 327 85 542 348 659 807 18 74 39 168 45 209 10 62 38 248 43 285 1 7 91 10 257 11 303 0 437 17 635 80 224 72 395 208 489 392 54 104 73 165 92 292 36 236 8 474 -105 883 l-19 68 27 11 c15 5 72 27 127 48 200 75 373 161 516 256 106 70 277 242 327 330 146 253 141 539 -13 863 -82 171 -163 296 -323 501 -32 41 -56 82 -55 91 2 8 62 70 133 138 503 475 653 910 449 1302 -121 233 -337 427 -719 649 -69 39 -126 73 -128 75 -2 2 23 61 56 132 81 175 127 302 169 463 44 173 56 393 29 529 -33 161 -99 282 -218 397 -195 190 -480 299 -948 364 -79 11 -147 20 -150 20 -3 0 -5 123 -5 273 0 287 -6 343 -51 527 -161 650 -700 842 -1593 569 -36 -11 -67 -16 -71 -12 -4 5 -25 62 -49 128 -55 158 -195 441 -267 541 -119 166 -224 266 -354 337 -355 194 -791 82 -1324 -341 l-99 -78 -191 191 c-241 241 -397 354 -593 429 -158 61 -303 78 -449 51z"/>
+                        </g>
+                      </svg>
+                      <span class="burst-text"
+                        ><b>{{ extra_pct }}%</b><em>extra</em></span
+                      >
+                    </span>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+            <style>
+              .price-row { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; justify-content:center; }
+              .price-row .mrp { display:flex; flex-direction:column; line-height:1.1; margin-top:.2rem; }
+              .price-row .mrp small { font-size:10px; opacity:.7; }
+              .price-row .mrp .mrp-value { font-size:12px; text-decoration:line-through; opacity:.85; }
+              .grid-product__price { margin:0; }
+              .grid-product__title { margin-bottom:5px; }
+              .price-pill { position:relative; width:100%; max-width:260px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:14px 14px 10px; margin:0; background-repeat:no-repeat; background-position:center; background-size:contain; }
+              .butst-icon g {
+                {% if burst_bg_color %}
+                  fill: {{ burst_bg_color }} !important;
+                {% else %}
+                  fill: #d82739;
+                {% endif %}
+              }
+              .price-pill .burst-text {
+                {% if burst_text_color %}
+                  color: {{ burst_text_color }} !important;
+                {% else %}
+                  color: #ffffff;
+                {% endif %}
+              }
+              .price-pill.pill--stc,
+              .price-pill.pill--deal {
+                {% if sale_price_bg_url %}background-image: url({{ sale_price_bg_url }});{% endif %}
+                  height: 60px;
+                  width: 190px;
+              }
+
+              .price-pill .pill-left,
+              .price-pill .pill-right { display:flex; flex-direction:column; justify-content:center; text-align:center; flex:1; min-width:0; }
+              .price-pill .pill-sub { font-size:10px; text-transform:uppercase; letter-spacing:.3px; line-height:1.12; white-space:nowrap; z-index: 1; position: relative; }
+              .price-pill strong { font-size:14px; line-height:1.18; white-space:nowrap; z-index: 1; position: relative; }
+              .price-pill .pill-left { color:#222; z-index: 1; position: relative; }
+              .price-pill .pill-right { color:#fff; z-index: 1; position: relative; }
+              .price-pill .pill-strike { text-decoration:line-through; }
+              .burst{position:absolute;top:-12px;right:-10px;font-size:10px;height:35px;width:35px}
+              svg.butst-icon{position:absolute;top:-12px;right:-20px;font-size:10px;height:35px;width:35px}
+              span.burst-text{align-content:center;position:absolute;top:-4px;right:-12px;line-height:1;font-size:0}
+              .price-pill .burst b{font-size:10px;font-weight:800;display:block}
+              .price-pill .burst em{font-size:8px;font-style:normal;margin-top:1px;display:block}
+                @media (max-width:480px) {
+                  .price-pill{max-width:100%;padding:0;margin:0}
+                  .price-row{gap:0}
+                  .price-pill.pill--deal,.price-pill.pill--stc{padding:6px 0 0 0}
+                  .price-pill strong{font-size:13px}
+                  .burst{top:-8px;right:-11px}
+                  svg.butst-icon{right:-5px}
+                  .price-pill .burst-text{
+                    top: -3px ;
+                    right: 4px;
+                  }
+                }
+                @media (max-width:375px){
+                  .template-collection .price-pill.pill--deal,
+                  .template-collection .price-pill.pill--stc{height:50px;width:145px}
+                }
+                .template-collection .price-pill .pill-sub{font-size:7px}
+                .template-collection .price-pill strong{font-size:10px}
+                .template-collection .burst,
+                .template-collection svg.butst-icon{height:30px;width:30px}
+                .template-collection .price-pill .burst b{font-size:9px}
+
+                @media (max-width:320px){
+                  .template-collection .price-pill.pill--deal,
+                  .template-collection .price-pill.pill--stc{height:50px;width:135px}
+                  {% comment %} .template-collection span.burst-text,
+                  .template-collection .burst{top:-7px;right:-4px} {% endcomment %}
+                }
+            </style>
+          {% endif %}
+          {%- comment -%} END Sale Price Pill {%- endcomment -%}
+          {%- assign product_variant = product.selected_or_first_available_variant -%}
+          {%- if product_variant.unit_price_measurement -%}
+            <div class="product__unit-price">
+              {%- capture unit_price_base_unit -%}
+                {%- if product_variant.unit_price_measurement.reference_value != 1 -%}
+                  {{ product_variant.unit_price_measurement.reference_value }}
+                {%- endif -%}
+                {{ product_variant.unit_price_measurement.reference_unit }}
+              {%- endcapture -%}
+              {{ product_variant.unit_price | money }}/{{ unit_price_base_unit }}
+            </div>
+          {%- endif -%}
+        </div>
+        {%- comment -%} END .grid-product__price {%- endcomment -%}
+      </div>
+      {%- comment -%} END .grid-product__meta {%- endcomment -%}
+    </div>
+    {%- comment -%} END .grid-product__content {%- endcomment -%}
+    {%- unless disable_quick_view_output -%}
+      {%- if settings.quick_shop_enable -%}
+        {%- render 'quick-shop-modal', product: product -%}
+      {%- endif -%}
+    {%- endunless -%}
+  </div>
+  {%- comment -%} END .grid__item {%- endcomment -%}
+{% endunless %}
+<style>
+  .jdgm-preview-badge[data-template="index"] { display: block !important; }
+</style>
+{%- comment -%} Debug console — always enabled for troubleshooting {%- endcomment -%}
+<script>
+  console.group('=== product-grid-item: {{ product.title | json }} ===');
+  console.log('Product ID:', {{ product.id }});
+  console.log('Product Handle:', '{{ product.handle }}');
+  console.log('---');
+
+  console.log('MASTER SALE MODE:');
+  console.log('  ▸ enable_sale_mode:', {{ settings.enable_sale_mode | json }});
+  console.log('  ▸ enable_extra_deal_mode:', {{ settings.enable_extra_deal_mode | json }});
+  console.log('---');
+
+  console.log('TAG COLOR SYSTEM:');
+  console.log('  ▸ REGULAR TAG (Regular Deal):');
+  console.log('    - tag_bg_color:', '{{ tag_bg_color }}');
+  console.log('    - tag_text_color:', '{{ tag_text_color }}');
+  console.log('  ▸ LIGHTNING TAG:');
+  console.log('    - lightning_tag_bg_color:', '{{ lightning_tag_bg_color }}');
+  console.log('    - lightning_tag_text_color:', '{{ lightning_tag_text_color }}');
+  console.log('  ▸ BURST BADGE:');
+  console.log('    - burst_bg_color:', '{{ burst_bg_color }}');
+  console.log('    - burst_text_color:', '{{ burst_text_color }}');
+  console.log('  ▸ FINAL TAG:');
+  console.log('    - final_tag_type:', '{{ final_tag_type }}');
+  console.log('    - final_tag_text:', '{{ final_tag_text }}');
+  console.log('---');
+
+  console.log('DEAL TIMING & STATUS:');
+  console.log('  ▸ NOW (timestamp):', {{ current_time }});
+  console.log('  ▸ REGULAR DEAL:');
+  console.log('    - active:', {{ deal_active | json }}, '| percentage:', {{ deal_pct }}, '| start:', '{{ d_start_s }}', '| end:', '{{ d_end_s }}');
+  console.log('  ▸ EXTRA DEAL (Lightning):');
+  console.log('    - active:', {{ extra_active | json }}, '| percentage:', {{ extra_pct }}, '| start:', '{{ x_start_s }}', '| end:', '{{ x_end_s }}');
+  console.log('  ▸ PRICE PILL:');
+  console.log('    - deal_window_active:', {{ deal_window_active | json }});
+  console.log('---');
+
+  console.log('BACKGROUND & FRAME IMAGES:');
+  console.log('  ▸ Sale Price Pill:');
+  console.log('    - sale_price_bg_url:', '{{ sale_price_bg_url }}');
+  console.log('    - use_per_product_sale_price_bg:', {{ settings.use_per_product_sale_price_bg | json }});
+  console.log('  ▸ Frame Overlay:');
+  console.log('    - frame_image_url:', '{{ frame_image_url }}');
+  console.log('    - disable_frame:', {{ product.metafields.sale_event.disable_frame.value | json }});
+  console.log('    - multiple_frame enabled:', {{ settings.multiple_frame | json }});
+  console.log('---');
+
+  console.log('METAFIELD DATA:');
+  {% if product.metafields.custom.deal_price %}
+    console.log('  ▸ Regular Deal (deal_price):', {{ product.metafields.custom.deal_price.value | json }});
+  {% else %}
+    console.log('  ▸ Regular Deal (deal_price): NOT SET');
+  {% endif %}
+  {% if product.metafields.custom.extra_deal_price %}
+    console.log('  ▸ Extra Deal (extra_deal_price) - FULL DATA:', {{ product.metafields.custom.extra_deal_price.value | json }});
+    console.log('  ▸ Extra Deal Object Keys:', Object.keys({{ product.metafields.custom.extra_deal_price.value | json }}));
+  {% else %}
+    console.log('  ▸ Extra Deal (extra_deal_price): NOT SET');
+  {% endif %}
+  console.log('  ▸ Per-product metaobject enabled:', {{ settings.enable_per_product_metaobject | json }});
+  console.log('  ▸ use_per_product_lightning_tag_colors enabled:', {{ settings.use_per_product_lightning_tag_colors | json }});
+
+  console.groupEnd();
+</script>

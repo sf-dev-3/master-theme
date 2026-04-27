@@ -1,0 +1,586 @@
+{%- liquid
+  unless limit
+    assign limit = main_menu.links.size
+  endunless
+  unless offset
+    assign offset = 0
+  endunless
+-%}
+
+<ul
+  class="site-nav site-navigation medium-down--hide"
+  {% unless disable_aria %}
+    role="navigation" aria-label="Primary"
+  {% endunless %}
+>
+  {%- for link in main_menu.links limit: limit offset: offset -%}
+    {%- liquid
+      assign has_dropdown = false
+      assign is_megamenu = false
+
+      if link.links != blank
+        assign has_dropdown = true
+      endif
+
+      for block in section.blocks
+        if link.title == block.settings.menu_item
+          assign promo_image_1 = block.settings.promo_image_1
+          assign promo_heading_1 = block.settings.promo_heading_1
+          assign promo_text_1 = block.settings.promo_text_1
+          assign promo_url_1 = block.settings.promo_url_1
+          assign promo_image_2 = block.settings.promo_image_2
+          assign promo_heading_2 = block.settings.promo_heading_2
+          assign promo_text_2 = block.settings.promo_text_2
+          assign promo_url_2 = block.settings.promo_url_2
+
+          assign promo_image_3 = block.settings.promo_image_3
+          assign promo_heading_3 = block.settings.promo_heading_3
+          assign promo_text_3 = block.settings.promo_text_3
+          assign promo_url_3 = block.settings.promo_url_3
+          assign promo_image_4 = block.settings.promo_image_4
+          assign promo_heading_4 = block.settings.promo_heading_4
+          assign promo_text_4 = block.settings.promo_text_4
+          assign promo_url_4 = block.settings.promo_url_4
+          assign promo_image_5 = block.settings.promo_image_5
+          assign promo_heading_5 = block.settings.promo_heading_5
+          assign promo_text_5 = block.settings.promo_text_5
+          assign promo_url_5 = block.settings.promo_url_5
+
+          assign has_promo_content = false
+          if promo_image_1 != blank
+            assign has_promo_content = true
+            assign promo_images = promo_images
+          endif
+          if promo_heading_1 != blank
+            assign has_promo_content = true
+          endif
+          if promo_text_1 != blank
+            assign has_promo_content = true
+          endif
+          if promo_url_1 != blank
+            assign has_promo_content = true
+          endif
+          if promo_image_2 != blank
+            assign has_promo_content = true
+            assign promo_images = promo_images
+          endif
+          if promo_heading_2 != blank
+            assign has_promo_content = true
+          endif
+          if promo_text_2 != blank
+            assign has_promo_content = true
+          endif
+          if promo_url_2 != blank
+            assign has_promo_content = true
+          endif
+          if promo_image_3 != blank
+            assign has_promo_content = true
+            assign promo_images = promo_images
+          endif
+          if promo_heading_3 != blank
+            assign has_promo_content = true
+          endif
+          if promo_text_3 != blank
+            assign has_promo_content = true
+          endif
+          if promo_url_3 != blank
+            assign has_promo_content = true
+          endif
+          if promo_image_4 != blank
+            assign has_promo_content = true
+            assign promo_images = promo_images
+          endif
+          if promo_heading_4 != blank
+            assign has_promo_content = true
+          endif
+          if promo_text_4 != blank
+            assign has_promo_content = true
+          endif
+          if promo_url_4 != blank
+            assign has_promo_content = true
+          endif
+          if promo_image_5 != blank
+            assign has_promo_content = true
+            assign promo_images = promo_images
+          endif
+          if promo_heading_5 != blank
+            assign has_promo_content = true
+          endif
+          if promo_text_5 != blank
+            assign has_promo_content = true
+          endif
+          if promo_url_5 != blank
+            assign has_promo_content = true
+          endif
+
+          case promo_images
+            when 5
+              assign image_width = '20%'
+            when 4
+              assign image_width = '25%'
+            when 3
+              assign image_width = '33.33%'
+            when 2
+              assign image_width = '50%'
+            when 1
+              assign image_width = '100%'
+            else
+              assign image_width = 'auto'
+          endcase
+
+          if has_promo_content
+            assign has_dropdown = true
+            assign is_megamenu = true
+          endif
+          break
+        endif
+      endfor
+    -%}
+
+    <li
+      class="site-nav__item site-nav__expanded-item{% if has_dropdown %} site-nav--has-dropdown{% endif %}{% if is_megamenu %} site-nav--is-megamenu{% endif %}{% unless template == 'index' %}{% if link.active %} site-nav--active{% endif %}{% endunless %}"
+      {% if has_dropdown %}
+        aria-haspopup="true"
+      {% endif %}
+    >
+      <a href="{{ link.url }}" class="site-nav__link{% if has_dropdown %} site-nav__link--has-dropdown{% endif %}">
+        {{ link.title }}
+        {%- if has_dropdown -%}
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            role="presentation"
+            class="icon icon--wide icon-chevron-down"
+            viewBox="0 0 28 16"
+          >
+            <path d="M1.57 1.59l12.76 12.77L27.1 1.59" stroke-width="2" stroke="#000" fill="none" fill-rule="evenodd"/>
+          </svg>
+        {%- endif -%}
+      </a>
+
+      {%- if is_megamenu -%}
+        {%- assign columns = 1 -%}
+        <div class="site-nav__dropdown megamenu text-left">
+          <div class="page-width">
+            <div class="megamenu__wrapper">
+              {%- if link.links != blank -%}
+                <div class="megamenu__cols">
+                  <div class="megamenu__col appear-animation appear-delay-1">
+                    {%- for childlink in link.links -%}
+                      {%- liquid
+                        assign create_new_column = false
+
+                        if childlink.levels > 0 and forloop.index != 1
+                          assign create_new_column = true
+                        endif
+
+                        if childlink.levels == 0 and previous_column_type == 'full'
+                          assign create_new_column = true
+                        endif
+                      -%}
+
+                      {%- if create_new_column -%}
+                        {%- assign columns = columns | plus: 1 -%}
+                        </div>
+                        <div class="megamenu__col appear-animation appear-delay-{{ forloop.index }}">
+                      {%- endif -%}
+
+                      <div class="megamenu__col-title">
+                        <a
+                          href="{{ childlink.url }}"
+                          class="site-nav__dropdown-link site-nav__dropdown-link--top-level site-nav__dropdown-link--mega"
+                        >
+                          <span class="megamenu__link-label">
+                            {{ childlink.title }}
+                          </span>
+                        </a>
+                      </div>
+
+                      {%- liquid
+                        if childlink.levels > 0
+                          assign previous_column_type = 'full'
+                        else
+                          assign previous_column_type = 'single'
+                        endif
+                      -%}
+
+                      {%- if childlink.links != blank -%}
+                        {%- for grandchildlink in childlink.links -%}
+                       <a
+  href="{{ grandchildlink.url }}"
+  class="site-nav__dropdown-link {% if grandchildlink.url contains 'collections' %}nav-collection{% endif %}"
+>
+  {% unless grandchildlink.url contains 'collections/all' %}
+    {% if grandchildlink.url contains 'collections' %}
+      {% assign handle = grandchildlink.url | split: '/' | last | split:'?' | first | split:'#' | first %}
+      {% assign coll = collections[handle] %}
+
+      {%- comment -%} Product reference metafield {%- endcomment -%}
+      {% assign menu_prod_raw = coll.metafields.custom.menu_product_featured_image.value %}
+      {% assign menu_prod = menu_prod_raw | first | default: menu_prod_raw %}
+      {% assign show_fallback = true %}
+
+      {% if menu_prod and menu_prod.published_at %}
+        {% assign total_available = 0 %}
+        {% for v in menu_prod.variants %}
+          {% if v.inventory_management == 'shopify' %}
+            {% assign total_available = total_available | plus: v.inventory_quantity %}
+          {% else %}
+            {% if v.available %}
+              {% assign total_available = total_available | plus: 1 %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+
+        {% if total_available > 0 %}
+          {% assign first_image = blank %}
+
+          {% if menu_prod.media and menu_prod.media.size > 0 %}
+            {% for m in menu_prod.media %}
+              {% if m.media_type == 'image' %}
+                {% assign first_image = m.preview_image %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+
+          {% if first_image == blank and menu_prod.images and menu_prod.images.size > 0 %}
+            {% assign first_image = menu_prod.images.first %}
+          {% endif %}
+
+          {% if first_image == blank and menu_prod.featured_image %}
+            {% assign first_image = menu_prod.featured_image %}
+          {% endif %}
+
+          {% if first_image %}
+            <div class="nav-collection-image">
+              <img src="{{ first_image | img_url: '40x40' }}" alt="{{ grandchildlink.title | escape }}">
+            </div>
+            {% assign show_fallback = false %}
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if show_fallback and coll.metafields.custom.menu_image != blank %}
+        <div class="nav-collection-image">
+          <img src="{{ coll.metafields.custom.menu_image | img_url: '40x40' }}" alt="{{ coll.metafields.custom.menu_image.alt | default: grandchildlink.title | escape }}">
+        </div>
+      {% endif %}
+    {% endif %}
+  {% endunless %}
+  {{ grandchildlink.title }}
+</a>
+
+                        {%- endfor -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endif -%}
+
+              {%- assign img_url = promo_image_1 | img_url: 'master' -%}
+              {%- if promo_image_1 != blank -%}
+                <div
+                  class="megamenu__promo appear-animation appear-delay-{{ columns }}"
+                  style="width: {{ image_width }}"
+                >
+                  {%- if promo_url_1 -%}
+                    <a href="{{ promo_url_1 }}" class="megamenu__promo-link">
+                  {%- endif -%}
+                  <div style="margin: 0 auto; max-width: {{ image_width }}px">
+                    <div
+                      class="image-wrap aos-animate megamenu__promo-image"
+                      style=""
+                    >
+                      {%- assign img_url = promo_image_1 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                      <img
+                        class="lazyload"
+                        data-src="{{ img_url }}"
+                        data-widths="[540, 750, 900]"
+                        data-aspectratio="{{ promo_image_1.aspect_ratio }}"
+                        data-sizes="auto"
+                        alt="{{ promo_image_1.alt }}"
+                        {% if block.settings.enable_focal_point1 %}
+                          style="object-fit: cover; object-position: {{ block.settings.focal_point1 | default: 'center' }};"
+                        {% else %}
+                          style="object-fit: cover; object-position: center;height: 100%; max-height: 100%; overflow: hidden;"
+                        {% endif %}
+                      >
+                    </div>
+                  </div>
+                  {%- if promo_heading_1 -%}
+                    <div>
+                      <strong>{{ promo_heading_1 }}</strong>
+                    </div>
+                  {%- endif -%}
+                  {%- if promo_text_1 -%}
+                    <div>{{ promo_text_1 }}</div>
+                  {%- endif -%}
+                  {%- if promo_url_1 -%}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {%- assign img_url = promo_image_2 | img_url: 'master' -%}
+              {%- if promo_image_2 != blank -%}
+                <div
+                  class="megamenu__promo appear-animation appear-delay-{{ columns }}"
+                  style="width: {{ image_width }}"
+                >
+                  {%- if promo_url_2 -%}
+                    <a href="{{ promo_url_2 }}" class="megamenu__promo-link">
+                  {%- endif -%}
+                  <div style="margin: 0 auto; max-width: {{ image_width }}px">
+                    <div
+                      class="image-wrap aos-animate megamenu__promo-image"
+                      style="height: 100%; max-height: 100%; overflow: hidden;"
+                    >
+                      {%- assign img_url = promo_image_2 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                      <img
+                        class="lazyload"
+                        data-src="{{ img_url }}"
+                        data-widths="[540, 750, 900]"
+                        data-aspectratio="{{ promo_image_2.aspect_ratio }}"
+                        data-sizes="auto"
+                        alt="{{ promo_image_2.alt }}"
+                        style="
+                            object-fit: cover;
+                          {% if block.settings.enable_focal_point5 and block.settings.focal_point5 != blank %}
+                            object-position: {{ block.settings.focal_point5 }};
+                          {% else %}
+                            object-position: center;
+                          {% endif %}
+                        "
+                      >
+                    </div>
+                  </div>
+                  {%- if promo_heading_2 -%}
+                    <div>
+                      <strong>{{ promo_heading_2 }}</strong>
+                    </div>
+                  {%- endif -%}
+                  {%- if promo_text_2 -%}
+                    <div>{{ promo_text_2 }}</div>
+                  {%- endif -%}
+                  {%- if promo_url_2 -%}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {%- assign img_url = promo_image_3 | img_url: 'master' -%}
+              {%- if promo_image_3 != blank -%}
+                <div
+                  class="megamenu__promo appear-animation appear-delay-{{ columns }}"
+                  style="width: {{ image_width }}"
+                >
+                  {%- if promo_url_3 -%}
+                    <a href="{{ promo_url_3 }}" class="megamenu__promo-link">
+                  {%- endif -%}
+                  <div style="margin: 0 auto; max-width: {{ image_width }}px">
+                    <div
+                      class="image-wrap aos-animate megamenu__promo-image"
+                      style="height: 100%; max-height: 100%; overflow: hidden;"
+                    >
+                      {%- assign img_url = promo_image_3 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                      <img
+                        class="lazyload"
+                        data-src="{{ img_url }}"
+                        data-widths="[540, 750, 900]"
+                        data-aspectratio="{{ promo_image_3.aspect_ratio }}"
+                        data-sizes="auto"
+                        alt="{{ promo_image_3.alt }}"
+                        style="
+                           object-fit: cover;
+                          {% if block.settings.enable_focal_point5 and block.settings.focal_point5 != blank %}
+                            object-position: {{ block.settings.focal_point5 }};
+                          {% else %}
+                            object-position: center;
+                          {% endif %}
+                        "
+                      >
+                    </div>
+                  </div>
+                  {%- if promo_heading_3 -%}
+                    <div>
+                      <strong>{{ promo_heading_3 }}</strong>
+                    </div>
+                  {%- endif -%}
+                  {%- if promo_text_3 -%}
+                    <div>{{ promo_text_3 }}</div>
+                  {%- endif -%}
+                  {%- if promo_url_3 -%}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {%- assign img_url = promo_image_4 | img_url: 'master' -%}
+              {%- if promo_image_4 != blank -%}
+                <div
+                  class="megamenu__promo appear-animation appear-delay-{{ columns }}"
+                  style="width: {{ image_width }}"
+                >
+                  {%- if promo_url_4 -%}
+                    <a href="{{ promo_url_4 }}" class="megamenu__promo-link">
+                  {%- endif -%}
+                  <div style="margin: 0 auto; max-width: {{ image_width }}px">
+                    <div
+                      class="image-wrap aos-animate megamenu__promo-image"
+                      style="height: 100%; max-height: 100%; overflow: hidden;"
+                    >
+                      {%- assign img_url = promo_image_4 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                      <img
+                        class="lazyload"
+                        data-src="{{ img_url }}"
+                        data-widths="[540, 750, 900]"
+                        data-aspectratio="{{ promo_image_4.aspect_ratio }}"
+                        data-sizes="auto"
+                        alt="{{ promo_image_4.alt }}"
+                        style="
+                           object-fit: cover;
+                          {% if block.settings.enable_focal_point5 and block.settings.focal_point5 != blank %}
+                            object-position: {{ block.settings.focal_point5 }};
+                          {% else %}
+                            object-position: center;
+                          {% endif %}
+                        "
+                      >
+                    </div>
+                  </div>
+                  {%- if promo_heading_4 -%}
+                    <div>
+                      <strong>{{ promo_heading_4 }}</strong>
+                    </div>
+                  {%- endif -%}
+                  {%- if promo_text_4 -%}
+                    <div>{{ promo_text_4 }}</div>
+                  {%- endif -%}
+                  {%- if promo_url_4 -%}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {%- assign img_url = promo_image_5 | img_url: 'master' -%}
+              {%- if promo_image_5 != blank -%}
+                <div
+                  class="megamenu__promo appear-animation appear-delay-{{ columns }}"
+                  style="width: {{ image_width }}"
+                >
+                  {%- if promo_url_5 -%}
+                    <a href="{{ promo_url_5 }}" class="megamenu__promo-link">
+                  {%- endif -%}
+                  <div style="margin: 0 auto; max-width: {{ image_width }}px">
+                    <div
+                      class="image-wrap aos-animate megamenu__promo-image"
+                      style="height:100%; max-height: 100%; overflow: hidden;"
+                    >
+                      {%- assign img_url = promo_image_5 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                      <img
+                        class="lazyload"
+                        data-src="{{ img_url }}"
+                        data-widths="[540, 750, 900]"
+                        data-aspectratio="{{ promo_image_5.aspect_ratio }}"
+                        data-sizes="auto"
+                        alt="{{ promo_image_5.alt }}"
+                        style="
+                          object-fit: cover;
+                          {% if block.settings.enable_focal_point5 and block.settings.focal_point5 != blank %}
+                            object-position: {{ block.settings.focal_point5 }};
+                          {% else %}
+                            object-position: center;
+                          {% endif %}
+                        "
+                      >
+                    </div>
+                  </div>
+                  {%- if promo_heading_5 -%}
+                    <div>
+                      <strong>{{ promo_heading_5 }}</strong>
+                    </div>
+                  {%- endif -%}
+                  {%- if promo_text_5 -%}
+                    <div>{{ promo_text_5 }}</div>
+                  {%- endif -%}
+                  {%- if promo_url_5 -%}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- elsif has_dropdown -%}
+        <ul class="site-nav__dropdown text-left">
+          {%- for childlink in link.links -%}
+            {%- liquid
+              assign has_sub_dropdown = false
+              if childlink.links != blank
+                assign has_sub_dropdown = true
+              endif
+            -%}
+
+            <li class="{% if childlink.active %}site-nav--active{% endif %}{% if has_sub_dropdown %} site-nav__deep-dropdown-trigger{% endif %}">
+              <a
+                href="{{ childlink.url }}"
+                class="site-nav__dropdown-link site-nav__dropdown-link--second-level{% if has_sub_dropdown %} site-nav__dropdown-link--has-children{% endif %}"
+              >
+                {{ childlink.title | escape }}
+                {%- if has_sub_dropdown -%}
+                  <svg
+                    aria-hidden="true"
+                    focusable="false"
+                    role="presentation"
+                    class="icon icon--wide icon-chevron-down"
+                    viewBox="0 0 28 16"
+                  >
+                    <path d="M1.57 1.59l12.76 12.77L27.1 1.59" stroke-width="2" stroke="#000" fill="none" fill-rule="evenodd"/>
+                  </svg>
+                {%- endif -%}
+              </a>
+              {%- if has_sub_dropdown -%}
+                <ul class="site-nav__deep-dropdown">
+                  {%- for grandchildlink in childlink.links -%}
+                    <li>
+                      <a href="{{ grandchildlink.url }}" class="site-nav__dropdown-link">
+                        {{- grandchildlink.title | escape -}}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+</ul>
+<style>
+  .megamenu__wrapper {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+     gap: 30px;
+     min-height: auto;
+     /* align-items: center; */
+     /* justify-content: center; */
+   }
+
+   /* If the megamenu__cols is empty, center the wrapper */
+   .megamenu__wrapper:has(.megamenu__cols:empty) {
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     text-align: center;
+   }
+</style>
+<style>
+  .nav-collection-image img{
+   display: block;
+   mix-blend-mode: multiply;   /* white becomes transparent-ish */
+   /* Optional: tighten edges / reduce halo */
+   filter: brightness(1.05) contrast(1.1) saturate(1.05);
+  }
+</style>

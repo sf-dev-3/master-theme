@@ -1,0 +1,756 @@
+<style>
+  @media screen and (max-width:767px){
+      body .hero--natural[data-mobile-natural=false] {
+        padding: 46% 0 0;
+        height: auto;
+      }
+      body .hero--natural[data-mobile-natural=false] .flickity-viewport {
+        position: absolute;
+        top: 0;
+        z-index: 1;
+        left: 0;
+        right: 0;
+        height: 100%;
+      }
+    }
+</style>
+<div
+  data-section-id="{{ section.id }}"
+  data-section-type="slideshow-section"
+  {% if section.settings.parallax %}
+    data-parallax="true"
+  {% endif %}
+>
+  {%- if section.blocks.size > 0 -%}
+    <div class="slideshow-wrapper">
+      {%- if section.settings.autoplay and section.blocks.size > 1 -%}
+        {%- style -%}
+          .slideshow__slide.is-selected:after {
+            transition-delay: 1500ms;
+            transition-duration: {{ section.settings.autoplay_speed | times: 1000 | minus: 1500 }}ms;
+          }
+        {%- endstyle -%}
+
+        <button type="button" class="visually-hidden slideshow__pause" aria-live="polite">
+          <span class="slideshow__pause-stop">
+            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-pause" viewBox="0 0 10 13">
+              <g fill="#000" fill-rule="evenodd"><path d="M0 0h3v13H0zM7 0h3v13H7z"/></g>
+            </svg>
+            <span class="icon__fallback-text">{{ 'sections.slideshow.pause_slideshow' | t }}</span>
+          </span>
+          <span class="slideshow__pause-play">
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              role="presentation"
+              class="icon icon-play"
+              viewBox="18.24 17.35 24.52 28.3"
+            >
+              <path fill="#323232" d="M22.1 19.151v25.5l20.4-13.489-20.4-12.011z"/>
+            </svg>
+            <span class="icon__fallback-text">{{ 'sections.slideshow.play_slideshow' | t }}</span>
+          </span>
+        </button>
+      {%- endif -%}
+
+      {%- assign natural_height = false -%}
+      {%- assign natural_mobile_height = false -%}
+      {%- if section.settings.section_height == 'natural' or section.settings.mobile_height == 'auto' -%}
+        {% comment %}
+          Get first image's aspect ratio
+        {% endcomment %}
+        {%- for block in section.blocks limit: 1 -%}
+          {%- if block.settings.image != blank -%}
+            {%- if section.settings.section_height == 'natural' %}
+              {%- assign natural_height = true -%}
+              {%- capture natural_height_ratio -%}{{ 100 | divided_by: block.settings.image.aspect_ratio }}%{% endcapture %}
+            {%- endif -%}
+          {%- endif -%}
+          {%- if block.settings.image_mobile != blank -%}
+            {%- if section.settings.mobile_height == 'auto' -%}
+              {%- assign natural_mobile_height = true -%}
+              {%- capture natural_mobile_height_ratio -%}{{ 100 | divided_by: block.settings.image_mobile.aspect_ratio }}%{% endcapture %}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+
+      {%- if natural_height -%}
+        {%- style -%}
+          @media only screen and (min-width: 769px) {
+            .hero-natural--{{ section.id }} {
+              height: 0;
+              padding-bottom: {{ natural_height_ratio }};
+            }
+          }
+        {%- endstyle -%}
+      {%- endif -%}
+      {%- if natural_mobile_height -%}
+        {%- style -%}
+          @media screen and (max-width: 768px) {
+            .hero-natural-mobile--{{ section.id }} {
+              height: 0;
+              padding-bottom: {{ natural_mobile_height_ratio }};
+            }
+          }
+        {%- endstyle -%}
+      {%- endif -%}
+
+      <div class="{% if natural_height %}hero-natural--{{ section.id }}{% endif %}{% if natural_mobile_height %} hero-natural-mobile--{{ section.id }}{% endif %}">
+        <div
+          id="Slideshow-{{ section.id }}"
+          class="hero hero--{{ section.settings.section_height }} hero--{{ section.id }} hero--mobile--{{ section.settings.mobile_height }} loading loading--delayed"
+          {% if natural_height %}
+            data-natural="true"
+          {% endif %}
+          data-mobile-natural="{{ natural_mobile_height }}"
+          data-autoplay="{{ section.settings.autoplay }}"
+          data-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
+          {% if section.settings.style == 'arrows' %}
+            data-arrows="true"
+          {% endif %}
+          {% if section.settings.style == 'dots' %}
+            data-dots="true"
+          {% endif %}
+          data-slide-count="{{ section.blocks.size }}"
+        >
+          {%- for block in section.blocks -%}
+
+            <div
+              {{ block.shopify_attributes }}
+              class="slideshow__slide slideshow__slide--{{ block.id }}"
+              data-index="{{ forloop.index0 }}"
+              data-id="{{ block.id }}"
+            >
+              {%- style -%}
+                .slideshow__slide--{{ block.id }} .hero__title {
+                  font-size: {{ block.settings.title_size | times: 0.5 }}px;
+                }
+                @media only screen and (min-width: 769px) {
+                  .slideshow__slide--{{ block.id }} .hero__title {
+                    font-size: {{ block.settings.title_size }}px;
+                  }
+                }
+                {% if block.settings.overlay_opacity > 0 %}
+                  .slideshow__slide--{{ block.id }} .hero__image-wrapper:after {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    top: 0;
+                    bottom: 0;
+                    z-index: 3;
+                    background-color: #000;
+                    opacity: {{ block.settings.overlay_opacity | divided_by: 100.0 }};
+                  }
+                {% endif %}
+              {%- endstyle -%}
+
+              {%- liquid
+                assign hero_text = false
+                assign link_slide = false
+                if block.settings.title != blank or block.settings.subheading != blank or block.settings.link_text != blank
+                  assign hero_text = true
+                endif
+                if block.settings.link_text == blank and block.settings.link != blank
+                  assign link_slide = true
+                endif
+
+
+              -%}
+
+
+              {%- if section.settings.parallax -%}
+                <div class="parallax-container">
+                  <div class="parallax-image">
+              {%- endif -%}
+
+              {% comment %} <script>
+              (function () {
+                // Log each slide wrapper that has our debug data
+                var wrappers = document.querySelectorAll('.hero__image-wrapper[data-block-id]');
+                if (!wrappers.length) return;
+
+                wrappers.forEach(function (wrapper) {
+                  // Prevent duplicate logs if section re-renders via theme editor
+                  if (wrapper.dataset.logged === "1") return;
+                  wrapper.dataset.logged = "1";
+
+                  console.group("Slideshow Debug → Block ID: " + wrapper.dataset.blockId);
+                  console.log("Use Metaobject?:", wrapper.dataset.useMo);
+                  console.log("Metaobject Valid Now?:", wrapper.dataset.moOk);
+                  console.log("Start:", wrapper.dataset.start || "(none)");
+                  console.log("End:", wrapper.dataset.end || "(none)");
+                  console.log("Now:", wrapper.dataset.now);
+                  console.log("Image (desktop):", wrapper.dataset.slideImage || "(none)");
+                  console.log("Image (mobile):", wrapper.dataset.slideImageMobile || "(none)");
+                  console.groupEnd();
+                });
+              })();
+              </script> {% endcomment %}
+
+           <div
+            class="hero__image-wrapper{% unless hero_text %} hero__image-wrapper--no-overlay{% endunless %}"
+            data-block-id="{{ block.id }}"
+            data-use-mo="{{ block.settings.use_metaobject }}"
+            data-mo-ok="{{ mo_ok }}"
+            data-slide-image="{% if slide_image != blank %}{{ slide_image | img_url: '300x' }}{% endif %}"
+            data-slide-image-mobile="{% if slide_image_mobile != blank %}{{ slide_image_mobile | img_url: '300x' }}{% endif %}"
+            data-start="{% if mo != blank and mo.start_date %}{{ mo.start_date | date: "%Y-%m-%d %H:%M:%S %z" }}{% endif %}"
+            data-end="{% if mo != blank and mo.end_date %}{{ mo.end_date | date: "%Y-%m-%d %H:%M:%S %z" }}{% endif %}"
+            data-now="{{ 'now' | date: "%Y-%m-%d %H:%M:%S %z" }}"
+          >
+
+  {%- liquid
+    # Default to block images
+    assign slide_image = block.settings.image
+    assign slide_image_mobile = block.settings.image_mobile
+
+    # Check if metaobject is enabled and valid
+    assign mo_ok = false
+    if block.settings.use_metaobject and block.settings.slide_entry != blank
+      assign mo = block.settings.slide_entry
+      if mo != blank
+        # is_active check
+        assign active_raw = mo.is_active
+        assign active_str = active_raw | downcase
+        assign is_active = false
+        if active_raw == true or active_str == 'true' or active_str == '1' or active_str == 'yes'
+          assign is_active = true
+        endif
+
+        if is_active
+          assign now_ts   = 'now' | date: '%s'
+          assign start_ts = mo.start_date | date: '%s'
+          assign end_ts   = mo.end_date   | date: '%s'
+
+          assign after_start = true
+          if start_ts != blank and now_ts < start_ts
+            assign after_start = false
+          endif
+
+          assign before_end = true
+          if end_ts != blank and now_ts > end_ts
+            assign before_end = false
+          endif
+
+          if after_start and before_end
+            assign mo_ok = true
+          endif
+        endif
+
+        # If metaobject is valid, override images
+        if mo_ok
+          if mo.image != blank
+            assign slide_image = mo.image
+          endif
+          if mo.image_mobile != blank
+            assign slide_image_mobile = mo.image_mobile
+          endif
+        endif
+      endif
+    endif
+
+
+  -%}
+
+  {%- liquid
+  ###############################################
+  # Decide if metaobject can be used (date window)
+  ###############################################
+  assign mo = nil
+  assign mo_ok = false
+
+  if block.settings.use_metaobject and block.settings.slide_entry != blank
+    assign mo = block.settings.slide_entry
+    if mo != blank
+      assign now_ts   = 'now' | date: '%s'
+      assign start_ts = mo.start_date | date: '%s'
+      assign end_ts   = mo.end_date   | date: '%s'
+
+      assign after_start = true
+      if start_ts != blank and now_ts < start_ts
+        assign after_start = false
+      endif
+
+      assign before_end = true
+      if end_ts != blank and now_ts > end_ts
+        assign before_end = false
+      endif
+
+      if after_start and before_end
+        assign mo_ok = true
+      endif
+    endif
+  endif
+
+  ###############################################
+  # Choose images with your requested priority:
+  # 1) mo_ok -> metaobject image
+  # 2) window not ok BUT block image missing -> metaobject image
+  # 3) otherwise -> block image
+  ###############################################
+  assign block_img = block.settings.image
+  assign block_img_m = block.settings.image_mobile
+  assign mo_img = nil
+  assign mo_img_m = nil
+  if mo != blank
+    if mo.image != blank
+      assign mo_img = mo.image
+    endif
+    if mo.image_mobile != blank
+      assign mo_img_m = mo.image_mobile
+    endif
+  endif
+
+  assign slide_image = block_img
+  assign slide_image_mobile = block_img_m
+
+  if mo_ok and mo_img != blank
+    assign slide_image = mo_img
+    if mo_img_m != blank
+      assign slide_image_mobile = mo_img_m
+    endif
+  elsif block_img == blank and mo_img != blank
+    # NEW behavior you asked for: if block image not set, still show metaobject image even if window not ok
+    assign slide_image = mo_img
+    if mo_img_m != blank
+      assign slide_image_mobile = mo_img_m
+    endif
+  endif
+
+
+
+  # (Optional) UTM filter
+  assign utm_target = request.params.utm_target
+  assign utm_ok = true
+  if block.settings.utm_based_slide != blank and utm_target != block.settings.utm_based_slide
+    assign utm_ok = false
+  endif
+-%}
+
+{%- if utm_ok -%}
+  <div
+    class="hero__image-wrapper{% unless hero_text %} hero__image-wrapper--no-overlay{% endunless %}"
+    data-block-id="{{ block.id }}"
+    data-use-mo="{{ block.settings.use_metaobject }}"
+    data-mo-ok="{{ mo_ok }}"
+    data-start="{% if mo != blank and mo.start_date %}{{ mo.start_date | date: "%Y-%m-%d %H:%M:%S %z" }}{% endif %}"
+    data-end="{% if mo != blank and mo.end_date %}{{ mo.end_date | date: "%Y-%m-%d %H:%M:%S %z" }}{% endif %}"
+    data-now="{{ 'now' | date: "%Y-%m-%d %H:%M:%S %z" }}"
+  >
+    {%- if slide_image != blank -%}
+      {%- style -%}
+        .hero__image--{{ block.id }} {
+          object-position: {{ block.settings.focal_point }};
+          font-family: "object-fit: cover; object-position: {{ block.settings.focal_point }};";
+        }
+      {%- endstyle -%}
+
+      {%- assign img_url = slide_image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+
+      <img
+        class="hero__image hero__image--{{ block.id }} lazyload{% if has_mobile_image %} small--hide{% endif %}"
+        src="{{ slide_image | img_url: '300x' }}"
+        data-src="{{ img_url }}"
+        data-aspectratio="{{ slide_image.aspect_ratio }}"
+        data-sizes="auto"
+        alt="{{ slide_image.alt | escape }}"
+      >
+
+      {%- if has_mobile_image -%}
+        {%- assign img_url_mobile = slide_image_mobile | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+        <img
+          class="hero__image hero__image--{{ block.id }} lazyload medium-up--hide"
+          src="{{ slide_image_mobile | img_url: '300x' }}"
+          data-src="{{ img_url_mobile }}"
+          data-aspectratio="{{ slide_image_mobile.aspect_ratio }}"
+          data-sizes="auto"
+          alt="{{ slide_image_mobile.alt | escape }}"
+        >
+      {%- endif -%}
+
+      <noscript>
+        <img
+          class="hero__image hero__image--{{ block.id }}"
+          src="{{ slide_image | img_url: '1400x' }}"
+          alt="{{ slide_image.alt | escape }}"
+        >
+      </noscript>
+    {%- else -%}
+      {%- if template == 'password' -%}
+        {%- assign password_image = 'password-page-background.jpg' | asset_url -%}
+        <img class="hero__image lazyload" src="{{ password_image }}">
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+</div>
+
+
+              {%- if section.settings.parallax -%}
+                </div>
+                </div>
+              {%- endif -%}
+
+              {%- if link_slide -%}
+                <a href="{{ block.settings.link }}" class="hero__slide-link">
+              {%- endif -%}
+
+              {%- if hero_text -%}
+                <div class="hero__text-wrap">
+                  <div class="page-width">
+                    <div class="hero__text-content {{ block.settings.text_align }}">
+                      {%- unless block.settings.title == blank -%}
+                        <h2 class="h1 hero__title">
+                          <div class="animation-cropper">
+                            <div class="animation-contents">
+                              {{ block.settings.title | newline_to_br }}
+                            </div>
+                          </div>
+                        </h2>
+                      {%- endunless -%}
+                      {%- if block.settings.subheading or block.settings.link -%}
+                        {%- unless block.settings.subheading == blank -%}
+                          <div class="hero__subtitle">
+                            <div class="animation-cropper">
+                              <div class="animation-contents">
+                                {{ block.settings.subheading | escape }}
+                              </div>
+                            </div>
+                          </div>
+                        {%- endunless -%}
+                        {%- if block.settings.link_text != blank -%}
+                          <div class="hero__link">
+                            <div class="animation-cropper">
+                              <div class="animation-contents">
+                                <a href="{{ block.settings.link }}" class="btn btn--inverse">
+                                  {{ block.settings.link_text }}
+                                </a>
+                              </div>
+                            </div>
+                          </div>
+                        {%- endif -%}
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+
+              {%- if link_slide -%}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+
+  {%- if section.blocks.size == 0 -%}
+    <div class="placeholder-noblocks">
+      {{ 'home_page.onboarding.no_content' | t }}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.slideshow.name",
+  "class": "index-section--hero",
+  "max_blocks": 10,
+  "settings": [
+    {
+      "type": "select",
+      "id": "section_height",
+      "label": "t:sections.slideshow.settings.section_height.label",
+      "default": "650px",
+      "options": [
+        {
+          "label": "t:sections.slideshow.settings.section_height.options.natural.label",
+          "value": "natural"
+        },
+        {
+          "label": "t:sections.slideshow.settings.section_height.options.450px.label",
+          "value": "450px"
+        },
+        {
+          "label": "t:sections.slideshow.settings.section_height.options.550px.label",
+          "value": "550px"
+        },
+        {
+          "label": "t:sections.slideshow.settings.section_height.options.650px.label",
+          "value": "650px"
+        },
+        {
+          "label": "t:sections.slideshow.settings.section_height.options.750px.label",
+          "value": "750px"
+        },
+        {
+          "label": "t:sections.slideshow.settings.section_height.options.100vh.label",
+          "value": "100vh"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_height",
+      "label": "t:sections.slideshow.settings.mobile_height.label",
+      "default": "auto",
+      "options": [
+        {
+          "label": "t:sections.slideshow.settings.mobile_height.options.auto.label",
+          "value": "auto"
+        },
+        {
+          "label": "t:sections.slideshow.settings.mobile_height.options.250px.label",
+          "value": "250px"
+        },
+        {
+          "label": "t:sections.slideshow.settings.mobile_height.options.300px.label",
+          "value": "300px"
+        },
+        {
+          "label": "t:sections.slideshow.settings.mobile_height.options.400px.label",
+          "value": "400px"
+        },
+        {
+          "label": "t:sections.slideshow.settings.mobile_height.options.500px.label",
+          "value": "500px"
+        },
+        {
+          "label": "t:sections.slideshow.settings.mobile_height.options.100vh.label",
+          "value": "100vh"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "parallax",
+      "label": "t:sections.slideshow.settings.parallax.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.slideshow.settings.style.label",
+      "default": "arrows",
+      "options": [
+        {
+          "value": "minimal",
+          "label": "t:sections.slideshow.settings.style.options.minimal.label"
+        },
+        {
+          "value": "arrows",
+          "label": "t:sections.slideshow.settings.style.options.arrows.label"
+        },
+        {
+          "value": "dots",
+          "label": "t:sections.slideshow.settings.style.options.dots.label"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:sections.slideshow.settings.autoplay.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "t:sections.slideshow.settings.autoplay_speed.label",
+      "default": 7,
+      "min": 5,
+      "max": 10,
+      "step": 1,
+      "unit": "s"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "t:sections.slideshow.blocks.slide.name",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "use_metaobject",
+          "label": "Use metaobject (timed)",
+          "default": false
+        },
+        {
+          "type": "metaobject",
+          "id": "slide_entry",
+          "label": "Slide metaobject entry",
+          "metaobject_type": "slide_show"
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "t:sections.slideshow.blocks.slide.settings.title.label",
+          "default": "Two line\nslide title."
+        },
+        {
+          "type": "range",
+          "id": "title_size",
+          "label": "t:sections.slideshow.blocks.slide.settings.title_size.label",
+          "default": 80,
+          "min": 40,
+          "max": 100,
+          "unit": "px"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "t:sections.slideshow.blocks.slide.settings.subheading.label",
+          "default": "And an optional subheading"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.slideshow.blocks.slide.settings.link.label"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "t:sections.slideshow.blocks.slide.settings.link_text.label",
+          "default": "Optional button"
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "t:sections.slideshow.blocks.slide.settings.text_align.label",
+          "default": "vertical-bottom horizontal-left",
+          "options": [
+            {
+              "value": "vertical-center horizontal-left",
+              "label": "t:sections.slideshow.blocks.slide.settings.text_align.options.vertical-center_horizontal-left.label"
+            },
+            {
+              "value": "vertical-center horizontal-center",
+              "label": "t:sections.slideshow.blocks.slide.settings.text_align.options.vertical-center_horizontal-center.label"
+            },
+            {
+              "value": "vertical-center horizontal-right",
+              "label": "t:sections.slideshow.blocks.slide.settings.text_align.options.vertical-center_horizontal-right.label"
+            },
+            {
+              "value": "vertical-bottom horizontal-left",
+              "label": "t:sections.slideshow.blocks.slide.settings.text_align.options.vertical-bottom_horizontal-left.label"
+            },
+            {
+              "value": "vertical-bottom horizontal-center",
+              "label": "t:sections.slideshow.blocks.slide.settings.text_align.options.vertical-bottom_horizontal-center.label"
+            },
+            {
+              "value": "vertical-bottom horizontal-right",
+              "label": "t:sections.slideshow.blocks.slide.settings.text_align.options.vertical-bottom_horizontal-right.label"
+            }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.slideshow.blocks.slide.settings.image.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "t:sections.slideshow.blocks.slide.settings.image_mobile.label"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "t:sections.slideshow.blocks.slide.settings.overlay_opacity.label",
+          "info": "t:sections.slideshow.blocks.slide.settings.overlay_opacity.info",
+          "default": 0,
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "%"
+        },
+        {
+          "type": "text",
+          "id": "utm_based_slide",
+          "label": "t:sections.slideshow.blocks.slide.settings.utm_based_slide.label",
+          "info": "t:sections.slideshow.blocks.slide.settings.utm_based_slide.info"
+        },
+        {
+          "type": "select",
+          "id": "focal_point",
+          "label": "t:sections.slideshow.blocks.slide.settings.focal_point.label",
+          "info": "t:sections.slideshow.blocks.slide.settings.focal_point.info",
+          "default": "center center",
+          "options": [
+            {
+              "value": "20% 0",
+              "label": "t:sections.slideshow.blocks.slide.settings.focal_point.options.20_0.label"
+            },
+            {
+              "value": "top center",
+              "label": "t:sections.slideshow.blocks.slide.settings.focal_point.options.top_center.label"
+            },
+            {
+              "value": "80% 0",
+              "label": "t:sections.slideshow.blocks.slide.settings.focal_point.options.80_0.label"
+            },
+            {
+              "value": "20% 50%",
+              "label": "t:sections.slideshow.blocks.slide.settings.focal_point.options.20_50.label"
+            },
+            {
+              "value": "center center",
+              "label": "t:sections.slideshow.blocks.slide.settings.focal_point.options.center_center.label"
+            },
+            {
+              "value": "80% 50%",
+              "label": "t:sections.slideshow.blocks.slide.settings.focal_point.options.80_50.label"
+            },
+            {
+              "value": "20% 100%",
+              "label": "t:sections.slideshow.blocks.slide.settings.focal_point.options.20_100.label"
+            },
+            {
+              "value": "bottom center",
+              "label": "t:sections.slideshow.blocks.slide.settings.focal_point.options.bottom_center.label"
+            },
+            {
+              "value": "80% 100%",
+              "label": "t:sections.slideshow.blocks.slide.settings.focal_point.options.80_100.label"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.slideshow.presets.hero_optional_slideshow.name",
+      "settings": {
+        "autoplay": true,
+        "autoplay_speed": 5
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "settings": {
+            "title": "Endless\npossibilities.",
+            "subheading": "Bring your brand to life"
+          }
+        },
+        {
+          "type": "image",
+          "settings": {
+            "title": "Two line\nslide titles.",
+            "subheading": "And big, beautiful imagery"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

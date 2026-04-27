@@ -1,0 +1,102 @@
+<style>
+  .big-deal{
+    margin: 50px auto;
+  }
+.big-deal .big-deal-code {
+    text-align: center;
+    max-width: 828px;
+}
+.big-deal .big-deal-title {
+    text-align: center;
+    margin: 0 0 50px;
+}
+@media screen and (min-width: 768px){
+    .big-deal-code .mobile-image{
+        display: none;
+    }
+}
+@media screen and (max-width: 767px){
+  .big-deal .big-deal-title {
+    margin: 25px auto;
+}
+  .big-deal{
+    margin: 25px auto;
+  }
+    section.big-deal .container {
+        padding: 0 20px;
+    }
+    .big-deal-code .desktop-image{
+        display: none;
+    }
+}
+</style>
+
+<section class="big-deal">
+    <div class="container">
+        <div class="big-deal-title">
+            <img src="{{ section.settings.big_deal_title | img_url: 'master' }}">
+        </div>
+        <div class="big-deal-code swiper">
+          <div class="swiper-wrapper">
+            {% for block in section.blocks %}
+                <div class="image swiper-slide">
+                    <div class="coupon-image">
+                        <img src="{{ block.settings.coupon_image | img_url: 'master' }}" alt="{{ block.settings.coupon_image.alt }}">
+                    </div>
+                </div>
+            {% endfor %}
+          </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    var swiper = new Swiper(".big-deal-code", {
+      slidesPerView: 1,
+      spaceBetween: 0,
+      freeMode: true,
+      loop: true,
+      autoplay: {
+        delay: 2500,
+        disableOnInteraction: false,
+      },
+      breakpoints: {
+        767: {
+          slidesPerView: 2,
+          spaceBetween: 0,
+        }
+      }
+    });
+</script>
+
+{% schema %}
+{
+    "name": "Big Deal",
+    "settings": [
+        {
+            "id" : "big_deal_title",
+            "type" : "image_picker",
+            "label" : "Big Deal Title"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "image",
+            "name": "Deal",
+            "settings": [
+                {
+                    "id" : "coupon_image",
+                    "type" : "image_picker",
+                    "label" : "Coupon Image"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Big Deal",
+            "category": "Image"
+        }
+    ]
+}
+{% endschema %}

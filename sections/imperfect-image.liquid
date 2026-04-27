@@ -1,0 +1,97 @@
+<style>
+  .desktop-image {
+    width: 100%;
+    object-fit: cover;
+    height: {{ section.settings.desktop_height }};
+  }
+
+  .mobile-image {
+    width: 100%;
+    object-fit: cover;
+    height: {{ section.settings.mobile_height }};
+  }
+
+  @media (max-width: 767px) {
+    .desktop-image {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .mobile-image {
+      display: none;
+    }
+  }
+</style>
+<div class="page-width index-section">
+  {% if section.settings.desktop_image %}
+    <img src="{{ section.settings.desktop_image | img_url: 'master' }}"
+         class="desktop-image"
+         alt="Desktop Image">
+  {% endif %}
+
+  {% if section.settings.mobile_image %}
+    <img src="{{ section.settings.mobile_image | img_url: 'master' }}"
+         class="mobile-image"
+         alt="Mobile Image">
+  {% endif %}
+</div>
+{%- if section.settings.divider -%}
+  <hr class="footer_hr">
+{%- endif -%}
+{% schema %}
+{
+  "name": "Imperfect Image Section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "select",
+      "id": "desktop_height",
+      "label": "Image Height (Desktop)",
+      "options": [
+        { "value": "450px", "label": "450px" },
+        { "value": "550px", "label": "550px" },
+        { "value": "650px", "label": "650px" },
+        { "value": "750px", "label": "750px" },
+        { "value": "100vh", "label": "100vh" },
+        { "value": "auto", "label": "Natural" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "mobile_height",
+      "label": "Image Height (Mobile)",
+      "options": [
+        { "value": "450px", "label": "450px" },
+        { "value": "550px", "label": "550px" },
+        { "value": "650px", "label": "650px" },
+        { "value": "750px", "label": "750px" },
+        { "value": "100vh", "label": "100vh" },
+        { "value": "auto", "label": "Natural" }
+      ],
+      "default": "auto"
+    },
+    {
+        "type": "checkbox",
+        "id": "divider",
+        "label": "Divider",
+        "default": false
+      },
+  ],
+  "presets": [
+    {
+      "name": "Imperfect Image Section"
+    }
+  ]
+}
+{% endschema %}

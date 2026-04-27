@@ -1,0 +1,143 @@
+
+<style>
+  .landing-pre-book-section {
+    margin: 50px auto;
+    padding: 0;
+  }
+
+  .landing-pre-book-section .col-6:last-child {
+    flex: 0 0 47%;
+    max-width: 47%;
+    padding-left: 30px;
+  }
+
+  .landing-pre-book-section .col-6:first-child {
+    flex: 0 0 53%;
+    max-width: 53%;
+    padding-left: 0px;
+  }
+
+
+
+  .landing-pre-book-section .col-6 p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    letter-spacing: 0.4px;
+    max-width: 510px;
+  }
+
+  .landing-pre-book-section .image-wrapper {
+    position: relative;
+    padding-bottom: 100%;
+    width: 100%;
+    height: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    margin-top: -63%;
+  }
+
+  .landing-pre-book-section .image-wrapper .image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+
+  @media only screen and (max-width: 2000px) {
+    .landing-pre-book-section .image-wrapper {
+      margin-top: -40%;
+      /* padding-bottom: 100%; */
+    }
+  }
+  @media only screen and (max-width: 1024px) {
+    .landing-pre-book-section .image-wrapper {
+      margin-top: 0;
+    }
+  }
+  @media only screen and (max-width: 767px) {
+    .landing-pre-book-section {
+      padding: 0;
+      margin: 25px auto;
+    }
+    .landing-pre-book-section .col-6:last-child,
+    .landing-pre-book-section .col-6:first-child {
+      flex: 0 0 100%;
+      max-width: 100%;
+      padding-left: 0;
+    }
+    .landing-pre-book-section .image-wrapper {
+      margin-top: 0%;
+    }
+  }
+</style>
+
+
+
+<section class="landing-pre-book-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-6">
+        <h2 class="section-heading border-bottom-left">{{ section.settings.pre_hero_text }}</h2>
+        <div class="pre-sub-text">{{ section.settings.pre_sub_text }}</div>
+        <a href="{{ section.settings.feedback_form }}" title="Sylvi Prototype Watch Feedback Form"><button class="btn">Prototype Feedback Form</button></a>
+      </div>
+      {% if section.settings.image_with_text_image != blank %}
+        <div class="col-6">
+          <div class="image-wrapper">
+            <img class="image" src="{{ section.settings.image_with_text_image | img_url: 'original' }}" alt="{{ section.settings.image_with_text_image.alt }}" />
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{%- if section.settings.divider -%}<hr class="footer_hr">{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Prototype Pre Book",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "image_with_text_image",
+        "label": "Image"
+      },
+      {
+        "type": "text",
+        "id": "pre_hero_text",
+        "label": "Pre Book Title Text"
+      },
+      {
+        "type": "richtext",
+        "id": "pre_sub_text",
+        "label": "Pre Book Sub Text"
+      },
+      {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Divider",
+      "default": false
+      },
+      {
+      "type": "url",
+      "id": "feedback_form",
+      "label": "Feedback Form"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Prototype Pre Book"
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

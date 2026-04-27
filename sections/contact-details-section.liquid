@@ -1,0 +1,121 @@
+<style>
+section.contact-details-section {
+    padding: 50px 0;
+}
+.contact-details-section .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+.contact-details-section .contact-services-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    justify-content: center;
+}
+.contact-details-section .contact-services-list .services-box {
+    padding: 30px 20px 30px;
+    border-radius: 30px;
+    box-shadow: 3px 7px 20px #00000029;
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: calc(50% - 25px);
+}
+.contact-details-section .contact-services-list .services-box .icon {
+    min-width: 75px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.contact-details-section .contact-services-list .services-box .content {
+    width: calc(100% - 100px);
+    margin-left: 20px;
+}
+.contact-details-section .contact-services-list .services-box p {
+    margin: 0;
+}
+.contact-details-section .contact-services-list .services-box a.box-link {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+@media screen and (max-width: 767px){
+    .contact-banner-section{
+        padding: 100px 0;
+    }
+    .contact-details-section .contact-services-list{
+        gap: 30px;
+    }
+    .contact-details-section .contact-services-list .services-box{
+        width: 100%;
+    }
+    .contact-banner-section .section-content h2{
+        font-size: 40px;
+        line-height: 50px;
+    }
+}
+</style>
+
+<section class="contact-details-section">
+    <div class="container">
+        <div class="contact-services-list">
+            {% for block in section.blocks %}
+                <div class="services-box" style="background-color: {{ block.settings.box_background_color }};">
+                    <a href="{{ block.settings.box_link }}" class="box-link"></a>
+                    <div class="icon">
+                        <img src="{{ block.settings.icon | img_url: 'master' }}" alt="{{ block.settings.icon.alt }}">
+                    </div>
+                    <div class="content">
+                        <h2>{{ block.settings.title }}</h2>
+                        {{ block.settings.details }}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "Contact Details Section",
+    "settings": [],
+    "blocks": [
+        {
+            "name": "Text",
+            "type" : "text",
+            "settings": [
+                {
+                    "id" : "icon",
+                    "type" : "image_picker",
+                    "label" : "Icon"
+                },
+                {
+                    "id" : "title",
+                    "type" : "text",
+                    "label" : "Title"
+                },
+                {
+                    "id" : "details",
+                    "type" : "richtext",
+                    "label" : "Details"
+                },
+                {
+                    "id" : "box_link",
+                    "type" : "url",
+                    "label" : " Box Link"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Contact Details Section",
+            "category": "Text"
+        }
+    ]
+}
+{% endschema %}

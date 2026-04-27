@@ -1,0 +1,248 @@
+<style>
+  body .hover-button{
+      /* top: 69.2%; */
+  }
+  @media screen and (max-width:1300px){
+      body .hover-button{
+          /* top: 65.2%; */
+      }
+      body .hover-button button.btn.add-to-cart.add-to-cart--secondary, body .hover-button a.btn {
+          font-size:14px !important;
+      }
+  }
+  @media screen and (max-width:1100px){
+      body .hover-button{
+          /* top: 62.2%; */
+      }
+  }
+  @media screen and (max-width:991px){
+      body .hover-button{
+          /* top: 47%; */
+      }
+      body .hover-button button.btn.add-to-cart.add-to-cart--secondary, body .hover-button a.btn {
+          font-size:10px !important;
+      }
+  }
+  @media screen and (max-width:589px){
+      body .hover-button{
+          /* top: 65%; */
+      }
+      body .hover-button button.btn.add-to-cart.add-to-cart--secondary, body .hover-button a.btn {
+          font-size:14px !important;
+      }
+  }
+</style>
+
+{%- liquid
+  assign per_row = section.settings.per_row
+  assign product_limit = per_row | times: section.settings.rows
+  assign collection = collections[section.settings.home_featured_products]
+
+  assign grid_item_width = 'small--one-half medium-up--one-third'
+
+  case per_row
+    when 1
+      assign grid_item_width = ''
+    when 2
+      assign grid_item_width = 'medium-up--one-half'
+    when 3
+      assign grid_item_width = 'small--one-half medium-up--one-third'
+    when 4
+      assign grid_item_width = 'small--one-half medium-up--one-quarter'
+    when 5
+      assign grid_item_width = 'small--one-half medium-up--one-fifth'
+  endcase
+-%}
+
+{%- if section.settings.divider -%}<div class="section--divider">{%- endif -%}
+
+<div
+  id="CollectionSection-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="featured-collection"
+  class="landing-featured-collection"
+>
+  {%- if section.settings.title != blank -%}
+    <div class="container">
+      <div class="section-header">
+        {% if section.settings.view_all and section.settings.rows == 1 %}
+          <a href="{{ collections[section.settings.home_featured_products].url }}">
+            <h2 class="section-header__title section-heading">
+              {{ section.settings.title }}
+            </h2>
+          </a>
+        {% else %}
+          <h2 class="section-header__title section-heading">
+            {{ section.settings.title }}
+          </h2>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="container page-width--flush-small">
+    <div class="grid-overflow-wrapper">
+      <div class="grid grid--uniform" data-aos="overflow__animation">
+        {% if section.settings.home_featured_products == blank
+          or collections[section.settings.home_featured_products].empty?
+          or collections[section.settings.home_featured_products].products_count == 0
+        %}
+          <div class="grid__item">
+            <div class="grid grid--uniform">
+              {%- for i in (1..product_limit) -%}
+                <div class="grid__item grid-product {{ grid_item_width }}" data-aos="row-of-{{ per_row }}">
+                  <div class="grid-product__content">
+                    <a href="{{ product.url | within: collection }}" class="grid-product__link">
+                      <div class="grid-product__image-mask">
+                        {% capture current %}{% cycle 1, 2, 3, 4, 5, 6 %}{% endcapture %}
+                        <div class="image-wrap">
+                          {{ 'product-' | append: current | placeholder_svg_tag: 'placeholder-svg' }}
+                        </div>
+                      </div>
+                      <div class="grid-product__meta">
+                        <div class="grid-product__title">{{ 'home_page.onboarding.product_title' | t }}</div>
+                        <div class="grid-product__price">$29</div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+
+        {% else %}
+          {%- for product in collections[section.settings.home_featured_products].products limit: product_limit -%}
+            {% if product.handle == 'timecrate-travel-watch-box-free' %}
+            {% else %}
+              {%- render 'product-grid-item',
+                product: product,
+                section_id: section.id,
+                collection: collection,
+                grid_item_width: grid_item_width,
+                per_row: per_row
+              -%}
+            {% endif %}
+          {%- endfor -%}
+
+          {% if section.settings.view_all %}
+            {% if section.settings.rows > 1 %}
+              <div class="grid__item small--hide text-center">
+                <a href="{{ collections[section.settings.home_featured_products].url }}" class="btn">
+                  {{- 'collections.general.all_of_collection' | t -}}
+                </a>
+              </div>
+            {% endif %}
+
+            <div class="grid__item grid__item--view-all text-center {{ grid_item_width }} medium-up--hide">
+              <a href="{{ collections[section.settings.home_featured_products].url }}" class="grid-product__see-all">
+                {{ 'collections.general.view_all_products_html' | t: count: collection.products_count }}
+              </a>
+            </div>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  $(document).ready(function(){
+
+    $(document).on("click",".grid-product__content button[name='add-to-cart']",function(){
+      let variant_id = parseInt($(this).attr("variant-id"));
+       $.ajax({
+        url: "/cart/add.json",
+        method: 'POST',
+        data: {
+          quantity : 1,
+          id: variant_id
+        },
+        success: function(cart){
+          document.dispatchEvent(new CustomEvent('cart:build'));
+          $.ajax({
+              url: "/cart.json",
+              method: 'GET',
+              success: function(cart){
+                var cartPrice = cart.total_price / 100;
+                var percentage = cartPrice *100 / 2000;
+                var minus_price = 2000 - cartPrice ;
+                var width;
+                if(cartPrice < 2000){
+                  width = percentage+"%";
+                  $("#CartDrawerForm .minus-price").text("You are away Rs."+minus_price+" form free shipping!");
+                  $("#CartDrawerForm .progress-bar .drawer-blue").removeClass("active");
+                }else{
+                   width = '100%';
+                  $("#CartDrawerForm .minus-price").text("Congratulations you have free shipping");
+                  $("#CartDrawerForm .progress-bar .drawer-blue").addClass("active");
+                };
+                $("#CartDrawerForm .progress-bar .drawer-blue").css({width :width});
+                document.dispatchEvent(new CustomEvent('cart:open'))
+
+                let cucEvent = new Event('customEventCardCart');
+                document.dispatchEvent(cucEvent);
+
+              }
+            });
+        }
+      });
+    })
+  });
+</script>
+
+{%- if section.settings.divider -%}</div>{%- endif -%}
+
+{% schema %}
+{
+    "name": "Prototype Collection",
+    "class": "index-section",
+    "settings": [
+        {
+            "type": "text",
+            "id": "title",
+            "label": "t:sections.featured-collection.settings.title.label",
+            "default": "Featured collection"
+        },
+        {
+            "type": "collection",
+            "id": "home_featured_products",
+            "label": "t:sections.featured-collection.settings.home_featured_products.label"
+        },
+        {
+            "type": "range",
+            "id": "per_row",
+            "label": "t:sections.featured-collection.settings.per_row.label",
+            "default": 4,
+            "min": 1,
+            "max": 5,
+            "step": 1
+        },
+        {
+            "type": "range",
+            "id": "rows",
+            "label": "t:sections.featured-collection.settings.rows.label",
+            "default": 1,
+            "min": 1,
+            "max": 5,
+            "step": 1
+        },
+        {
+            "type": "checkbox",
+            "id": "view_all",
+            "label": "t:sections.featured-collection.settings.view_all.label",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "divider",
+            "label": "t:sections.featured-collection.settings.divider.label",
+            "default": false
+        }
+    ],
+    "presets": [
+        {
+            "name": "Prototype Collection"
+        }
+    ]
+}
+{% endschema %}

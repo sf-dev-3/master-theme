@@ -1,0 +1,372 @@
+<style>
+  .prdct-video-section {
+      padding: 50px 0;
+  }
+  .prdct-video-section .container {
+      max-width: 1400px !important;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 20px !important;
+  }
+  .slide-video video {
+      display: block;
+      height: 100%;
+      width: 100%;
+  }
+  .slide-video{
+    margin: 5px;
+  }
+  .view-section {
+      position: absolute;
+      top: 6px;
+      left: 21px;
+  }
+    .prdct-video-section h2{
+         font-size: calc(var(--typeHeaderSize)*0.9);
+      font-family: var(--typeHeaderPrimary),var(--typeHeaderFallback);
+      font-weight: var(--typeHeaderWeight);
+      letter-spacing: var(--typeHeaderSpacing);
+      line-height: var(--typeHeaderLineHeight);
+    }
+  .view-section .view-text {
+      width: fit-content;
+      padding: 3px 6px;
+      background-color: rgba(0, 0, 0, 0.6);
+      color: white;
+      border-radius: 5px;
+      border-width: 0px;
+      border-color: white;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+  }
+  .view-section .view-text svg.view-icon {
+      width: 20px;
+      height: 20px;
+          fill: #fff;
+  }
+  .view-section .view-text span {
+      font-size: 20px;
+  }
+  .prdct-video {
+      position: relative;
+  }
+  .prdct-video .product-section {
+      position: absolute;
+      bottom: 10px;
+      margin: 0 10px;
+  }
+  .product a{
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 0 5px;
+  }
+  .prdct_img{
+      width: 30%;
+  }
+  .prdct_img img{
+      width: 100%;
+      box-shadow: rgb(176, 176, 176) 0px 0px 5px 2px;
+      border-radius: 5px;
+      background-color: rgb(220, 220, 220);
+  }
+  .product .pr_reel_heading {
+      width: 70%;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0;
+      line-height: normal;
+      vertical-align: top;
+  }
+  .product .pr_reel_heading span{
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #fff;
+      text-align: left;
+      font-size: calc(var(--typeHeaderSize)*0.5);
+  }
+  video::-webkit-media-controls {
+    display: none !important;
+  }
+  video::-webkit-media-controls-enclosure {
+    display: none !important;
+  }
+  video::-webkit-media-controls-panel {
+    display: none !important;
+  }
+  .prdct-video-section .swiper-button-next,
+  .prdct-video-section .swiper-button-prev{
+      display: block;
+      line-height: 1;
+      font-size: 0;
+      letter-spacing: 0;
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 8px;
+      width: 35px;
+      height: 35px;
+      transform: translateY(-50%);
+      z-index: 1;
+      outline: none;
+      background: #fff;
+      transition: all ease .3s;
+      border: 1px solid #ccc;
+      border-radius: 50%;
+      display: flex;
+  }
+  .prdct-video-section .swiper-button-next{
+      right: 0 !important;
+  }
+  .prdct-video-section .swiper-button-prev{
+      transform: translateY(-50%) rotate(180deg);
+  }
+  .prdct-video-section .swiper-wrapper {
+      cursor: pointer;
+  }
+
+  .swiper-wrapper .swiper-slide{
+      padding: 0 15px !important;
+  }
+  .prdct-video-section .slick-arrow{
+      display: block;
+      line-height: 1;
+      font-size: 0;
+      letter-spacing: 0;
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 8px;
+      width: 35px;
+      height: 35px;
+      transform: translateY(-50%);
+      z-index: 1;
+      outline: none;
+      background: #fff;
+      transition: all ease .3s;
+      border: 1px solid #ccc;
+      border-radius: 50%;
+  }
+  .prdct-video-section .slick-arrow.slick-next{
+      right: 0 !important;
+  }
+  .prdct-video-section .slick-arrow.slick-prev{
+      transform: translateY(-50%) rotate(180deg);
+  }
+  .prdct-video-section .swiper-wrapper {
+      cursor: pointer;
+  }
+  .prdct-video-slider .prdct-video {
+      padding: 0 !important;
+  }
+  /* @media screen and (max-width: 575px){
+      .prdct-video {
+          margin: 0 10px;
+      }
+  } */
+</style>
+
+<div class="prdct-video-section">
+  {% if section.settings.heading_link != blank and section.settings.heading != blank %}
+    <a href="{{ section.settings.heading_link }}" title="{{ section.settings.heading }}">
+      <h2 style="text-align:center">{{ section.settings.heading }}</h2>
+    </a>
+  {% else %}
+    <h2 style="text-align:center">{{ section.settings.heading }}</h2>
+  {% endif %}
+  <div class="container">
+    <div class="swiper mySwiper product">
+      <div class="prdct-video-slider swiper-wrapper">
+        {% for block in section.blocks %}
+            <div class="prdct-video swiper-slide">
+              {% if block.settings.product_slider != blank %}<a href="{{ all_products[block.settings.product_slider].url }}" title="all_products[block.settings.product_slider].title">{% endif %}
+                <div class="slide-video">
+                  <!--
+                    <video src="{{ block.settings.video_url }}" autoplay autobuffer autoloop loop controls poster="/images/video.png"></video>
+                  -->
+                  <video autoplay autobuffer autoloop loop playsinline muted>
+                    <source src="{{ block.settings.video_url }}" type="video/mp4">
+                  </video>
+                  <!--
+                    <video class="whatmore-video-player" width="100%" height="100%" preload="auto" loop="" playsinline="" src="{{ block.settings.video_url }}" style="background-color: white;"></video>
+                  -->
+                </div>
+                {% if block.settings.view_text != blank %}
+                <div class="view-section">
+                  <div class="view-text">
+                    <svg
+                      class="view-icon"
+                      focusable="false"
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      data-testid="VisibilityIcon"
+                    >
+                      <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path>
+                    </svg>
+                    <span>{{ block.settings.view_text }}</span>
+                  </div>
+                </div>
+                {% endif %}
+                 {% if block.settings.product_slider != blank %}<div class="product-section">
+                  <div class="product">
+                    <a href="{{ all_products[block.settings.product_slider].url }}" title="">
+                      <div class="prdct_img">
+                        <img
+                          src="{{ all_products[block.settings.product_slider].featured_image | img_url: "large" }}"
+                          alt="{{ all_products[block.settings.product_slider].title }}"
+                        >
+                      </div>
+                      <h3 class="pr_reel_heading">
+                        <span>{{ all_products[block.settings.product_slider].title }}</span>
+                      </h3>
+                    </a>
+                  </div>
+                  {% if block.settings.product_slider_1 != blank %}
+                    <div class="product">
+                      <a href="{{ all_products[block.settings.product_slider_1].url }}" title="">
+                        <div class="prdct_img">
+                          <img
+                            src="{{ all_products[block.settings.product_slider_1].featured_image | img_url: "large" }}"
+                            alt="{{ all_products[block.settings.product_slider].title }}"
+                          >
+                        </div>
+                        <h3 class="pr_reel_heading">
+                          <span>{{ all_products[block.settings.product_slider_1].title }}</span>
+                        </h3>
+                      </a>
+                    </div>
+                  {% endif %}
+                </div>
+             </a>{% endif %}
+            </div>
+        {% endfor %}
+      </div>
+      {% if section.settings.show_navigation_buttons %}
+        <button type="button" class="swiper-button-next">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M 7.75 1.34375 L 6.25 2.65625 L 14.65625 12 L 6.25 21.34375 L 7.75 22.65625 L 16.75 12.65625 L 17.34375 12 L 16.75 11.34375 Z"></path>
+          </svg>
+        </button>
+        <button type="button" class="swiper-button-prev">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M 7.75 1.34375 L 6.25 2.65625 L 14.65625 12 L 6.25 21.34375 L 7.75 22.65625 L 16.75 12.65625 L 17.34375 12 L 16.75 11.34375 Z"></path>
+          </svg>
+        </button>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper(".mySwiper", {
+    slidesPerView: 2,
+    spaceBetween: 0,
+    freeMode: true,
+    loop: true,
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    breakpoints: {
+      500: {
+        slidesPerView: 3,
+        spaceBetween: 0,
+      },
+      768: {
+        slidesPerView: 4,
+        spaceBetween: 0,
+      },
+    },
+  });
+
+  //changes product after every three seconds code start.
+    $(document).ready(function() {
+      $('.prdct-video').each(function() {
+        const productSection = $(this).find('.product-section');
+        const products = productSection.find('.product');
+        let currentIndex = 0; // Current active product index
+
+        const showNextProduct = () => {
+          $(products[currentIndex]).hide();
+          currentIndex = (currentIndex + 1) % products.length;
+          $(products[currentIndex]).fadeIn(1000);
+        };
+
+        // Initial display setup
+        products.each(function(index) {
+          if (index !== 0) {
+            $(this).hide();
+          }
+        });
+
+        setInterval(showNextProduct, 5000);
+      });
+    })
+</script>
+
+{% schema %}
+{
+  "name": "Product Slider",
+  "settings" : [
+    {
+    "type": "text",
+    "id": "heading",
+    "label": "Heading"
+  },
+    {
+    "type": "url",
+    "id": "heading_link",
+    "label": "Heading Link"
+  },
+    {
+      "type": "checkbox",
+      "id": "show_navigation_buttons",
+      "label": "Show Navigation Buttons",
+      "default": true
+    }
+  ],
+  "blocks": [
+      {
+          "type": "product",
+          "name": "Product",
+          "settings":[
+              {
+                  "type": "text",
+                  "id": "view_text",
+                  "label": "Number Of Views",
+                  "default": "1k"
+              },
+              {
+                  "type": "url",
+                  "id": "video_url",
+                  "label": "Video"
+              },
+              {
+                  "type": "product",
+                  "id": "product_slider",
+                  "label": "Product"
+              },
+              {
+                  "type": "product",
+                  "id": "product_slider_1",
+                  "label": "Product"
+              }
+          ]
+      }
+  ],
+  "presets": [
+      {
+          "name": "Product Slider",
+          "category": "Image"
+      }
+  ]
+}
+{% endschema %}

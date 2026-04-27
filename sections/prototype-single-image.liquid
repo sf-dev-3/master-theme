@@ -1,0 +1,37 @@
+<style>
+    section.prototype-single-image .container {
+        max-width: 100%;
+        padding: 0;
+    }
+    .prototype-single-image img{
+        vertical-align: top;
+    }
+</style>
+
+<section class="prototype-single-image">
+    <div class="container">
+        <div class="row">
+            <div class="image-wrapper">
+                <img src="{{ section.settings.pt_single_img | img_url: 'master' }}" alt="{{ section.settings.pt_single_img.alt }}">
+            </div>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Prototype Single Image",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "pt_single_img",
+        "label": "Prototype Image"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Prototype Single Image"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,54 @@
+{% comment %}
+  MLW Product Card Snippet
+  Required:
+  - p (product object)
+  - index (ranking number)
+{% endcomment %}
+
+{% if p != blank %}
+
+  {% assign default_hover_image = p.images[1] %}
+
+  <a href="{{ p.url }}" class="mlw-card">
+
+    <!-- IMAGE -->
+    <div class="mlw-image">
+
+      <!-- MAIN IMAGE -->
+      <img
+        class="mlw-img main-img lazyload"
+        src="{{ p.featured_image | image_url: width: 900 }}"
+        alt="{{ p.title }}"
+        {% comment %} loading="lazy" {% endcomment %}
+    >
+
+      <!-- HOVER IMAGE -->
+      {% if default_hover_image != blank %}
+        <img
+          class="mlw-img hover-img lazyload"
+          src="{{ default_hover_image | image_url: width: 900 }}"
+          alt="{{ p.title }} hover"
+          {% comment %} loading="lazy" {% endcomment %}
+        >
+      {% endif %}
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="mlw-content">
+      <h3 class="mlw-title">{{ p.title }}</h3>
+
+      <div class="mlw-price">
+        {% if p.compare_at_price > p.price %}
+          <span class="mlw-old">{{ p.compare_at_price | money }}</span>
+        {% endif %}
+        <span class="mlw-new">{{ p.price | money }}</span>
+      </div>
+    </div>
+
+    <!-- RANK NUMBER -->
+    <span class="mlw-rank">{{ index }}</span>
+
+  </a>
+
+{% endif %}

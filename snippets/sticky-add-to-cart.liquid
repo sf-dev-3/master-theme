@@ -1,0 +1,35 @@
+{{ 'sticky-add-to-cart.css' | asset_url | stylesheet_tag }}
+<div id="stickyAddToCart">
+  <div id="stickyAddToCartWrapper" class="page-width">
+    <div id="stickyProductImage">
+      <img src="{{ product.featured_image | product_img_url: 'large' }}" alt="{{ product.title | escape }}" />
+    </div>
+    <div id="stickyProductInfo">
+      <span id="stickyProductName">{{ product.title }}</span>
+      <div class="stickyProductPriceInfo">
+        {%- if current_variant.compare_at_price > current_variant.price -%}
+          <s class="money-compare-price">{{ current_variant.compare_at_price | money }}</s>
+        {%- endif -%}
+        {% if product.price_varies %}
+          <span id="stickyProductPrice">{{ current_variant.price | money }}</span>
+        {% else %}
+          <span id="stickyProductPrice">{{ product.price | money }}</span>
+        {% endif %}
+      </div>
+    </div>
+    <div id="stickyQuantitySelector">
+      <input type="hidden" id="stickyQuantityInput" value="1">
+      <input type="hidden" id="stickyMainFormId" value="{{ form_id }}">
+    </div>
+    <div id="stickyAddToCartForm">
+      {%- render 'product-form',
+          form_id: form_id,
+          section_id: section_id,
+          product: product,
+          show_dynamic_checkout: show_dynamic_checkout,
+          current_variant: current_variant,
+          sticky_atc: true
+        -%}
+    </div>
+  </div>
+</div>

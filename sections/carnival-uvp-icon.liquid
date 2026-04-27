@@ -1,0 +1,98 @@
+<style>
+section.uvp-icon {
+    padding: 0 0 29px;
+}
+section.uvp-icon .uvp-icon-raw {
+    max-width: 515px;
+    margin: 0 auto;
+}
+section.uvp-icon .uvp-icon-raw ul {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    list-style: none;
+}
+section.uvp-icon .uvp-icon-raw ul li {
+    margin: 0;
+    text-align: center;
+}
+.uvp-icon-column .icon-box {
+    min-height: 61px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 8px;
+}
+.uvp-icon-column .icon-box img {
+    vertical-align: top;
+}
+section.uvp-icon .uvp-icon-raw ul li p {
+    margin: 0;
+    font-size: 18px;
+}
+@media screen and (max-width: 767px){
+    section.uvp-icon .container {
+        padding: 0 20px;
+    }
+    section.uvp-icon .uvp-icon-raw ul li p {
+        font-size: 16px;
+    }
+}
+@media screen and (max-width: 375px){
+    .uvp-icon-column .icon-text {
+        max-width: 94px;
+        text-align: center;
+    }
+}
+</style>
+
+<section class="uvp-icon">
+    <div class="container">
+        <div class="uvp-icon-raw">
+            <ul>
+                {% for block in section.blocks %}
+                    <li>
+                        <div class="uvp-icon-column">
+                            <div class="icon-box">
+                                <img src="{{ block.settings.uvp_icon | img_url: 'master' }}" />
+                            </div>
+                            <div class="icon-text">
+                                <p>{{ block.settings.icon_text }}</p>
+                            </div>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+  {
+    "name": "UVP Icon",
+    "blocks": [
+        {
+            "type": "Image",
+            "name": "UVP Icon",
+            "settings": [
+                {
+                    "id": "uvp_icon",
+                    "type": "image_picker",
+                    "label": "Icon"
+                },
+                {
+                    "id": "icon_text",
+                    "type": "text",
+                    "label": "Icon Text"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "UVP Icon",
+            "category": "Image"
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,283 @@
+{% style %}
+.watch-image-text {
+  background-color: #fff;
+}
+
+.watch-image-text .page-width {
+  max-width: 1610px;
+  width: 100%;
+  display: block;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.watch-image-text {
+  padding: 20px 0 50px 0;
+}
+
+.watch-image-text .watch-iamge-text-info h2 {
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 700;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: normal;
+}
+
+.watch-image-text .watch-iamge-text-info .content p {
+  font-weight: 400;
+  color: #000;
+  margin: 20px 0 0 0;
+  letter-spacing: 0.7px;
+  text-align: justify;
+}
+
+
+.watch-image-text .watch-iamge-text-info {
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+}
+
+.watch-image-text .content {
+  width: 50%;
+  padding: 0 80px 0 70px;
+}
+
+.watch-image-text .image {
+  width: 50%;
+}
+
+.watch-image-text .mobile-content {
+  display: none;
+}
+
+.watch-image-text .content {
+  position: relative;
+  animation: info 0.2s linear infinite;
+  animation-play-state: paused;
+  animation-delay: calc(var(--scroll) * -1s);
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+.watch-image-text .content {
+  position: relative;
+  transform: translateY(0);
+  opacity: 0;
+  transition: transform 0.5s ease-out, opacity 0.3s ease;
+}
+
+@media screen and (max-width: 1024px) {
+  .watch-image-text {
+    padding: 20px 0 60px 0;
+  }
+
+  .watch-image-text .page-width {
+    padding: 0 55px;
+  }
+
+  .watch-image-text .content {
+    padding: 0;
+  }
+
+  .watch-image-text .watch-iamge-text-info h2 {
+    font-size: 30px;
+    line-height: 38px;
+  }
+
+  .watch-image-text .watch-iamge-text-info .content p {
+    font-size: 14px;
+    margin: 30px 0 0 0;
+  }
+
+  .watch-image-text .watch-iamge-text-info .content p:last-child {
+    margin: 30px 0 0 0;
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .watch-image-text .content,
+  .watch-image-text .image {
+    width: 100%;
+  }
+
+  .watch-image-text .watch-iamge-text-info {
+    flex-wrap: wrap;
+  }
+
+  .watch-image-text .page-width {
+    padding: 0 20px;
+  }
+
+  .watch-image-text .watch-iamge-text-info .content p:last-child {
+    display: none;
+  }
+
+  .watch-image-text .watch-iamge-text-info h2 {
+    font-size: 18px;
+    line-height: normal;
+    text-align: center;
+  }
+
+  .watch-image-text .watch-iamge-text-info .content p {
+    font-size: 12px;
+    max-width: 100%;
+    margin: 20px auto;
+  }
+
+  .watch-image-text .mobile-content {
+    display: block;
+  }
+
+  .watch-image-text {
+    padding: 25px 0;
+  }
+
+  .watch-image-text .mobile-content p {
+    font-size: 25px;
+    font-weight: 400;
+    color: #000;
+    margin: 70px 6px 0 6px;
+    letter-spacing: 0.8px;
+    text-align: center;
+  }
+}
+
+.watch-image-text-new .content h2 {
+  animation: content-up linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 40%;
+}
+
+.watch-image-text-new .content p:nth-child(odd) {
+  animation: content-up linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 40%;
+}
+
+.watch-image-text-new .content p:nth-child(even) {
+  animation: content-up linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 20%;
+}
+
+@keyframes content-up {
+    from {
+        opacity: 0;
+        transform: translateY(-35%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0%);
+    }
+}
+{% endstyle %}
+
+<section class="watch-image-text watch-image-text-new">
+  <div class="page-width">
+    <div class="watch-iamge-text-info">
+      <div class="content">
+        <h2>{{ section.settings.title }}</h2>
+        {{ section.settings.content }}
+      </div>
+      <div class="image">
+        {% if section.settings.image != blank %}
+          <img
+            src="{{ section.settings.image | image_url }}"
+            alt="{{ section.settings.image }}"
+            height="auto"
+            width="auto"
+          >
+        {% endif %}
+      </div>
+      <div class="mobile-content">
+        {{ section.settings.mobile_content }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('scroll', function () {
+    var content = document.querySelector('.watch-image-text .content');
+    var rect = content.getBoundingClientRect();
+    var windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+    // Calculate the visibility percentage of the element within the viewport
+    var visibleHeight = Math.min(rect.bottom, windowHeight) - Math.max(rect.top, 0);
+    var totalHeight = Math.min(windowHeight, rect.height);
+    var visibilityPercentage = (visibleHeight / totalHeight) * 100;
+
+    // Set opacity based on visibility percentage
+    if (visibilityPercentage >= 100) {
+      content.style.opacity = 1;
+    } else if (visibilityPercentage >= 90) {
+      content.style.opacity = 0.9;
+    } else if (visibilityPercentage >= 50) {
+      content.style.opacity = 0.6;
+    } else if (visibilityPercentage >= 10) {
+      content.style.opacity = 0.2;
+    } else {
+      content.style.opacity = 0.2;
+    }
+  });
+
+  let lastScrollTop = 0;
+
+  document.addEventListener('scroll', function () {
+    const content = document.querySelector('.watch-image-text .content');
+    const currentScrollTop = window.scrollY || document.documentElement.scrollTop;
+
+    if (window.matchMedia('(max-width: 1024px)').matches) {
+      // If screen width is 1024px or less, always set translateY to 0
+      content.style.transform = 'translateY(0)';
+    } else {
+      // For screens wider than 1024px
+      if (currentScrollTop > lastScrollTop) {
+        // Scrolling down
+        content.style.transform = 'translateY(-100px)';
+      } else {
+        // Scrolling up
+        content.style.transform = 'translateY(0)';
+      }
+    }
+
+    lastScrollTop = currentScrollTop;
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Watch image text",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    },
+    {
+      "type": "richtext",
+      "id": "mobile_content",
+      "label": "Mobile content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Watch image text"
+    }
+  ]
+}
+{% endschema %}

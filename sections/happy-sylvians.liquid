@@ -1,0 +1,325 @@
+<style>
+  .happy-sylvians-section .container {
+      background: url('{{ section.settings.bg_image | image_url }}');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+      padding: 50px 0 0;
+      margin:0 auto;
+      width:100%;
+      max-width:920px;
+  }
+  .happy-sylvians-section .container h2 {
+      text-align: center;
+      margin: 0;
+      color: #fff;
+      font-size: 40px;
+      font-family: var(--typeBasePrimary),var(--typeBaseFallback);
+      text-transform: uppercase;
+  }
+  .happy-sylvians-section .container h2:after {
+      content: '-';
+  }
+  .happy-sylvians-section .container h2:before {
+      content: '-';
+  }
+  .image-text {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 0;
+      align-items: end;
+  }
+  .left-contant {
+      padding: 0 0 50px 80px;
+      width: 45%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+  }
+  .right-image {
+      width: 40%;
+      margin:0 0 0 auto;
+  }
+  .left-contant h3 {
+      color: {{ section.settings.counter_color }};
+      font-size: 50px;
+      line-height: 1;
+      font-weight: 900;
+      margin:0 0 15px;
+  }
+  .left-contant p {
+      color: {{ section.settings.info_color }};
+      font-size: 18px;
+      line-height: 1;
+  }
+  .happy-sylvians-section {
+      margin: 0 0 40px;
+  }
+  @media screen and (max-width:1200px) {
+    .left-contant{
+      padding:0 0 50px 50px;
+    }
+    .left-contant h3{
+      font-size:30px;
+    }
+    .left-contant p{
+      font-size:18px;
+    }
+    .right-image {
+        width: 45%;
+    }
+    .happy-sylvians-section .container{
+      padding:30px 0 0;
+    }
+  }
+  @media screen and (max-width:767px) {
+    .happy-sylvians-section .container h2 {
+        font-size: 28px;
+        padding: 0 15px;
+    }
+    .happy-sylvians-section .container {
+        padding: 20px 0 0;
+    }
+      .image-text{
+        padding: 20px 0 0;
+    }
+    .left-contant h3 {
+        font-size: 22px;
+    }
+    .left-contant p {
+        font-size: 16px;
+    }
+    .left-contant {
+        padding: 0 15px 0;
+        width: 100%;
+        gap: 10px;
+        text-align: center;
+    }
+    .right-image {
+        width: 60%;
+        margin:0 auto;
+    }
+  }
+</style>
+
+<div class="happy-sylvians-section">
+  <div class="page-width">
+    <div class="container">
+      <h2>{{ section.settings.title }}</h2>
+      <div class="image-text">
+        <div class="left-contant">
+          <div class="info-box">
+            <h3>
+              <span class="counter" data-target="{{ section.settings.review_counter }}" data-format="number">0</span>mn+
+            </h3>
+            <p>{{ section.settings.review_info }}</p>
+          </div>
+          <div class="info-box ">
+            <h3>
+              <span
+                class="counter total-unit-sold"
+                data-target="{{ section.settings.price_counter }}"
+                data-format="currency"
+                >0</span
+              >
+            </h3>
+            <p>{{ section.settings.price_info }}</p>
+          </div>
+          <div class="info-box">
+            <h3>
+              {% assign time_parts = section.settings.time_counter | split: ':' %}
+              <span class="counter count_num" data-target="{{ time_parts[0] }}" data-format="time">0</span>:<span
+                class="counter count_num"
+                data-target="{{ time_parts[1] }}"
+                data-format="time"
+                >00</span
+              >
+            </h3>
+            {% comment %}<p>{{ section.settings.time_info }}</p>{% endcomment %}
+            <p>
+              1 Product Sold Every <span class="minutes_count">{{ time_parts[0] }}</span> minutes &
+              <span class="seconds_count">{{ time_parts[1] }}</span> Seconds
+            </p>
+          </div>
+        </div>
+        <div class="right-image">
+          <img src="{{ section.settings.right_image | image_url }}" width="auto" height="auto">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+  // const urls = [
+  //     'https://www.skmienterprise.com/fims/api/website/?action=getSoldUnits&units=minute',
+  //     'https://www.skmienterprise.com/fims/api/website/?action=totalUnitSold'
+  // ];
+
+  // const header = new Headers({
+  //     'referrer': 'api.sylvi.in',
+  //     'x-api-key': 'YXBpLWFwaS5zeWx2aS5pbi1rZXk=',
+  //     'x-api-secret': 'YXBpLVlYQnBMV0Z3YVM1emVXeDJhUzVwYmkxclpYaz0tc2VjcmV0'
+  // });
+
+  // async function fetchData(url) {
+  //     try {
+  //         console.log(`Fetching data from ${url}...`);
+  //         const response = await fetch(url, {
+  //             method: 'GET',
+  //             headers: header,
+  //             mode: 'cors'
+  //         });
+
+  //         if (!response.ok) {
+  //             throw new Error(`Error: ${response.statusText}`);
+  //         }
+
+  //         const data = await response.json();
+  //         console.log(`Data fetched successfully from ${url}:`, data);
+  //         return data;
+
+  //     } catch (error) {
+  //         console.error(`Error fetching data from ${url}:`, error);
+  //     }
+  // }
+
+  // urls.forEach(url => fetchData(url));
+
+ document.addEventListener('DOMContentLoaded', function() {
+    function formatIndianCurrency(number) {
+      let x = number.toString().split('.');
+      let lastThree = x[0].substring(x[0].length - 3);
+      let otherNumbers = x[0].substring(0, x[0].length - 3);
+      if (otherNumbers !== '') {
+        lastThree = ',' + lastThree;
+      }
+      let formattedNumber = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree;
+      if (x.length > 1) {
+        formattedNumber += '.' + x[1];
+      }
+      return formattedNumber;
+    }
+
+    function runCounters() {
+      document.querySelectorAll('.counter').forEach(function(counter) {
+        let countTo = counter.getAttribute('data-target').trim();
+        let format = counter.getAttribute('data-format');
+        let initial = 0;
+
+        if (format === 'currency') {
+          countTo = parseInt(countTo.replace(/,/g, ''), 10);
+        } else {
+          countTo = parseInt(countTo, 10);
+        }
+
+        counter.textContent = initial;
+        let startTime = Date.now();
+        let duration = 2000;
+
+        function updateCounter() {
+          let elapsedTime = Date.now() - startTime;
+          let progress = Math.min(elapsedTime / duration, 1);
+          let value = Math.floor(progress * countTo);
+
+          if (format === 'currency') {
+            counter.textContent = formatIndianCurrency(value);
+          } else {
+            counter.textContent = value;
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+          }
+        }
+
+        requestAnimationFrame(updateCounter);
+      });
+    }
+
+    let observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          runCounters();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    let target = document.querySelector('.left-contant');
+    if (target) {
+      observer.observe(target);
+    }
+  });
+</script>
+
+{% schema %}
+  {
+    "name": "Happy Sylvians",
+    "settings": [
+      {
+        "id":"bg_image",
+        "type":"image_picker",
+        "label":"background image"
+      },
+      {
+        "id":"title",
+        "type":"text",
+        "label":"Title"
+      },
+      {
+        "id":"review_counter",
+        "type":"text",
+        "label":"Review Counter"
+      },
+      {
+        "id":"review_info",
+        "type":"text",
+        "label":"Review Info"
+      },
+      {
+        "id":"price_counter",
+        "type":"text",
+        "label":"Price Counter"
+      },
+      {
+        "id":"price_info",
+        "type":"text",
+        "label":"Price Info"
+      },
+      {
+        "id":"time_counter",
+        "type":"text",
+        "label":"Time Counter",
+        "info": "Add in seconds"
+      },
+      {
+        "id":"time_info",
+        "type":"text",
+        "label":"Time Info"
+      },
+      {
+        "id":"right_image",
+        "type":"image_picker",
+        "label":"Right image"
+      },
+      {
+        "id":"counter_color",
+        "type":"color",
+        "label":"Counter Text Color"
+      },
+      {
+        "id":"info_color",
+        "type":"color",
+        "label":"Info Text Color"
+      }
+    ],
+    "presets" :[
+    {
+      "name":"Happy Sylvians",
+      "category" : "text"
+    }
+  ]
+}
+{% endschema %}

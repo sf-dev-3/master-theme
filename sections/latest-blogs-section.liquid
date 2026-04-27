@@ -1,0 +1,154 @@
+{% comment %}<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>{% endcomment %}
+<style>
+  .left-arrow {
+    transform: rotate(180deg);
+  }
+section.latest-blog-section {
+    padding: 0;
+    margin: 50px auto;
+}
+section.latest-blog-section .container {
+    max-width: 1230px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+section.latest-blog-section .section-title {
+    text-align: center;
+    margin: 0;
+}
+section.latest-blog-section .section-title h2 {
+    /* font-size: 50px; */
+    margin: 0;
+    /* line-height: 60px; */
+    /* font-weight: 500; */
+}
+.latest-blog-section .blog-post {
+    margin: 15px 15px 0;
+}
+.latest-blog-section .blog-post img {
+    border-radius: 20px;
+    box-shadow: 0px 0px 11.18px 1.82px rgba(0, 0, 0, 0.13);
+}
+.latest-blog-section .blog-post h2 {
+    font-size: 18px;
+    margin: 15px 0;
+}
+.latest-blog-section .blog-post p {
+    margin: 0;
+}
+.latest-blog-section .blog-list .slick-arrow {
+    padding: 0;
+    position: absolute;
+    left: 0;
+    top: calc(50% - 30px);
+    cursor: pointer;
+}
+.latest-blog-section .blog-list .slick-arrow img {
+    vertical-align: top;
+}
+.latest-blog-section .blog-list {
+    padding: 0 25px;
+    margin: 0 auto;
+}
+.latest-blog-section .blog-list button.slick-next {
+    left: auto;
+    right: 0;
+}
+@media screen and (max-width: 767px){
+  section.latest-blog-section{
+    padding: 0;
+    margin: 25px auto;
+  }
+    section.latest-blog-section .section-title h2{
+        font-size: 35px;
+        /* line-height: 45px; */
+    }
+  .latest-blog-section .blog-list {
+    margin: 25px auto;
+}
+}
+</style>
+
+{% assign blog = blogs[section.settings.blog] %}
+
+<section class="latest-blog-section">
+    <div class="container">
+        <div class="section-title">
+            <a href="/blogs/{{ section.settings.blog }}"><h2>{{ section.settings.section_title }}</h2></a>
+        </div>
+        <div class="blog-list">
+            {% for article in blog.articles %}
+                <div class="blog-post">
+                    {%- assign img_url = article.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                    <a href="{{ article.url }}">
+                        <img class="lazyload"
+                          data-src="{{ img_url }}"
+                          data-widths="[360, 540, 750, 900, 1080, 1600]"
+                          data-aspectratio="{{ article.image.aspect_ratio }}"
+                          data-sizes="auto"
+                          alt="{{ article.image.alt }}">
+                        <h2>{{ article.title }}</h2>
+                        <p>{{ article.content | strip_html | truncatewords: 30 }}</p>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% comment %}
+  <script type="text/javascript" src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+  <script type="text/javascript" src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+  <script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+{% endcomment %}
+
+<script>
+  $('.blog-list').slick({
+    dots: false,
+    infinite: true,
+    speed: 300,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    prevArrow: '<button class="slick-prev slick-arrow"><img class="left-arrow" src="https://cdn.shopify.com/s/files/1/0571/6223/6113/files/next.png"></button>',
+    nextArrow: '<button class="slick-next slick-arrow"><img src="https://cdn.shopify.com/s/files/1/0571/6223/6113/files/next.png"></button>',
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 1,
+        }
+      },
+      {
+        breakpoint: 600,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1
+        }
+      }
+    ]
+  });
+</script>
+
+{% schema %}
+{
+    "name": "Latest Blog Section",
+    "settings": [
+        {
+            "id" : "section_title",
+            "type" : "text",
+            "label" : "Section Title"
+        },
+        {
+            "id": "blog",
+            "type": "blog",
+            "label": "Select Blog"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Latest Blog Section"
+        }
+    ]
+}
+{% endschema %}

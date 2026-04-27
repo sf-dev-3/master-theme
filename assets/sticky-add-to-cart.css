@@ -1,0 +1,92 @@
+body.sticky-atc {
+    margin-bottom: 70px;
+}
+
+#stickyAddToCart {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #fff;
+  z-index: 26;
+  padding: 10px ;
+  display: none;
+  -webkit-box-shadow: 0px -3px 10px 0px rgba(0,0,0,0.2);
+  -moz-box-shadow: 0px -3px 10px 0px rgba(0,0,0,0.2);
+  box-shadow: 0px -3px 10px 0px rgba(0,0,0,0.2);
+}
+
+#stickyAddToCartWrapper {
+  display: flex;
+  align-items: center;
+}
+
+#stickyProductImage {
+  margin-right: 10px;
+  width: 50px;
+  height: 50px;
+}
+
+#stickyProductImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#stickyProductInfo {
+  flex-grow: 1;
+}
+
+#stickyProductName {
+  display: block;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+#stickyProductPrice {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+#stickyQuantitySelector {
+  margin-right: 10px;
+}
+
+#stickyQuantityInput {
+  width: 50px;
+  padding: 5px;
+}
+
+#stickyAddToCartButton {
+  background-color: #000;
+  color: #fff;
+  padding: 10px 50px;
+  cursor: pointer;
+  width: 350px;
+}
+
+#stickyAddToCartForm .sold-out{
+  border: 1px solid #000;
+}
+
+#stickyAddToCartForm .sold-out button {
+  background-image: none;
+}
+
+@media only screen and (max-width:589px){
+  #stickyAddToCart{
+    padding: 10px;
+  }
+
+  #stickyProductImage, #stickyProductInfo{
+    display:none;
+  }
+
+  #stickyAddToCartWrapper{
+    display: block;
+  }
+
+  #stickyAddToCartButton{
+    width: 100%;
+  }
+}

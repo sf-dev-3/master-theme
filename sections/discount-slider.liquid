@@ -1,0 +1,106 @@
+<div class="offers-slider-wrapper">
+  <h3 class="offers-title">Available Offers</h3>
+  <div class="offers-slider">
+    {% for i in (1..3) %}
+      {% assign text_key = 'offer_text_' | append: i %}
+      {% assign code_key = 'offer_code_' | append: i %}
+      {% assign offer_text = section.settings[text_key] %}
+      {% assign offer_code = section.settings[code_key] %}
+      {% if offer_text != blank and offer_code != blank %}
+        <div class="offer-card">
+          <p>
+            <strong>{{ offer_text }}</strong>
+          </p>
+          <p>
+            Use code: <span class="code">{{ offer_code }}</span>
+          </p>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .offers-slider-wrapper {
+    padding: 10px 0;
+  }
+  .offers-title {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .offers-slider {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .offers-slider::-webkit-scrollbar {
+    display: none;
+  }
+  .offer-card {
+    flex: 0 0 auto;
+    min-width: 220px;
+    border: 1px solid #0ea293;
+    border-radius: 10px;
+    padding: 15px;
+    background-color: #fff;
+    box-shadow: 0 0 5px rgba(0,0,0,0.05);
+  }
+  .offer-card p {
+    margin: 4px 0;
+    font-size: 14px;
+  }
+  .offer-card .code {
+    font-weight: bold;
+    color: #0ea293;
+  }
+</style>
+{% schema %}
+  {
+  "name": "Discount Slider",
+  "tag": "section",
+  "class": "discount-slider-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "offer_text_1",
+      "label": "Offer Text 1",
+      "default": "Buy Any 3 Products @999"
+    },
+    {
+      "type": "text",
+      "id": "offer_code_1",
+      "label": "Offer Code 1",
+      "default": "BUY999"
+    },
+    {
+      "type": "text",
+      "id": "offer_text_2",
+      "label": "Offer Text 2",
+      "default": "Buy Any 4 Products @1299"
+    },
+    {
+      "type": "text",
+      "id": "offer_code_2",
+      "label": "Offer Code 2",
+      "default": "BUY1299"
+    },
+    {
+      "type": "text",
+      "id": "offer_text_3",
+      "label": "Offer Text 3"
+    },
+    {
+      "type": "text",
+      "id": "offer_code_3",
+      "label": "Offer Code 3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Discount Slider"
+    }
+  ]
+}
+{% endschema %}

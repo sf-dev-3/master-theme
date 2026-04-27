@@ -1,0 +1,282 @@
+<div
+  id="gender-cat-{{ section.id }}"
+  class="outer_cat_container"
+  style="
+    --mt-desktop: {{ section.settings.margin_top_desktop }}px;
+    --mb-desktop: {{ section.settings.margin_bottom_desktop }}px;
+    --mt-tablet: {{ section.settings.margin_top_tablet }}px;
+    --mb-tablet: {{ section.settings.margin_bottom_tablet }}px;
+    --mt-mobile: {{ section.settings.margin_top_mobile }}px;
+    --mb-mobile: {{ section.settings.margin_bottom_mobile }}px;
+
+    --dot-bg: {{ section.settings.pagination_dot_color }};
+    --dot-bg-active: {{ section.settings.pagination_dot_active_color }};
+    --dot-border: {{ section.settings.pagination_dot_border_color }};
+    --dot-border-active: {{ section.settings.pagination_dot_border_active_color }};
+  "
+>
+  {% if section.settings.heading != blank %}
+    <div class="section-header">
+      <a href="{{ section.settings.new_code_link }}">
+        <h2>{{ section.settings.heading }}</h2>
+      </a>
+    </div>
+  {% endif %}
+
+  <div
+    class="cat_container"
+    data-enable-mobile-slider="{{ section.settings.enable_mobile_slider }}"
+    data-enable-autoplay="{{ section.settings.enable_autoplay }}"
+    data-autoplay-speed="{{ section.settings.autoplay_speed }}"
+    data-block-count="{{ section.blocks.size }}"
+  >
+    {% for block in section.blocks %}
+      <div class="cat_column flickity-cell" {{ block.shopify_attributes }}>
+        <a href="{{ block.settings.link }}">
+          {% if block.settings.desk_img != blank %}
+            <img
+              src="{{ block.settings.desk_img | img_url: 'original' }}"
+              class="cat_desk_img"
+              alt="{{ block.settings.desk_img.alt }}"
+              loading="lazy"
+            >
+          {% endif %}
+          {% if block.settings.mob_img != blank %}
+            <img
+              src="{{ block.settings.mob_img | img_url: 'original' }}"
+              class="cat_mob_img"
+              alt="{{ block.settings.mob_img.alt }}"
+              loading="lazy"
+            >
+          {% endif %}
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% if section.settings.divider %}
+  <hr class="footer_hr">
+{% endif %}
+
+{% style %}
+#gender-cat-{{ section.id }}.outer_cat_container {
+  margin-top: var(--mt-desktop);
+  margin-bottom: var(--mb-desktop);
+}
+
+#gender-cat-{{ section.id }} .cat_container {
+  display: flex;
+  max-width: 81.25rem;
+  margin: 0 auto;
+  gap: 0.625rem;
+}
+
+#gender-cat-{{ section.id }} .cat_column {
+  flex: 1;
+  width: 50%;
+}
+
+#gender-cat-{{ section.id }} img {
+  width: 100%;
+  display: block;
+}
+
+@media (min-width: 48rem) {
+  #gender-cat-{{ section.id }} .cat_mob_img {
+    display: none;
+  }
+}
+
+@media (max-width: 64rem) {
+  #gender-cat-{{ section.id }}.outer_cat_container {
+    margin-top: var(--mt-tablet);
+    margin-bottom: var(--mb-tablet);
+  }
+}
+
+@media (max-width: 48rem) {
+  #gender-cat-{{ section.id }}.outer_cat_container {
+    margin-top: var(--mt-mobile);
+    margin-bottom: var(--mb-mobile);
+  }
+
+  #gender-cat-{{ section.id }} .cat_container {
+    gap: 0.3125rem;
+    padding: 0 0.625rem;
+  }
+
+  #gender-cat-{{ section.id }} .cat_desk_img {
+    display: none;
+  }
+
+  #gender-cat-{{ section.id }} .cat_mob_img {
+    display: block;
+  }
+
+  #gender-cat-{{ section.id }} .cat_column {
+    width: 100%;
+  }
+}
+
+#gender-cat-{{ section.id }} .cat_container.is-flickity {
+  display: block !important;
+}
+
+/* ===============================
+   Flickity Pagination Dots
+   =============================== */
+#gender-cat-{{ section.id }} .flickity-page-dots {
+  position: unset;
+  margin-top: 20px;
+}
+
+#gender-cat-{{ section.id }} .flickity-page-dots .dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--dot-bg);
+  border: 2px solid var(--dot-border);
+  opacity: 0.6;
+  transition: all 0.3s ease;
+  margin-left: 4px;
+  margin-right: 4px;
+}
+
+#gender-cat-{{ section.id }} .flickity-page-dots .dot.is-selected {
+  background-color: var(--dot-bg-active);
+  border-color: var(--dot-border-active);
+  opacity: 1;
+}
+{% endstyle %}
+
+<script>
+(function () {
+  var root = document.getElementById("gender-cat-{{ section.id }}");
+  if (!root) return;
+
+  var container = root.querySelector(".cat_container");
+  if (!container) return;
+
+  var enableSlider = container.dataset.enableMobileSlider === "true";
+  var enableAutoplay = container.dataset.enableAutoplay === "true";
+  var autoplaySpeed = parseInt(container.dataset.autoplaySpeed || "3000", 10);
+  var blockCount = parseInt(container.dataset.blockCount || "0", 10);
+
+  if (!enableSlider || blockCount < 2) return;
+
+  var mq = window.matchMedia("(max-width: 48rem)");
+  var flkty = null;
+
+  function loadFlickity(cb) {
+    if (window.Flickity) return cb();
+
+    if (!document.querySelector("[data-flickity-css]")) {
+      var css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "https://unpkg.com/flickity@2/dist/flickity.min.css";
+      css.dataset.flickityCss = "1";
+      document.head.appendChild(css);
+    }
+
+    if (!document.querySelector("[data-flickity-js]")) {
+      var js = document.createElement("script");
+      js.src = "https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js";
+      js.defer = true;
+      js.dataset.flickityJs = "1";
+      js.onload = cb;
+      document.head.appendChild(js);
+    }
+  }
+
+  function init() {
+    if (!mq.matches || flkty) return;
+
+    container.classList.add("is-flickity");
+
+    flkty = new Flickity(container, {
+      cellSelector: ".flickity-cell",
+      contain: true,
+      wrapAround: true,
+      pageDots: true,
+      prevNextButtons: false,
+      autoPlay: enableAutoplay ? autoplaySpeed : false
+    });
+
+    // FIX: force render after ready
+    flkty.on('ready', function () {
+      flkty.resize();
+    });
+
+    setTimeout(function () {
+      flkty.resize();
+    }, 350);
+  }
+
+  function destroy() {
+    if (!flkty) return;
+    flkty.destroy();
+    flkty = null;
+    container.classList.remove("is-flickity");
+  }
+
+  function onResize() {
+    mq.matches ? loadFlickity(init) : destroy();
+  }
+
+  // run after everything loaded
+  window.addEventListener("load", function () {
+    onResize();
+
+    mq.addEventListener
+      ? mq.addEventListener("change", onResize)
+      : mq.addListener(onResize);
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Homepage Gender Cat",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Section Heading" },
+    { "type": "url", "id": "new_code_link", "label": "Heading Link" },
+    { "type": "checkbox", "id": "divider", "label": "Divider", "default": false },
+
+    { "type": "checkbox", "id": "enable_mobile_slider", "label": "Enable Flickity Slider (Mobile)", "default": false },
+    { "type": "checkbox", "id": "enable_autoplay", "label": "Enable Autoplay", "default": false },
+    { "type": "range", "id": "autoplay_speed", "label": "Autoplay Speed (ms)", "min": 2000, "max": 7000, "step": 500, "default": 3000 },
+
+    { "type": "color", "id": "pagination_dot_color", "label": "Dot Background (Normal)", "default": "#FFFFFF" },
+    { "type": "color", "id": "pagination_dot_active_color", "label": "Dot Background (Active)", "default": "#000000" },
+    { "type": "color", "id": "pagination_dot_border_color", "label": "Dot Border (Normal)", "default": "#CCCCCC" },
+    { "type": "color", "id": "pagination_dot_border_active_color", "label": "Dot Border (Active)", "default": "#000000" },
+
+    { "type": "range", "id": "margin_top_desktop", "label": "Margin Top Desktop", "min": 0, "max": 200, "step": 5, "default": 50 },
+    { "type": "range", "id": "margin_bottom_desktop", "label": "Margin Bottom Desktop", "min": 0, "max": 200, "step": 5, "default": 50 },
+    { "type": "range", "id": "margin_top_tablet", "label": "Margin Top Tablet", "min": 0, "max": 150, "step": 5, "default": 30 },
+    { "type": "range", "id": "margin_bottom_tablet", "label": "Margin Bottom Tablet", "min": 0, "max": 150, "step": 5, "default": 30 },
+    { "type": "range", "id": "margin_top_mobile", "label": "Margin Top Mobile", "min": 0, "max": 150, "step": 5, "default": 30 },
+    { "type": "range", "id": "margin_bottom_mobile", "label": "Margin Bottom Mobile", "min": 0, "max": 150, "step": 5, "default": 30 }
+  ],
+  "blocks": [
+    {
+      "type": "image_block",
+      "name": "Category Image",
+      "settings": [
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "desk_img", "label": "Desktop Image" },
+        { "type": "image_picker", "id": "mob_img", "label": "Mobile Image" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Homepage Gender Cat",
+      "blocks": [
+        { "type": "image_block" },
+        { "type": "image_block" }
+      ]
+    }
+  ]
+}
+{% endschema %}

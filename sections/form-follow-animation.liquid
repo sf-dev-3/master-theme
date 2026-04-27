@@ -1,0 +1,302 @@
+{% style %}
+   .form-followa {
+     padding: 40px 0 30px 0;
+   }
+  .form-followa .content-title {
+     width: 100%;
+     max-width: 50%;
+   }
+   .form-watch-section .slick-prev:before,
+   .form-watch-section .slick-next:before {
+     display: none;
+   }
+   .form-followa .content {
+     max-width: 100%;
+     width: 100%;
+     padding-left: 62px;
+   }
+   .form-followa .form-followa-info {
+     display: flex;
+     align-items: center;
+   }
+   .content-title.content-title-desk h2{
+     font-size: 130px;
+     line-height: 135px;
+     font-weight: 700;
+     color: #000;
+     text-transform: uppercase;
+     margin: 0;
+     letter-spacing: normal;
+     animation: form linear;
+     animation-timeline: view();
+     animation-range: entry 0% cover 50%;
+
+   }
+
+   .form-followa .content p {
+     font-size: 20px;
+     font-weight: 400;
+     color: #000;
+     margin: 0;
+     letter-spacing: 0.7px;
+     text-align: justify;
+   }
+   .form-followa .page-width {
+     max-width: 1720px;
+     width: 100%;
+     display: block;
+     margin: 0 auto;
+     padding: 0 15px;
+   }
+   .fade-form-follow {
+     transition: transform 0.5s ease;
+   }
+   .fade-form-follow.show {
+     opacity: 1;
+   }
+   .page_linieform {
+     overflow-x: hidden;
+   }
+   @keyframes form {
+     from {
+       font-size: 70px;
+       transform: translate(20%);
+     }
+
+     to {
+       font-size: 130px;
+       transform: translate(0%);
+     }
+   }
+
+   .form-followa .content-title-mob h2{
+     font-size: 80px ;
+     line-height: 95px;
+     font-weight: 700;
+     color: #000;
+     text-transform: uppercase;
+     margin: 0;
+     letter-spacing: normal;
+     animation: form-mob linear;
+     animation-timeline: view();
+     animation-range: entry 0% cover 50%;
+   }
+
+   @keyframes form-mob {
+     from {
+       font-size: 40px;
+       transform: translate(20%);
+     }
+
+     to {
+       font-size: 80px;
+       transform: translate(0%);
+     }
+   }
+
+    @media screen and (max-width: 1240px) {
+    .form-followa .form-followa-info {
+       display: flex;
+       align-items: center;
+     }
+    .form-followa .content {
+       display: flex;
+       align-items: center;
+       justify-content: end;
+     }
+    .form-followa .content p{
+      max-width: 80%;
+    }
+   }
+    @media screen and (max-width: 1024px) {
+     .form-followa .content-title-mob, .content {
+       max-width: 100%;
+       width: 100%;
+     }
+     .form-followa .content p {
+       font-size: 13px;
+       line-height: 20px;
+     }
+     .form-followa .content-title h2 {
+       line-height: 120px;
+       padding-left: 30px;
+     }
+     .form-followa .content {
+       padding-left: 30px;
+     }
+    .content-title-mob,
+    .content{
+        flex: 1;
+      }
+   }
+   @media screen and (max-width: 767px) {
+     .form-followa .content,
+     .form-followa .content-title {
+       width: 100%;
+       padding-left: 0;
+     }
+     .form-followa {
+       padding: 0;
+     }
+     .form-followa .form-followa-info {
+       flex-wrap: wrap;
+     }
+     .form-followa .content-title h2 {
+       padding-left: 0;
+       line-height: 65px;
+     }
+     .form-followa .content p {
+       font-size: 12px;
+       margin-top: 18px;
+       max-width: 100%;
+     }
+     .form-followa .content-title-mob h2{
+       font-size: 352% !important;
+       line-height: 60px;
+     }
+     .form-followa-info {
+       flex-direction: column;
+     }
+     .content-title-mob, .content {
+       margin-right: auto;
+       text-align: left;
+     }
+   }
+{% endstyle %}
+
+<section class="form-followa">
+  <div class="page-width">
+    <div class="form-followa-info">
+      <div class="content-title content-title-desk">
+        <div class="fade-form-follow form">
+          <h2>{{ section.settings.title }}</h2>
+        </div>
+        <div class="fade-form-follow follow">
+          <h2>{{ section.settings.title2 }}</h2>
+        </div>
+        <div class="fade-form-follow function">
+          <h2>{{ section.settings.title3 }}</h2>
+        </div>
+      </div>
+      <div class="content-title-mob">
+        <div class="fade-form-follow form">
+          <h2>{{ section.settings.title }}</h2>
+        </div>
+        <div class="fade-form-follow follow">
+          <h2>{{ section.settings.title2 }}</h2>
+        </div>
+        <div class="fade-form-follow function">
+          <h2>{{ section.settings.title3 }}</h2>
+        </div>
+      </div>
+      <div class="content">
+        {{ section.settings.content }}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Form Follow Function",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "title2",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "title3",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Form Follow Function"
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.fade-form-follow');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active-section');
+          } else {
+            entry.target.classList.remove('active-section');
+          }
+        });
+      },
+      {
+        threshold: [0.5],
+      }
+    );
+
+    sections.forEach((section) => {
+      observer.observe(section);
+    });
+
+    // const scaleSection = () => {
+    //     const windowHeight = window.innerHeight;
+    //     const middleScreen = windowHeight / 2;
+
+    //     sections.forEach(section => {
+    //         const sectionRect = section.getBoundingClientRect();
+    //         const sectionMidPoint = sectionRect.top + sectionRect.height / 2;
+
+    //         if (sectionMidPoint <= middleScreen) {
+    //             section.style.transform = 'scale(1)';
+    //         } else {
+    //             const distanceFromMidPoint = sectionMidPoint - middleScreen;
+    //             let scaleFactor;
+
+    //             if (distanceFromMidPoint <= windowHeight * 0.05) {
+    //                 scaleFactor = 1;
+    //             } else if (distanceFromMidPoint <= windowHeight * 0.10) {
+    //                 scaleFactor = 0.95;
+    //             } else if (distanceFromMidPoint <= windowHeight * 0.15) {
+    //                 scaleFactor = 0.90;
+    //             } else if (distanceFromMidPoint <= windowHeight * 0.20) {
+    //                 scaleFactor = 0.85;
+    //             } else if (distanceFromMidPoint <= windowHeight * 0.25) {
+    //                 scaleFactor = 0.80;
+    //             } else if (distanceFromMidPoint <= windowHeight * 0.30) {
+    //                 scaleFactor = 0.75;
+    //             } else if (distanceFromMidPoint <= windowHeight * 0.35) {
+    //                 scaleFactor = 0.70;
+    //             } else if (distanceFromMidPoint <= windowHeight * 0.40) {
+    //                 scaleFactor = 0.65;
+    //             } else if (distanceFromMidPoint <= windowHeight * 0.45) {
+    //                 scaleFactor = 0.60;
+    //             } else if (distanceFromMidPoint <= windowHeight * 0.50) {
+    //                 scaleFactor = 0.55;
+    //             } else {
+    //                 scaleFactor = 0.50;
+    //             }
+
+    //             section.style.transform = `scale(${scaleFactor})`;
+    //         }
+    //     });
+    // };
+
+    // window.addEventListener('scroll', scaleSection);
+    window.addEventListener('resize', scaleSection);
+
+    scaleSection(); // Initial call to set the scale correctly on load
+  });
+</script>

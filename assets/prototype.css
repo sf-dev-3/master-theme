@@ -1,0 +1,167 @@
+
+@font-face {
+  font-family: 'Trajan Pro Regular';
+  font-style: normal;
+  font-weight: normal;
+  src: url('https://cdn.shopify.com/s/files/1/0571/6223/6113/files/TrajanPro-Regular.woff?v=1694499649') format('woff');
+}
+
+
+@font-face {
+  font-family: 'Trajan Pro Bold';
+  font-style: normal;
+  font-weight: normal;
+  src: url('https://cdn.shopify.com/s/files/1/0571/6223/6113/files/TrajanPro-Bold.woff?v=1694499649') format('woff');
+}
+
+h1, h2, h3 {
+  text-transform: uppercase
+  /* font-family: 'Trajan Pro Regular'; */
+}
+
+
+.container {
+  max-width: 1330px;
+  margin: 5px auto;
+  padding: 0 15px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.col-12 {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.col-6 {
+  flex: 0 0 50%;
+  max-width: 50%;
+}
+
+.col-4 {
+  flex: 0 0 33.33%;
+  max-width: 33.33%;
+}
+
+.col-3 {
+  flex: 0 0 25%;
+  max-width: 25%;
+}
+
+.col-auto {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.section-heading {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.h-100 {
+  height: 100%;
+}
+
+.border-bottom-left::before {
+  content: '';
+  width: 40%;
+  height: 1px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: #000;
+}
+
+.border-bottom-center::before {
+  content: "";
+  width: 20%;
+  height: 1px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  background: #000;
+  transform: translate(-50%, 0%);
+}
+div#shopify-section-template--15773401055441__97bdc237-e6fc-4a23-8272-d81e220fb81a .features-with-image-section {
+    padding: 0;
+}
+div#shopify-section-template--15773401055441__b361e59e-1618-40a1-ba00-4752d93dcbff {
+    margin: 40px 0 0;
+    padding: 0 0 20px;
+}
+div#shopify-section-template--15773401055441__b361e59e-1618-40a1-ba00-4752d93dcbff .page-width {
+    max-width: 100%;
+}
+div#shopify-section-template--15773401055441__b361e59e-1618-40a1-ba00-4752d93dcbff h2 {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0;
+    position: relative;
+}
+div#shopify-section-template--15773401055441__b361e59e-1618-40a1-ba00-4752d93dcbff h2:after {
+    content: "";
+    width: 20%;
+    height: 1px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #000;
+    margin: 0 auto;
+}
+div#shopify-section-template--15773401055441__b361e59e-1618-40a1-ba00-4752d93dcbff .enlarge-text p {
+    font-size: 16px;
+    letter-spacing: 0;
+    max-width: 980px;
+    margin: 0 auto;
+    font-weight: 500;
+    line-height: 1.6;
+}
+div#shopify-section-template--15773401055441__b361e59e-1618-40a1-ba00-4752d93dcbff .enlarge-text p:first-child {
+    margin-bottom: 30px;
+}
+div#CollectionSection-template--15773401055441__23ace1b1-935b-4e2f-b240-46782e74b2f5 h2.section-header__title {
+    font-size: 30px;
+}
+@media only screen and (max-width: 1440px) {
+  div#shopify-section-template--15773401055441__b361e59e-1618-40a1-ba00-4752d93dcbff h2{
+    font-size: 60px;
+  }
+}
+
+@media only screen and (max-width: 1024px) {
+  div#shopify-section-template--15773401055441__b361e59e-1618-40a1-ba00-4752d93dcbff{
+    margin: 60px 0 0;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .col-6,
+  .col-4,
+  .col-3 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  div#shopify-section-template--15773401055441__b361e59e-1618-40a1-ba00-4752d93dcbff h2,
+  div#CollectionSection-template--15773401055441__23ace1b1-935b-4e2f-b240-46782e74b2f5 h2.section-header__title{
+    font-size: 20px;
+  }
+  .section-heading{
+      font-size: 20px;
+  }
+}
+@media screen and (max-width: 575px){
+    div#shopify-section-template--15773401055441__b361e59e-1618-40a1-ba00-4752d93dcbff{
+      margin: 50px 0 0;
+    }
+}

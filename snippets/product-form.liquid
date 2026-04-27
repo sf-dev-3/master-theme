@@ -1,0 +1,249 @@
+{% form 'product', product, id: form_id, class: 'product-single__form' %}
+  {%- assign enable_dynamic_buttons = false -%}
+  {% if show_dynamic_checkout and template != 'product.preorder' %}
+    {%- assign enable_dynamic_buttons = true -%}
+  {% endif %}
+
+  {% if show_atc == false %}
+    {%- assign show_atc = false -%}
+  {% else %}
+    {%- assign show_atc = true -%}
+  {% endif %}
+
+  {% if show_buy_now == false %}
+    {%- assign show_buy_now = false -%}
+  {% else %}
+    {%- assign show_buy_now = true -%}
+  {% endif %}
+
+  {% if product.tags contains 'buynow-disabled' %}
+    {% assign disable_buynow = true %}
+    <style>
+      #sm-widget-btn.snap_emi_txt { display: none; }
+    </style>
+  {% else %}
+    {% assign disable_buynow = false %}
+  {% endif %}
+
+  {% if enable_dynamic_buttons %}
+    <div class="payment-buttons">
+  {% endif %}
+
+  {%- liquid
+    assign default_text = 'products.product.add_to_cart' | t
+    assign button_text = 'products.product.add_to_cart' | t
+    if template == 'product.preorder'
+      assign button_text = 'products.product.preorder' | t
+    endif
+
+    unless current_variant.available
+      assign button_text = settings.sold_out_text
+    endunless
+  -%}
+
+  {% if show_atc %}
+    <button
+      {% if product.empty? %}
+        type="button"
+      {% else %}
+        type="submit"
+      {% endif %}
+      name="add"
+      data-add-to-cart
+      class="btn btn--full{% if current_variant.available %} add-to-cart{% endif %}{% if enable_dynamic_buttons and product.selling_plan_groups.size == 0 %} add-to-cart--secondary{% endif %}"
+      {% if sticky_atc == true %}
+        id="stickyAddToCartButton"
+      {% endif %}
+      {% unless current_variant.available %}
+        disabled="disabled"
+      {% endunless %}
+    >
+      <span data-add-to-cart-text data-default-text="{{ button_text }}">
+        {{ button_text }}
+      </span>
+    </button>
+  {% endif %}
+
+  {% unless product.tags contains 'Hide Buy Now' %}
+    {% if disable_buynow != true %}
+      {% if sticky_atc != true %}
+
+        {% case settings.checkout_method %}
+
+          {% when 'gokwik' %}
+            {% if enable_dynamic_buttons and current_variant.available %}
+              <!-- Render the gokwik checkout button only when conditions are met -->
+              {% comment %} <div class="gokwik-buy-now">
+                <button
+                  type="button"
+                  onclick="onBuyNowClickGokwik(event)"
+                  class="shopify-payment-button__button shopify-payment-button__button--unbranded"
+                  data-testid="Checkout-button"
+                >
+                  Buy Now <a style="display:none;">with Gokwik</a>
+                </button>
+              </div> {% endcomment %}
+              <div class="shopify-payment-button">
+                {% if settings.goBuynowEnable %}
+                <button type="button" class="btn" onclick="onBuyNowClick(this)" id="gokwik-buy-now"{% if settings.hideFlow %} style="display:none !important;" {% endif %}>{{ settings.buynow_titile }}
+                <div style="display:none"><div class="cir-loader">Loading..</div></div>
+                </button>
+                {% endif %}
+              </div>
+            {% endif %}
+
+          {% when 'magic_checkout' %}
+            {% if enable_dynamic_buttons and current_variant.available %}
+              <div class="shopify-payment-button">
+                <button
+                  type="button"
+                  onclick="onBuyNowClickMagic(event)"
+                  class="shopify-payment-button__button shopify-payment-button__button--unbranded"
+                  data-testid="Checkout-button"
+                >
+                 {{ settings.buynow_titile }}
+                </button>
+              </div>
+            {% endif %}
+
+          {% when 'native_checkout' %}
+            {% if show_buy_now and current_variant.available %}
+              <div class="shopify-payment-button">
+                <button
+                  type="button"
+                  onclick="onBuyNowClickNative(event)"
+                  class="shopify-payment-button__button shopify-payment-button__button--unbranded"
+                  data-testid="Checkout-button"
+                >
+                  {{ settings.buynow_titile }}
+                </button>
+              </div>
+            {% endif %}
+
+        {% endcase %}
+
+      {% endif %}
+    {% endif %}
+  {% endunless %}
+
+  {% if enable_dynamic_buttons %}
+    </div>
+  {% endif %}
+
+  <div class="shopify-payment-terms product__policies">
+    {{ form | payment_terms }}
+  </div>
+
+  <select name="id" data-product-select class="product-single__variants no-js">
+    {%- for variant in product.variants -%}
+      {% if variant.available %}
+        <option
+          {% if variant == product.selected_or_first_available_variant %}
+            selected="selected"
+          {% endif %}
+          value="{{ variant.id }}"
+        >
+          {{ variant.title }} - {{ variant.price | money_with_currency }}
+        </option>
+      {% else %}
+        <option disabled="disabled">
+          {{ variant.title }} - {{ 'products.product.sold_out' | t }}
+        </option>
+      {% endif %}
+    {%- endfor -%}
+  </select>
+
+  <textarea data-variant-json class="hide" aria-hidden="true">
+    {{ product.variants | json }}
+  </textarea>
+
+  {% if product.options.size > 1 %}
+    <textarea data-current-variant-json class="hide" aria-hidden="true">
+      {{ current_variant | json }}
+    </textarea>
+  {% endif %}
+
+{% endform %}
+
+<script>
+  // Ensure the Add to Cart button is functioning correctly
+  document.addEventListener('DOMContentLoaded', function () {
+    var addToCartButton = document.querySelector('[data-add-to-cart]');
+    if (addToCartButton) {
+      addToCartButton.addEventListener('click', function(event) {
+        event.preventDefault(); // Prevent default form submit behavior
+
+        var form = document.querySelector('.product-single__form');
+        if (form) {
+          var formData = new FormData(form);
+          fetch('/cart/add.js', {
+            method: 'POST',
+            body: formData,
+            headers: {
+              'X-Requested-With': 'XMLHttpRequest'
+            }
+          })
+          .then(function(response) {
+            return response.json();
+          })
+          .then(function(data) {
+            console.log('Product added to cart:', data);
+
+            // Trigger the correct checkout after product is added
+            if ("{{ settings.checkout_method }}" === "gokwik") {
+              // Trigger Gokwik checkout
+              window.location.href = '/checkout'; // Gokwik checkout page
+            }
+          })
+          .catch(function(error) {
+            console.error('Error adding product to cart:', error);
+            alert('There was an issue adding the product to the cart.');
+          });
+        }
+      });
+    }
+  });
+
+  // Trigger Buy Now for Gokwik checkout
+  function onBuyNowClickGokwik(event) {
+    event.preventDefault();
+
+    var form = document.querySelector('.product-single__form');
+    if (!form) {
+      console.error("Product form not found");
+      return;
+    }
+
+    var formData = new FormData(form);
+    fetch('/cart/add.js', {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'X-Requested-With': 'XMLHttpRequest'
+      }
+    })
+    .then(function(response) {
+      return response.json();
+    })
+    .then(function(data) {
+      console.log("Product added to cart:", data);
+      window.location.href = '/checkout'; // Redirect to Gokwik checkout
+    })
+    .catch(function(error) {
+      console.error('Error adding product to cart:', error);
+      alert('There was an issue adding the product to the cart.');
+    });
+  }
+
+  // Trigger Buy Now for Magic Checkout
+  function onBuyNowClickMagic(event) {
+    event.preventDefault();
+    window.location.href = '/checkout'; // Trigger Magic Checkout
+  }
+
+  // Trigger Buy Now for Native Checkout
+  function onBuyNowClickNative(event) {
+    event.preventDefault();
+    window.location.href = '/checkout'; // Trigger Native Checkout
+  }
+</script>

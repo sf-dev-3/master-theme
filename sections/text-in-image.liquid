@@ -1,0 +1,121 @@
+
+<style>
+
+    .text-in-image-section {
+      min-height: 100%;
+    }
+
+  .text-in-image-section .row {
+    align-items: flex-end;
+    padding: 300px 0 130px;
+  }
+  {% if section.settings.image != blank %}
+  .text-in-image-section .row{
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url('{{ section.settings.image | img_url: 'original' }}');
+  }
+  {% endif %}
+
+  .text-in-image-section .col-auto {
+    flex: 1;
+    max-width: 510px;
+    text-align: right;
+    margin-left: auto;
+    margin-right: 50px;
+  }
+  .text-in-image-section .col-auto p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .text-in-image-section .col-auto p:last-child {
+    margin-bottom: 0px;
+  }
+  .text-in-image-section .border-bottom-left:before {
+      display: block;
+      margin-left: auto;
+      right: 0;
+  }
+  .text-in-image-section h2.section-heading {
+      margin-bottom: 20px;
+  }
+  @media only screen and (max-width: 1024px) {
+    .text-in-image-section {
+      min-height: 100%;
+      height: 100%;
+    }
+  }
+  @media screen and (max-width: 767px){
+    .text-in-image-section .row {
+      padding: 40px 0;
+    }
+    .text-in-image-section .col-auto {
+      max-width: 90%;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .text-in-image-section .border-bottom-left:before{
+      margin: 0 auto;
+    }
+  }
+</style>
+
+
+
+<section class="text-in-image-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-auto">
+        {% if section.settings.section_heading != blank %}
+          <h2 class="section-heading border-bottom-left">{{ section.settings.section_heading }}</h2>
+        {% endif %}
+        {% if section.settings.paragraph != blank %}
+          {{ section.settings.paragraph }}
+        {% endif %}
+        <!-- <p>After pre-booking and receiving your prototype watch, you will have a 3-month trial period to explore its functionalities and provide valuable feedback.</p>
+        <p>Your feedback during this trial phase will greatly contribute to the final design and features of the watch.</p> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+{% schema %}
+  {
+    "name": "Text in Image",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section_heading",
+        "label": "Heading",
+        "default": "3-Month Trial"
+      },
+      {
+        "type": "richtext",
+        "id": "paragraph",
+        "label": "Paragraph"
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Text in Image"
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

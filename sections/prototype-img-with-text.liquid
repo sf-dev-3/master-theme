@@ -1,0 +1,115 @@
+<style>
+    .prototype-image-text img{
+        vertical-align: top;
+    }
+    section.prototype-image-text .row {
+        position: relative;
+    }
+    section.prototype-image-text .row .image-detail-box {
+        width: 100%;
+        background-position: center center;
+        background-repeat: no-repeat;
+        padding: 100px 50px 200px;
+    }
+    section.prototype-image-text .image-detail-box h2 {
+        color: #fff;
+        font-size: 20px;
+        line-height: 1;
+        display: inline-block;
+        position: relative;
+        margin: 0 0 30px;
+    }
+    section.prototype-image-text .image-detail-box h2:after {
+        position: absolute;
+        content: "";
+        width: 90%;
+        height: 1px;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #fff;
+        margin: 0;
+    }
+    section.prototype-image-text .image-detail-box .image-text-box p {
+        color: #fff;
+        font-size: 16px;
+        max-width: 580px;
+        letter-spacing: 0;
+        margin: 0 0 30px;
+    }
+    section.prototype-image-text .image-detail-box .image-text-box p:last-child{
+        margin: 0;
+    }
+    .prototype-image-text .image-wrapper, .prototype-image-text .image-wrapper img {
+        width: 100%;
+    }
+    @media screen and (max-width: 991px){
+        section.prototype-image-text .row .image-detail-box{
+            padding: 50px 20px 100px;
+        }
+    }
+    @media screen and (max-width: 575px){
+        section.prototype-image-text .image-detail-box h2{
+            margin-bottom: 30px;
+            font-size: 20px;
+            letter-spacing: 0;
+        }
+        section.prototype-image-text .image-detail-box h2{
+            width: 100%;
+            text-align: center;
+        }
+        section.prototype-image-text .image-detail-box h2:after {
+            margin: 0 auto;
+            width: 60%;
+        }
+        .prototype-image-text .image-wrapper{
+            display: none;
+        }
+    }
+    @media screen and (max-width: 420px){
+        section.prototype-image-text .image-detail-box .image-text-box p{
+            font-size: 14px;
+        }
+    }
+</style>
+
+<section class="prototype-image-text">
+    <div class="container">
+        <div class="row">
+            <div class="image-detail-box" style="background-image: url({{ section.settings.pt_single_img | img_url: 'master' }});">
+                <h2>{{ section.settings.section_heading }}</h2>
+                <div class="image-text-box">
+                    {{ section.settings.text_box }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Prototype Image With Text",
+    "settings": [
+        {
+            "type": "text",
+            "id": "section_heading",
+            "label": "Section Heading"
+        },
+        {
+            "type": "image_picker",
+            "id": "pt_single_img",
+            "label": "Prototype Image"
+        },
+        {
+            "type": "richtext",
+            "id": "text_box",
+            "label": "Section Tetx"
+        }
+    ],
+    "presets": [
+      {
+        "name": "Prototype Image With Text"
+      }
+    ]
+  }
+{% endschema %}

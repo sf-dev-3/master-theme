@@ -1,0 +1,603 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}" dir="{{ settings.text_direction }}">
+  <head>
+    {%- capture ecom_header_content -%}{%- render 'ecom_header' -%}{%- endcapture -%}
+    {%- unless ecom_header_content contains 'Liquid error' -%}{{ ecom_header_content }}{%- endunless -%}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_button }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com">
+    <link rel="preconnect" href="https://fonts.shopifycdn.com">
+    <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com">
+    <link rel="dns-prefetch" href="https://ajax.googleapis.com">
+    <link rel="dns-prefetch" href="https://maps.googleapis.com">
+    <link rel="dns-prefetch" href="https://maps.gstatic.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.css">
+    {%- if settings.favicon != blank -%}
+      <link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png">
+    {%- endif -%}
+
+    <!-- Swiper CSS CDN -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    <!-- Slick CSS CDN -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.min.js"></script>
+    <!-- Swiper JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+    {%- render 'seo-title' -%}
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {%- render 'social-meta-tags' -%}
+
+    {% if settings.theme_version == 'v2' %}
+      {%- render 'font-face-v2' -%}
+      {{ 'theme-v2.css' | asset_url | stylesheet_tag: preload: true }}
+      {%- render 'css-variables-v2' -%}
+    {% else %}
+      {%- render 'font-face' -%}
+      {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
+      {{ 'custom.css' | asset_url | stylesheet_tag: preload: true }}
+      {%- render 'css-variables' -%}
+    {% endif %}
+
+    {% if page.handle contains 'carnival' %}
+    {% endif %}
+
+    <!-- jQuery CDN -->
+    {% comment %} <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script> {% endcomment %}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+
+      window.theme = window.theme || {};
+      theme.routes = {
+        home: "{{ routes.root_url }}",
+        cart: "{{ routes.cart_url | append: '.js' }}",
+        cartPage: "{{ routes.cart_url }}",
+        cartAdd: "{{ routes.cart_add_url | append: '.js' }}",
+        cartChange: "{{ routes.cart_change_url | append: '.js' }}",
+        search: "{{ routes.search_url }}"
+      };
+      theme.strings = {
+        soldOut: {{ 'products.product.sold_out' | t | json }},
+        unavailable: {{ 'products.product.unavailable' | t | json }},
+        inStockLabel: {{ 'products.product.in_stock_label' | t | json }},
+        stockLabel: {{ 'products.product.stock_label' | t: count: '[count]' | json }},
+        willNotShipUntil: {{ 'products.product.will_not_ship_until' | t: date: '[date]' | json }},
+        willBeInStockAfter: {{ 'products.product.will_be_in_stock_after' | t: date: '[date]' | json }},
+        waitingForStock: {{ 'products.product.waiting_for_stock' | t | json }},
+        cartSavings: {{ 'cart.general.savings_html' | t: savings: '[savings]' | json }},
+        cartEmpty: {{ 'cart.general.empty' | t | json }},
+        cartTermsConfirmation: {{ 'cart.general.terms_confirm' | t | json }},
+        searchCollections: {{ 'general.search.collections' | t | json }},
+        searchPages: {{ 'general.search.pages' | t | json }},
+        searchArticles: {{ 'general.search.articles' | t | json }}
+      };
+      theme.settings = {
+        dynamicVariantsEnable: true,
+        cartType: {{ settings.cart_type | json }},
+        isCustomerTemplate: {% if request.page_type contains 'customers/' %}true{% else %}false{% endif %},
+        moneyFormat: {{ shop.money_format | json }},
+        predictiveSearch: {{ settings.predictive_search_enabled }},
+        predictiveSearchType: {{ settings.search_type | json }},
+        quickView: {{ settings.quick_shop_enable }},
+        themeName: 'Motion',
+        themeVersion: "9.0.0"
+      };
+    </script>
+
+    {{ content_for_header }}
+
+    <script src="{{ 'vendor-scripts-v14.js' | asset_url | split: '?' | first }}" defer="defer"></script>
+
+    {%- if shop.enabled_currencies.size > 1 -%}
+      <link rel="stylesheet" href="{{ 'country-flags.css' | asset_url | split: '?' | first }}">
+    {%- endif -%}
+    {{ 'ajaxinate.min.js' | asset_url | script_tag }}
+    {% if settings.theme_version == 'v2' %}
+      <script src="{{ 'theme-v2.js' | asset_url }}" defer="defer"></script>
+    {% else %}
+      <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+    {% endif %}
+
+    {%- if request.page_type contains 'customers/' -%}
+      <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer="defer"></script>
+    {%- endif -%}
+
+    {{ shop.metafields.loox.global_html_head }}
+    {% render 'judgeme_core' %}
+    {% if template.name == 'index' %}
+      <style>
+          body div[data-section-type="featured-collection"] div[data-aos="row-of-3"] .hover-button {
+            top: 76%;
+        }
+      </style>
+    {% endif %}
+    {% render 'tracker-head' %}
+
+    <script type="application/ld+json">
+      {
+        "@context": "http://schema.org",
+        "@type": "WebSite",
+        "url": "https://sylvi.in/",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://sylvi.in/search?keywords={keywords}&TID=GS:searchbox",
+          "query-input": "required name=keywords"
+        }
+      }
+    </script>
+    {% if template.name == 'index' %}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": ["LocalBusiness", "Corporation", "Brand", "Store", "OnlineStore"],
+          "name": "Sylvi",
+          "description": "Buy best watches for men and women online at Sylvi, the leading Surat watch brand. Shop premium timepieces to enhance your wristwear style with elegance and precision. Order online across India or visit our store in Surat.",
+          "url": "https://sylvi.in/",
+          "logo": "https://sylvi.in/cdn/shop/files/Sylvi_Logo_Horizontal_b98e1642-a658-4df5-9ace-cd987eba372f_150x.png",
+          "image": "https://sylvi.in/cdn/shop/files/Sylvi_Watch_Official_Site_-_Find_Best_Watches_for_Men.webp?v=1695194791",
+          "telephone": "+91-9687660234",
+          "email": "customercare@sylvi.in",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "4002, 4th floor (Near Lift No. 5) Silver Business Point Nr Uttran Amroli ROB, Amroli - Utran Rd, Approch, Uttran",
+            "addressLocality": "Surat",
+            "addressRegion": "Gujarat",
+            "postalCode": "394101",
+            "addressCountry": "IN"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 21.23337653,
+            "longitude": 72.86389583
+          },
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+              "opens": "09:00",
+              "closes": "18:00"
+            }
+          ],
+          "sameAs": [
+            "https://www.facebook.com/sylvi.in",
+            "https://instagram.com/sylvi.in",
+            "https://x.com/Sylvi_in",
+            "https://in.linkedin.com/company/sylvi",
+            "https://www.youtube.com/@sylvi-watch",
+            "https://in.pinterest.com/sylvi_in/",
+            "https://whatsapp.com/channel/0029VaFVjbD96H4KLNOGBC20",
+            "https://t.me/s/sylvi_watch"
+          ],
+          "paymentAccepted": "Visa, Cash, Mastercard, UPI, PayPal, COD",
+          "priceRange": "$$",
+          "founder": [
+            {
+              "@type": "Person",
+              "name": "Ishan Kukadia"
+            },
+            {
+              "@type": "Person",
+              "name": "Krushna Ghevariya"
+            }
+          ],
+          "foundingDate": "2015",
+          "areaServed": [
+            {
+              "@type": "GeoCircle",
+              "geoMidpoint": {
+                "@type": "GeoCoordinates",
+                "latitude": 21.1702,
+                "longitude": 72.8311
+              },
+              "geoRadius": 25000
+            },
+            {
+              "@type": "Country",
+              "name": "India"
+            }
+          ],
+          "offers": {
+            "@type": "Offer",
+            "name": "Flat 10% off on selected watches",
+            "discountCode": "SYLVI010"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "deliveryTime": "3-5 business days for metro cities, 5-7 business days for remote areas"
+          },
+          "googleBusinessProfileServices": [
+            "Watches for Men",
+            "Watches for Women",
+            "Premium Watches",
+            "Luxury Watches",
+            "Affordable Watches"
+          ],
+          "servicesOffered": ["Watch Manufacturing", "Repairs", "Online Store"],
+          "hasOfferCatalog": [
+            {
+              "@type": "OfferCatalog",
+              "name": "Chronograph Watches",
+              "url": "https://sylvi.in/collections/chronograph-watches"
+            },
+            {
+              "@type": "OfferCatalog",
+              "name": "Watch Accessories",
+              "url": "https://sylvi.in/collections/watch-accessories"
+            },
+            { "@type": "OfferCatalog", "name": "Sports Watches", "url": "https://sylvi.in/collections/sports-watches" },
+            {
+              "@type": "OfferCatalog",
+              "name": "Watches for Men",
+              "url": "https://sylvi.in/collections/watches-for-men"
+            },
+            { "@type": "OfferCatalog", "name": "Analog Watches", "url": "https://sylvi.in/collections/analog-watches" },
+            {
+              "@type": "OfferCatalog",
+              "name": "Analog Digital Watches",
+              "url": "https://sylvi.in/collections/analog-digital-watches"
+            },
+            {
+              "@type": "OfferCatalog",
+              "name": "Sylvi Watches & Straps Collection",
+              "url": "https://sylvi.in/collections/all"
+            },
+            {
+              "@type": "OfferCatalog",
+              "name": "Watches for Women",
+              "url": "https://sylvi.in/collections/watches-for-women"
+            }
+          ]
+        }
+      </script>
+    {% endif %}
+    <!-- Google tag (gtag.js) -->
+    <script async data-src="https://www.googletagmanager.com/gtag/js?id=G-JLV3KF35R8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-JLV3KF35R8', { groups: 'GA4' });
+    </script>
+
+    <script>
+      $(document).ready(function () {
+        $(document).on('mouseenter', '.product-card-variant', function () {
+          var newSrc = $(this).attr('data-id');
+          console.log(newSrc);
+          $(this).parents('.grid-product__content').find('.top-var-hover-image').css({
+            display: 'none',
+          });
+          $(`.var-id-${newSrc}`).css('display', 'block');
+        });
+      });
+    </script>
+
+    <style>
+      {% if template contains 'linieform' %}
+        h1 {
+          font-size: 20px !important;
+        }
+        h3 {
+          font-size: 16px !important;
+        }
+        p {
+          font-size: 12px !important;
+        }
+        h2:not(.form-followa .content-title-desk h2) {
+          font-size: 18px !important;
+        }
+        body {
+          overflow-x: hidden;
+        }
+      {% endif %}
+      .image-content-box a {
+        background: #616161;
+        padding: 5px 20px;
+        margin-top: 10px;
+        display: inline-block;
+      }
+      .watch-information .content-title a {
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 400;
+        display: block;
+        transition: 0.2s ease;
+        padding: 4px 14px !important;
+        width: max-content;
+        margin: 10px auto 0;
+        background: #616161;
+      }
+      .coming-soon .content-title a {
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 400;
+        display: block;
+        transition: 0.2s ease;
+        padding: 4px 14px !important;
+        width: max-content;
+        margin: 10px auto 0;
+        background: #616161;
+      }
+      .watch-information .content-title h2:after {
+        bottom: -40px;
+      }
+    </style>
+  </head>
+
+  <body
+    class="{{ template | replace: '.', '_' | handelize }} template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}{% if request.path == '/challenge' %} template-challange{% endif %}"
+    data-transitions="{{ settings.animate_page_transitions }}"
+    data-type_header_capitalize="{{ settings.type_header_capitalize }}"
+    data-type_base_accent_transform="{{ settings.type_base_accent_transform }}"
+    data-type_header_accent_transform="{{ settings.type_header_accent_transform }}"
+    data-animate_sections="{{ settings.animate_sections }}"
+    data-animate_underlines="{{ settings.animate_underlines }}"
+    data-animate_buttons="{{ settings.animate_buttons }}"
+    data-animate_images="{{ settings.animate_images }}"
+    data-animate_page_transition_style="{{ settings.animate_page_transition_style }}"
+    data-type_header_text_alignment="{{ settings.type_headers_align_text }}"
+    data-animate_images_style="{{ settings.animate_images_style | default: "zoom-fade" }}"
+    data-free-product-id="{{ settings.freeProduct_id.selected_or_first_available_variant.id }}"
+  >
+    {% render 'tracker-body' %}
+
+    {% unless template.name == 'index' %}
+      {% render 'timer-popup' %}
+    {% endunless %}
+
+    {% if settings.animate_page_transitions %}
+      <script type="text/javascript">
+        window.setTimeout(function () {
+          document.body.className += ' loaded';
+        }, 25);
+      </script>
+    {% endif %}
+
+    <a class="in-page-link visually-hidden skip-link" href="#MainContent">
+      {{- 'general.accessibility.skip_to_content' | t -}}
+    </a>
+
+    <div id="PageContainer" class="page-container">
+      <div class="transition-body">
+        {% if settings.theme_version == 'v2' %}
+          {%- sections 'header-group-v2' -%}
+          {%- sections 'popup-group-v2' -%}
+          <main class="main-content" id="MainContent">
+            {{ content_for_layout }}
+          </main>
+          {%- sections 'footer-group-v2' -%}
+        {% else %}
+          {% section 'announcement-bar-slider' %}
+          {% assign header_style = settings.header_style | default: 'default' %}
+          {% if header_style == 'v2' %}
+            {% section 'header-v2' %}
+          {% else %}
+            {% section 'header' %}
+          {% endif %}
+          {% section 'newsletter-popup' %}
+          <main class="main-content" id="MainContent">
+            {{ content_for_layout }}
+          </main>
+          {% assign footer_style = settings.footer_style | default: 'default' %}
+          {% section 'footer-promotions' %}
+          {% if footer_style == 'v2' %}
+            {% section 'footer-v2' %}
+          {% else %}
+            {% section 'footer' %}
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+    {% if settings.theme_version == 'v2' %}
+      {%- liquid
+        render 'video-modal-v2'
+        render 'photoswipe-template-v2'
+        render 'tool-tip-v2'
+      -%}
+    {% else %}
+      {%- liquid
+        render 'video-modal'
+        render 'photoswipe-template'
+        render 'tool-tip'
+      -%}
+    {% endif %}
+
+    {{ shop.metafields.loox.global_html_body | replace: 'src=', 'data-src=' }}
+    <!-- WhatsApp Widget -->
+    {% comment %}{% render 'widget-tellephant' %}{% endcomment %}
+    {% case settings.checkout_method %}
+      {% when 'gokwik' %}
+        {% render 'gokwik' %}
+        <!-- Render the Gokwik checkout script if selected -->
+      {% when 'magic_checkout' %}
+        {% render 'razorpay-magic-checkout' %}
+        {% render 'razorpay-magic-sso' %}
+      {% when 'native_checkout' %}
+        {% comment %} No external checkout script for product page {% endcomment %}
+    {% endcase %}
+
+    {% render 'snapmint' %}
+    {% if template.name == 'product' %}
+      <script src="{{ 'sticky-add-to-cart.js' | asset_url }}" defer="defer"></script>
+      <script src="{{ 'realtime.js' | asset_url }}" defer="defer"></script>
+    {% endif %}
+    {% comment %}<script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>{% endcomment %}
+    <script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
+    {% render 'tracker-footer' %}
+    {% comment %}
+      {{ 'booster-page-speed-optimizer.js' | asset_url | script_tag }}
+      {{ '//cdn.shopify.com/s/files/1/0194/1736/6592/t/1/assets/booster-page-speed-optimizer.js?23' | script_tag }}
+    {% endcomment %}
+
+    <script>
+      // $(document).ready(function() {
+      //   $.ajax({
+      //     url: '/cart.js',
+      //     type: 'GET',
+      //     dataType: 'json',
+      //     success: function(response) {
+      //       const filteredItems = response.items.filter(item => item.id === 42087125221585);
+      //       const totalCount = filteredItems.reduce((total, item) => total + item.quantity, 0);
+      //       console.log('Total count:', totalCount);
+      //     }
+      //   });
+
+      // });
+    </script>
+
+    {% if template == 'index' and settings.index_notice_popup == true %}
+      {% render 'index-info-popup' %}
+    {% endif %}
+
+    {% render 'razorpay-magic-sso' %}
+    {% assign selected_section = settings.section_display %}
+    {% if settings.enable_effect %}
+      {% if selected_section == 'sale-fraction' %}
+        {% render 'sale-frection' %}
+      {% elsif selected_section == 'snowfall' %}
+        {% render 'snowfall' %}
+      {% endif %}
+    {% endif %}
+    <script>
+      (function () {
+        // 1) Your custom button (edit text/action)
+        const BTN_HTML = `
+        <button data-gk-injected="pre-checkout"
+                type="button"
+                class="pre-checkout-btn"
+                style="width:100%;display:block;background:#000;color:#fff;border:0;
+                      padding:14px 16px;margin:8px 0 12px;border-radius:10px;
+                      font-weight:600;cursor:pointer;">
+          View Offers
+        </button>
+      `;
+
+        // 2) Optional: on click
+        function bindClick(parent) {
+          const btn = parent.querySelector('[data-gk-injected="pre-checkout"]');
+          if (btn && !btn.dataset.bound) {
+            btn.dataset.bound = '1';
+            btn.addEventListener('click', function () {
+              // TODO: your action
+              // window.location.href = '/collections/all';
+              console.log('[GK] View Offers clicked');
+            });
+          }
+        }
+
+        // 3) Insert directly ABOVE .gokwik-checkout (inside the same footer wrapper)
+        function insertBtn() {
+          // Drawer footer container from your DOM
+          const footerWrapper = document.querySelector('.sidecart-footer-wrapper');
+          if (!footerWrapper) return false;
+
+          // The specific container that holds the Estimated Total + Checkout
+          const btnWrapper = footerWrapper.querySelector('.gokwik-button-wrapper');
+          if (!btnWrapper) return false;
+
+          // The GoKwik checkout block (anchor for insertion)
+          const checkoutBlock = btnWrapper.querySelector('.gokwik-checkout');
+          if (!checkoutBlock) return false;
+
+          // Avoid duplicates (ensure button lives in the same wrapper)
+          if (!btnWrapper.querySelector('[data-gk-injected="pre-checkout"]')) {
+            // Insert INSIDE the drawer, right before the checkout block
+            checkoutBlock.insertAdjacentHTML('beforebegin', BTN_HTML);
+            bindClick(btnWrapper);
+            console.log('[GK] Inserted button above .gokwik-checkout');
+          }
+          return true;
+        }
+
+        // 4) Keep it there even when the app re-renders / drawer opens again
+        document.addEventListener('DOMContentLoaded', function () {
+          insertBtn();
+
+          // Observe only the drawer area (faster + reliable)
+          const root = document.querySelector('.sidecart') || document.body;
+          const mo = new MutationObserver(function () {
+            insertBtn();
+          });
+          mo.observe(root, { childList: true, subtree: true });
+
+          // Poll as fallback for delayed mount
+          let tries = 0;
+          const t = setInterval(function () {
+            if (insertBtn() || ++tries > 40) clearInterval(t);
+          }, 150);
+        });
+      })();
+    </script>
+
+    <!-- Theme Toggle Button -->
+    <button
+      id="theme-toggle"
+      aria-label="Toggle light/dark mode"
+      style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; width: 50px; height: 50px; border-radius: 50%; border: none; cursor: pointer; background: var(--btn-bg); color: var(--btn-text); font-size: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.15); transition: all 0.3s ease;"
+    >
+      <span class="theme-icon-light" style="display: {% if settings.light_btn_bg %}block{% else %}none{% endif %};"
+        >&#9728;</span
+      >
+      <span class="theme-icon-dark" style="display: none;">&#9790;</span>
+    </button>
+
+    <script>
+      (function () {
+        // Theme Toggle Functionality
+        const toggleBtn = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        const iconLight = toggleBtn.querySelector('.theme-icon-light');
+        const iconDark = toggleBtn.querySelector('.theme-icon-dark');
+
+        // Check for saved theme preference or default to light
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', savedTheme);
+        updateToggleButton(savedTheme);
+
+        function updateToggleButton(theme) {
+          if (theme === 'dark') {
+            iconLight.style.display = 'none';
+            iconDark.style.display = 'block';
+          } else {
+            iconLight.style.display = 'block';
+            iconDark.style.display = 'none';
+          }
+        }
+
+        toggleBtn.addEventListener('click', function () {
+          const current = html.getAttribute('data-theme');
+          const newTheme = current === 'dark' ? 'light' : 'dark';
+          html.setAttribute('data-theme', newTheme);
+          localStorage.setItem('theme', newTheme);
+          updateToggleButton(newTheme);
+        });
+
+        // Sync toggle button state when theme changes externally
+        const observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (mutation) {
+            if (mutation.attributeName === 'data-theme') {
+              const theme = html.getAttribute('data-theme');
+              updateToggleButton(theme);
+            }
+          });
+        });
+        observer.observe(html, { attributes: true });
+      })();
+    </script>
+
+    {%- capture ecom_footer_content -%}{%- render 'ecom_footer' -%}{%- endcapture -%}
+    {%- unless ecom_footer_content contains 'Liquid error' -%}{{ ecom_footer_content }}{%- endunless -%}
+  </body>
+</html>

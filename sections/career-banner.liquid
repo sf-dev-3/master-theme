@@ -1,0 +1,165 @@
+{% style %}
+    @font-face {
+      font-family: 'Segatha';
+      src: url('https://cdn.shopify.com/s/files/1/0571/6223/6113/files/Segatha.woff2?v=1703162779') format('woff2'),
+          url('https://cdn.shopify.com/s/files/1/0571/6223/6113/files/Segatha.woff?v=1703162779') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    .career-banner-section {
+      background: #000;
+      color: #FFF;
+      text-align: center;
+      padding: 92px 44px 20px;
+    }
+    .career-banner-section .image-wrapper {
+      position: relative;
+      padding-bottom: 25.5%;
+      max-width: 384px;
+      margin: 0 auto;
+    }
+    .career-banner-section .image-wrapper .image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      fill: #FFF;
+    }
+    .career-banner-heading {
+      font-size: 68px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: normal;
+      margin: 0;
+      margin-top: 50px;
+    }
+    .career-banner-heading span {
+      font-family: 'Segatha';
+    }
+    .career-banner-sub-heading {
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: uppercase;
+      margin: 15px 0 0 0;
+    }
+    .career-banner-content {
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: normal;
+      text-align: right;
+      margin: 0;
+    }
+  .career-banner-section .image-wrapper video {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      top: 0;
+  }
+
+
+      .desktop-hide {
+        display: none;
+      }
+      .mobile-hide {
+        display: block;
+      }
+    @media only screen and (max-width: 768px) {
+      .desktop-hide {
+        display: block;
+      }
+      .mobile-hide {
+        display: none;
+      }
+
+      .career-banner-section {
+        padding: 60px 18px 14px;
+      }
+      .career-banner-section .image-wrapper {
+        padding-bottom: 50%;
+      }
+      .career-banner-heading {
+        font-size: 38px;
+        margin-top: 70px;
+        margin-bottom: 5px;
+      }
+      .career-banner-sub-heading {
+        font-size: 30px;
+      }
+      .career-banner-content {
+        font-size: 22px;
+      }
+    }
+{% endstyle %}
+<h1 style="display: none;">Sylvi Careers | Jobs in Surat</h1>
+<section class="career-banner-section">
+  <div class="image-wrapper">
+    {% if section.settings.image_for_desktop != blank %}
+      {% if section.settings.image_for_desktop != blank %}
+        <img
+          class="image mobile-hide"
+          src="{{ section.settings.image_for_desktop | image_url }}"
+          width="auto"
+          height="auto"
+          alt="{{ section.settings.image_for_desktop.alt }}"
+        >
+      {% else %}
+        {{ 'image' | placeholder_svg_tag: 'image mobile-hide' }}
+      {% endif %}
+
+      {% if section.settings.image_for_mobile != blank %}
+        <img
+          class="image desktop-hide"
+          src="{{ section.settings.image_for_mobile | image_url }}"
+          width="auto"
+          height="auto"
+          alt="{{ section.settings.image_for_mobile.alt }}"
+        >
+      {% else %}
+        {{ 'image' | placeholder_svg_tag: 'image desktop-hide' }}
+      {% endif %}
+    {% else %}
+      {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false }}
+    {% endif %}
+  </div>
+  <h2 class="career-banner-heading">It’s <span>Time</span></h2>
+  <h2 class="career-banner-sub-heading">to Build Futures at SYLVI</h2>
+  <p class="career-banner-content">#DreamCity</p>
+</section>
+
+{% schema %}
+{
+  "name": "Career banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_for_desktop",
+      "label": "Image for Desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_for_mobile",
+      "label": "Image for Mobile"
+    },
+    {
+      "id" : "video",
+      "type" : "video",
+      "label" : "Video"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Career banner"
+    }
+  ]
+}
+{% endschema %}

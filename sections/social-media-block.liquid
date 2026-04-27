@@ -1,0 +1,123 @@
+<style>
+.media-with-detail {
+  height: 100%;
+  border: .1rem solid #000;
+  background: #000;
+  display: block;
+  color: #fff;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 22px;
+  transition: color .3s ease, background .3s ease;
+}
+.social-media-section .page-width {
+  max-width: 1131px;
+  padding: 0 10px;
+}
+.media-with-detail:hover{
+  background: #fff;
+  color: #000;
+}
+.media-with-detail:hover svg path {
+  fill: #000;
+  stroke: #000;
+}
+.media-with-detail svg {
+  margin-bottom: 15px;
+}
+.media-block {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding-top: 50px;
+  position: relative;
+  margin: 50px 0;
+}
+.media-block:before {
+  content: '';
+  clip-path: polygon(0% 0%, 0% 100%, calc(50% - 1.5rem) 100%, calc(50% - 1.5rem) 0, calc(50% + 1.5rem) 0, calc(50% + 1.5rem) 100%, calc(50% - 1.5rem) 100%, calc(50% - 1.5rem) 100%, 100% 100%, 100% 0%);
+  margin-bottom: 5rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  height: .1rem;
+  background: rgba(0, 0, 0, .25);
+  width: 100%;
+}
+p.media-name {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 21px;
+  margin-bottom: 2px;
+}
+span.followers {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+@media screen and (max-width:1024px){
+  .media-block {
+    gap: 10px;
+  }
+}
+@media screen and (max-width:650px){
+  .media-block {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 10px;
+  }
+}
+</style>
+
+<section class="social-media-section">
+  <div class="page-width">
+    <div class="media-block">
+      {% for block in section.blocks %}
+        <a href="{% if block.settings.url != blank %}{{ block.settings.url }}{% else %}javascript:void(0);{% endif %}" class="media-with-detail">
+          {{ block.settings.media_logo }}
+          <p class="media-name">{{ block.settings.media_name }}</p>
+          <span class="followers">{{ block.settings.followers }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Social media",
+    "settings": [],
+    "blocks": [{
+      "type": "block",
+      "name": "Block",
+      "settings": [
+        {
+          "type": "html",
+          "id": "media_logo",
+          "label": "Media logo"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        },
+        {
+          "type": "text",
+          "id": "media_name",
+          "label": "Media Name"
+        },
+        {
+          "type": "text",
+          "id": "followers",
+          "label": "Followers Number"
+        }
+      ]
+    }],
+    "presets": [
+      {
+        "name": "Social media"
+      }
+    ]
+  }
+{% endschema %}

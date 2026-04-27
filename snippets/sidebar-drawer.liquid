@@ -1,0 +1,82 @@
+<style>
+  .drawer__scrollable .collection-image {
+    padding: 30px 0 0;
+  }
+  .more-filter {
+    margin: 10px 0 0;
+    border-top: 1px solid #e8e8e1;
+    padding: 30px 0 0;
+    text-align: center;
+  }
+  .more-filter button {
+      background: #000;
+      border: none;
+      color: #fff;
+      padding: 10px;
+      font-size: 16px;
+      width: 100%;
+      font-family: Futura;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      max-width: 80%;
+      margin: 0 auto;
+  }
+  .more-filter.hide-btn, form.filter-form .filter-block{
+      display: none;
+  }
+  form.filter-form .filter-block:first-child, form.filter-form .filter-block:nth-child(2),
+  form.filter-form .filter-block:nth-child(3), form.filter-form .filter-block:nth-child(4){
+    display: block;
+  }
+  form.filter-form.show-filter .filter-block {
+    display: block;
+  }
+</style>
+
+{%- assign animation_row = 1 -%}
+
+<div id="FilterDrawer" class="drawer drawer--left">
+  <div class="drawer__contents">
+    <div class="drawer__fixed-header">
+      <div class="drawer__header appear-animation appear-delay-{{ animation_row }}">
+        <div class="h2 drawer__title">
+          {{ 'collections.filters.title_tags' | t }}
+        </div>
+        <div class="drawer__close">
+          <button type="button" class="drawer__close-button js-drawer-close">
+            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64"><path d="M19 17.61l27.12 27.13m0-27.12L19 44.74"/></svg>
+            <span class="icon__fallback-text">{{ 'general.drawers.close_menu' | t }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    {%- assign animation_row = animation_row | plus: 1 -%}
+    <div class="drawer__scrollable appear-animation appear-delay-{{ animation_row }}">
+      {%- render 'collection-sidebar-filters', location: 'SidebarDrawer', section: section, collection: collection -%}
+      <div class="more-filter"><button>More Filter</button></div>
+      <a href="{{ section.settings.sidebar_image_link }}">
+      <div class="collection-image">
+          {% if section.settings.collection_filter_image !=blank %}
+              <div class="image">
+                  <img src="{{ section.settings.collection_filter_image | img_url: 'master' }}" alt="{{ section.settings.collection_filter_image_alt }}">
+              </div>
+          {% else %}
+              <div class="video">
+                  <iframe src="{{ section.settings.youtube_video_link }}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+          {% endif %}
+      </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // More filter button
+    $(document).ready(function() {
+      $(document).on("click", ".more-filter", function() {
+        $(".more-filter").addClass("hide-btn");
+        $(".filter-form").addClass("show-filter");
+      });
+   });
+</script>

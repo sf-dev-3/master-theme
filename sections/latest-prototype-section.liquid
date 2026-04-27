@@ -1,0 +1,132 @@
+<style>
+section.latest-prototype-section {
+    padding: 40px 0;
+}
+.latest-prototype-section .container {
+    max-width: 1000px;
+}
+.latest-prototype-section .section-title {
+    text-align: center;
+    padding: 0 0 50px;
+}
+.latest-prototype-section .section-title h2 {
+    line-height: 30px;
+    font-size: 30px;
+    margin: 0;
+}
+.latest-prototype-section .collection-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* gap: 50px;*/
+    row-gap: 50px;
+}
+.latest-prototype-section .collection-list .collection-box {
+    text-align: center;
+    padding:0 25px;
+}
+.latest-prototype-section .collection-list .collection-box img {
+    border-radius: 50%;
+    width: 100%;
+    max-width: 90%;
+}
+.latest-prototype-section .collection-list .collection-box h2 {
+    text-align: center;
+    margin: 20px auto;
+    font-size: 30px;
+    font-family: 'Futura';
+    font-weight: 400;
+    letter-spacing: 0;
+    max-width: 300px;
+}
+.latest-prototype-section .collection-list .collection-box a.buy-now-button {
+    font-size: 20px;
+    padding: 10px 30px;
+    background-color: #000;
+    color: #fff;
+    border-radius: 15px;
+    font-weight: 600;
+    display: inline-block;
+}
+@media screen and (max-width: 991px){
+    .latest-prototype-section .collection-list .collection-box h2{
+        font-size: 20px;
+    }
+}
+@media screen and (max-width: 767px){
+    .latest-prototype-section .collection-list{
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    .latest-prototype-section .section-title h2{
+        font-size: 20px;
+    }
+    .latest-prototype-section .collection-list .collection-box{
+        padding: 0;
+    }
+}
+</style>
+
+<section class="latest-prototype-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>{{ section.settings.section_title }}</h2>
+        </div>
+        <div class="collection-list">
+            {% for block in section.blocks %}
+                <div class="collection-box">
+                    <a href="{{ block.settings.collection_url }}">
+                        <img src="{{ block.settings.collection_image | img_url: 'master' }}" alt="{{ block.settings.collection_image.alt }}">
+                    </a>
+                    <h2>{{ block.settings.collection_title }}</h2>
+                    <a href="{{ block.settings.collection_url }}" class="buy-now-button">{{ block.settings.collection_button_text }}</a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "Latest Prototype Section",
+    "settings": [
+        {
+            "id" : "section_title",
+            "type" : "text",
+            "label" : "Section Title"
+        }
+    ],
+    "blocks":[
+        {
+            "name": "Image",
+            "type": "image",
+            "settings":[
+                {
+                    "id" : "collection_image",
+                    "type" : "image_picker",
+                    "label" : "Collection Image"
+                },
+                {
+                    "id" : "collection_title",
+                    "type" : "text",
+                    "label" : "Collection Title"
+                },
+                {
+                    "id" : "collection_button_text",
+                    "type" : "text",
+                    "label" : "Collection Button Text"
+                },
+                {
+                    "id" : "collection_url",
+                    "type" : "url",
+                    "label" : "Collection Link"
+                }
+            ]
+        }
+    ],
+    "presets" :[
+        {
+            "name":"Latest Prototype Section"
+        }
+    ]
+}
+{% endschema %}

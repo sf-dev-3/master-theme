@@ -1,0 +1,125 @@
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+
+<style>
+  {% for block in section.blocks %}
+    .announcement__text--{{ forloop.index }} {
+      {% if block.settings.background_color %}
+        background-color: {{ block.settings.background_color }};
+      {% else %}
+        background-color: {{ section.settings.custom_background_color | default: "#1c1d1d" }};
+      {% endif %}
+
+      {% if block.settings.text_color %}
+        color: {{ block.settings.text_color }};
+      {% else %}
+        color: {{ section.settings.color_announcement_text | default: "#ffffff" }};
+      {% endif %}
+    }
+  {% endfor %}
+  .announcement .swiper-wrapper .swiper-slide{
+    padding:0;
+  }
+</style>
+
+<section class="announcement{% if section.settings.announcement_closable %} announcement--closable{% endif %}">
+  {% if section.settings.announcement_closable %}
+    <button type="button" class="announcement__close" onclick="this.closest('.announcement').style.display='none';">
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        role="presentation"
+        class="icon icon-close"
+        viewBox="0 0 64 64"
+        width="16"
+        height="16"
+      >
+        <path d="M19 17.61l27.12 27.13m0-27.12L19 44.74" stroke="{{ section.settings.text_color }}" stroke-width="4" fill="none"/>
+      </svg>
+    </button>
+  {% endif %}
+
+  <div class="swiper announcement-slider">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        <div class="swiper-slide">
+          <span class="announcement__text announcement__text--{{ forloop.index }}">
+            {{ block.settings.slide_text | strip_html }}
+          </span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Swiper JS -->
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    new Swiper('.announcement-slider', {
+      loop: true,
+      speed: 500,
+      slidesPerView: 1,
+      spaceBetween: 0,
+      autoplay: {{ section.settings.autoplay_enabled | json }} ? {
+        delay: 2500,
+        disableOnInteraction: false
+      } : false,
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Announcement Slider",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "announcement_closable",
+      "label": "Enable Closable Announcement",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_enabled",
+      "label": "Enable Autoplay",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Text Slide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "slide_text",
+          "label": "Announcement Text"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Background Color for This Slide",
+          "default": "#333333"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color for This Slide",
+          "default": "#ffffff"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Text Slider",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

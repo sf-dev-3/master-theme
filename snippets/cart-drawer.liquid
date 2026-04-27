@@ -1,0 +1,256 @@
+<style>
+  /* Trust Badge css start */
+  .btn-text{
+
+  }
+  .drawer__fixed-header .trust-badge {
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+  }
+  .drawer__fixed-header .trust-badge .trust-icon img {
+      width: 35px;
+      margin: 0 auto 10px;
+      display: block;
+      height: 35px;
+  }
+  .drawer__fixed-header .trust-badge .trust-icon h3 {
+      font-size: 13px;
+      line-height: 15px;
+      text-align: center;
+      margin: 0;
+      font-weight: 400;
+  }
+  .drawer__fixed-header .trust-badge .trust-icon h3 b {
+      display: inline-block;
+      width: 100%;
+      line-height: 10px;
+  }
+  .drawer__fixed-header{
+      height: auto;
+  }
+  .instant-pay-button {
+      padding: 5px 10px;
+  }
+  .instant-pay-button span.btn-text {
+      display: flex;
+      flex-direction: column;
+      width: 80%;
+      margin: 0 auto;
+  }
+  .instant-pay-button span.btn-text span:first-child {
+      font-size: 16px;
+      display: inline-block;
+      width: 100%;
+      text-align: left;
+      text-transform: uppercase;
+  }
+  .instant-pay-button span.btn-text span:nth-child(2) {
+      font-size: 10px;
+      line-height: 10px;
+      text-align: left;
+      width: 100%;
+      display: inline-block;
+  }
+  /* Trust Badge css end */
+</style>
+{% if settings.cart_type == 'drawer' %}
+  <div id="CartDrawer" class="drawer drawer--right">
+    <form id="CartDrawerForm" action="{{ routes.cart_url }}" method="post" novalidate class="drawer__contents">
+      <div class="drawer__fixed-header">
+        <div class="drawer__header appear-animation appear-delay-1">
+          <div class="drawer__title">{{ 'cart.general.title' | t }}</div>
+          <div class="drawer__close">
+            <button type="button" class="drawer__close-button js-drawer-close">
+              <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64">
+                <path d="M19 17.61l27.12 27.13m0-27.12L19 44.74"/>
+              </svg>
+              <span class="icon__fallback-text">{{ 'cart.general.close_cart' | t }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer__inner">
+        <div class="drawer__scrollable">
+
+          <!-- Free Shipping Section Start -->
+          <!-- {% assign cart_price = cart.total_price | divided_by: 100 %}
+          {% assign percentage_pre = cart_price | times: 100 %}
+          {% assign percentage_final = percentage_pre | divided_by: 2000 %}
+          {% if cart_price < 2000 %}
+            <p class="minus-price">
+              Unlock free shipping on your order by adding watches worth of Rs.{{ 2000 | minus: cart_price }} to your
+              cart!
+            </p>
+          {% else %}
+            <p class="minus-price">Woo Hoo!! You have unlocked Free Shipping.</p>
+          {% endif %}
+          <div class="progress-bar">
+            <span>Rs.0</span>
+            <div class="drawer-light-grey">
+              <div
+                class="drawer-blue"
+                style="width:{% if cart_price < 2000 %}{{ percentage_final }}{% else %}100{% endif %}%"
+                data="{{ cart.total_price }}"
+              ></div>
+            </div>
+            <span>Rs.2000</span>
+          </div> -->
+           <!-- Free Shipping Section End -->
+          <div data-products class="appear-animation appear-delay-2"></div>
+
+          {% if settings.cart_notes_enable %}
+            <div class="appear-animation appear-delay-3">
+              <label for="CartNoteDrawer">{{ 'cart.general.note' | t }}</label>
+              <textarea name="note" class="input-full cart-notes" id="CartNoteDrawer">{{ cart.note }}</textarea>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="drawer__footer appear-animation appear-delay-4">
+
+          <!-- Cart Frequently buy -->
+          {% render 'cart-also-bought' %}
+
+
+          <div data-discounts>
+            {% if cart.cart_level_discount_applications != blank %}
+              <div class="cart__item-sub cart__item-row">
+                <div>{{ 'cart.general.discounts' | t }}</div>
+                <div class="text-right">
+                  {% for cart_discount in cart.cart_level_discount_applications %}
+                    <div>{{ cart_discount.title }} (-{{ cart_discount.total_allocated_amount | money }})</div>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="cart__item-sub cart__item-row">
+            <div class="cart__subtotal">{{ 'cart.general.subtotal' | t }}</div>
+            <div data-subtotal>{{ cart.total_price | money }}</div>
+          </div>
+
+          <div class="cart__item-row cart__savings text-center hide" data-savings></div>
+
+          <div class="cart__item-row text-center ajaxcart__note">
+            <small>
+              {{ 'cart.general.shipping_at_checkout' | t -}}
+              <br>
+            </small>
+          </div>
+
+          {% if settings.cart_terms_conditions_enable %}
+            <div class="cart__item-row cart__terms">
+              <input type="checkbox" id="CartTermsDrawer" class="cart__terms-checkbox">
+              <label for="CartTermsDrawer">
+                {% if settings.cart_terms_conditions_page != blank %}
+                  {{ 'cart.general.terms_html' | t: url: settings.cart_terms_conditions_page.url }}
+                {% else %}
+                  {{ 'cart.general.terms' | t }}
+                {% endif %}
+              </label>
+            </div>
+          {% endif %}
+
+          <div class="order-confirm-section">
+            <div class="order-confirm-btn" style="padding-bottom:10px">
+              <p style="padding:10px 10px 0 10px">Confirm Order</p>
+
+            </div>
+            <div class="cart__checkout-wrapper">
+              {% comment %}
+                <button type="submit" name="checkout" data-terms-required="{{ settings.cart_terms_conditions_enable }}" class="btn cart__checkout">
+                  {{ 'cart.general.checkout' | t }}
+                </button>
+              {% endcomment %}
+
+              <button
+                type="button"
+                name="magic-checkout"
+                data-terms-required="{{ settings.cart_terms_conditions_enable }}"
+                class="btn cart__checkout instant-pay-button"
+                id="checkout_btn"
+              >
+                {{ 'cart.general.checkout' | t }}
+              </button>
+
+              {% render 'gokwik-checkout' %}
+              <!-- Magic Checkout 1CC Begins -->
+
+
+
+              {% comment %}
+                {%- if shop.metafields.magic_checkout.oneClickCheckoutEnabled == false -%}
+                                <button
+                                  type="submit"
+                                  name="checkout"
+                                  data-terms-required="{{ settings.cart_terms_conditions_enable }}"
+                                  class="btn cart__checkout"
+                                >
+                                  {{ 'cart.general.checkout' | t }}
+                                </button>
+                              {%- else -%}
+                                <button
+                                  type="submit"
+                                  onclick="openRzpCheckout(event)"
+                                  class="btn btn--full cart__checkout cart__checkout--ajax instant-pay-button"
+                                  name="checkout"
+                                >
+                                  <span class="btn-text">
+                                    <span>{{ settings.instant_pay_button_text }}</span>
+                                    <span>{{ settings.instant_pay_button_sub_text }}</span>
+                                  </span>
+                                  {% comment %}{% if settings.btnTxt %}{{settings.gk-merchant-btnText}}{%else%}{{ 'cart.general.checkout' | t }}{%endif%}{% endcomment %}
+                                </button>
+
+                {%- endif -%}
+              {% endcomment %}
+              <!-- Magic Checkout 1CC Ends -->
+
+              {% if additional_checkout_buttons and settings.cart_additional_buttons %}
+                <div class="additional-checkout-buttons additional-checkout-buttons--vertical">
+                  {{ content_for_additional_checkout_buttons }}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer__cart-empty appear-animation appear-delay-2">
+        <div class="drawer__scrollable">
+          {{ 'cart.general.empty' | t }}
+        </div>
+      </div>
+    </form>
+  </div>
+{% endif %}
+
+<script>
+  $(document).ready(function() {
+    $('#checkout_btn').click(function() {
+      if ($(this).is('[data-magic="inactive"]')) {
+        window.location = '/checkout';
+      } else {
+        openRzpCheckout();
+      }
+    });
+  });
+  // $(document).ready(function() {
+  //   $('#checkout_btn').html('<span class="btn-text"><span>Instant Pay</span><span>Credit / Debit / Pay Later / Wallets / UPI / COD</span></span>');
+  //     $('.order-confirm-btn').click(function() {
+  //         $('.order-confirm-section').toggleClass('active');
+  //     });
+  //   $('.magic-native-checkout-checkbox').change(function(){
+  //     if ($(this).is(":checked")) {
+  //         $('#checkout_btn').html('<span class="btn-text"><span>Pay via Giftcard</span></span>');
+  //         $('.gokwik-checkout').addClass('hide');
+  //       } else {
+  //         $('#checkout_btn').html('<span class="btn-text"><span>Instant Pay</span><span>Credit / Debit / Pay Later / Wallets / UPI / COD</span></span>');
+  //         $('.gokwik-checkout').removeClass('hide');
+  //       }
+  //   });
+  // });
+</script>

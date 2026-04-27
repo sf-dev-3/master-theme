@@ -1,0 +1,276 @@
+<style>
+  .massive-sale-section {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  .inner-base {
+    position: relative;
+    margin: auto;
+    max-width: max-content;
+    width: 100%;
+  }
+  .custome-page-width {
+    padding: 0 15px;
+  }
+  img.image-logo {
+    z-index: 2;
+    position: absolute;
+    top: 0%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  img.image-text {
+    top: auto;
+    position: absolute;
+    max-width: 70%;
+    width: 100%;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .time--content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 50%;
+    width: 100%;
+    transform: translate(-50%, -65%);
+  }
+  .time--content h2 {
+    margin: 0 auto;
+    background: #000;
+    width: 70px;
+    height: 70px;
+    text-align: center;
+    display: grid;
+    place-content: center;
+    color: white;
+    font-size: 32px;
+    font-weight: 100;
+    border-radius: 20%;
+  }
+  .time--content div {
+    text-align: center;
+    display: grid;
+    place-content: center;
+    gap: 0;
+  }
+  .time--content p {
+    text-transform: uppercase;
+    color: white;
+    text-align: center;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  .inner-base h3 {
+    position: absolute;
+    top: 73px;
+    left: 0;
+    right: 0;
+    color: #fff;
+    text-align: center;
+    left: 0;
+    font-size: 25px;
+  }
+  @media screen and (max-width: 767px){
+    .time--content h2 {
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+    }
+    .time--content p {
+      font-size: 9px;
+      margin: 5px 0 0;
+    }
+    img.image-logo {
+      max-width: 100px;
+    }
+    img.image-text {
+      max-width: 50%;
+    }
+    .time--content {
+      top: 58%;
+    }
+    .inner-base h3 {
+      font-size: 16px;
+      margin: 0;
+      top: 40px;
+    }
+  }
+  @media screen and (max-width: 375px) {
+    .time--content h2 {
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+    }
+    .time--content p {
+      display: none;
+    }
+  }
+</style>
+
+<div class="massive-sale-section">
+  <div class="custome-page-width">
+    <div class="inner-base">
+
+      <img class="image-logo" src="{{ section.settings.logo_img |  image_url  }}" width="auto" height="auto" alt="{{ section.settings.logo_img.alt }}" />
+      <img class="image-bg" src="{{ section.settings.red_bg | image_url }}" width="auto" height="auto" alt="{{ section.settings.red_bg.alt }}" />
+      <img class="image-text" src="{{ section.settings.massive_text | image_url }}" width="auto" height="auto" alt="{{ section.settings.massive_text.alt }}" />
+
+      <h3>SALE BEGINS IN...</h3>
+
+      <div class="time--content">
+        <div class="days">
+          <h2></h2>
+          <p>Days</p>
+        </div>
+        <div class="hours">
+          <h2></h2>
+          <p>Hours</p>
+        </div>
+        <div class="minuts">
+          <h2></h2>
+          <p>Minutes</p>
+        </div>
+        <div class="secounds">
+          <h2></h2>
+          <p>Seconds</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  $(document).ready(function () {
+    var startDate = '{{ section.settings.start_date }}';
+    var startTime = '{{ section.settings.start_time }}';
+    var endDate = '{{ section.settings.end_date }}';
+    var endTime = '{{ section.settings.end_time }}';
+    var startDateTimeStr = startDate + 'T' + startTime;
+    var endDateTimeStr = endDate + 'T' + endTime;
+    var startDateTime = new Date(startDateTimeStr);
+    var endDateTime = new Date(endDateTimeStr);
+
+    function padZero(num) {
+      return num < 10 ? '0' + num : num;
+    }
+
+    function updateCountdown() {
+      var now = new Date();
+      var timeRemaining = endDateTime - now;
+      if (timeRemaining <= 0) {
+        $('.massive-sale-section').hide();
+        $('.timer-popup').hide();
+        $('.days h2').text('00');
+        $('.hours h2').text('00');
+        $('.minuts h2').text('00');
+        $('.secounds h2').text('00');
+        return;
+      }
+      var days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+      var hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+      var seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+
+      $('.days h2').text(padZero(days));
+      $('.hours h2').text(padZero(hours));
+      $('.minuts h2').text(padZero(minutes));
+      $('.secounds h2').text(padZero(seconds));
+    }
+
+    var now = new Date();
+    if (now > endDateTime) {
+      $('.massive-sale-section').hide();
+      $('.timer-popup').hide();
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Massive Sale",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 30
+    },
+    {
+      "type": "image_picker",
+      "id": "red_bg",
+      "label": "Add BG Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_img",
+      "label": "Add Logo Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "massive_text",
+      "label": "Add Massive TXT Image"
+    },
+    {
+      "type": "text",
+      "id": "start_date",
+      "label": "Start Date",
+      "info": "Add formate like this(YYYY-MM-DD): 2024-08-21",
+      "default": "2024-08-21"
+    },
+    {
+      "type": "text",
+      "id": "start_time",
+      "label": "Start Time",
+      "info": "Add formate like this(HH:MM:SS): 11:00:00",
+      "default": "11:00:00"
+    },
+    {
+      "type": "header",
+      "content": "End Time Formate",
+      "info": "Add Time Formate must be 24 Hour"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End Date",
+      "info": "Add formate like this(YYYY-MM-DD): 2024-08-21",
+      "default": "2024-08-21"
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "End Time",
+      "info": "Add formate like this(HH:MM:SS): 12:00:00",
+      "default": "5:00:00"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Massive Sale"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,130 @@
+<h2 style="text-align:center;text-transform:uppercase;">{{ section.settings.sbs_main_heading }}</h2>
+<div class="strap_container strap_count_{{ section.blocks.size }} page-width">
+  {%- for block in section.blocks -%}
+    <div class="strap_item">
+      <a href="{{ block.settings.sbs_strap_link }}" title="{{ block.settings.sbs_strap_link_title }}">
+        <img src="{{ block.settings.sbs_strap_img | img_url: 'original' }}" alt="{{ block.settings.sbs_strap_img_alt }}" />
+        <h3>{{ block.settings.sbs_strap_heading }}</h3>
+      </a>
+    </div>
+  {%- endfor -%}
+</div>
+{%- if section.settings.divider -%}<hr class="footer_hr">{%- endif -%}
+
+{% style %}
+.strap_container {
+  margin: 0 auto 3.125rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.strap_item {
+  flex: 1 1 calc(20% - 16px);
+  text-align: center;
+}
+
+.strap_item img {
+  border-radius: 5px;
+  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+}
+
+.strap_item a {
+  color: black;
+  text-decoration: none;
+}
+
+/* =========================
+   MOBILE VIEW – CENTER GRID
+   ========================= */
+@media (max-width: 767px) {
+  .strap_container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    justify-content: center;
+    margin: 0 auto 1.5625rem;
+    max-width: 360px; /* centers whole block */
+  }
+
+  .strap_item {
+    text-align: center;
+    justify-self: center;
+    width: 100%;
+  }
+
+  .strap_item img {
+    margin: 0 auto;
+  }
+
+  /* ✅ CENTER LAST ITEM IF ODD COUNT */
+  .strap_container > .strap_item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;        /* span both columns */
+    justify-self: center;       /* center it */
+    max-width: 160px;           /* optional: keeps it same size */
+  }
+}
+
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Shop by Strap",
+  "class": "index-section",
+  "settings": [
+    {
+      "type": "text",
+      "label" : "Title",
+      "id": "sbs_main_heading",
+      "default": "Shop by Strap"
+    },
+    {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Divider",
+      "default": false
+      }
+  ],
+  "blocks": [
+    {
+      "name": "Strap",
+      "type" : "block",
+      "settings": [
+        {
+          "type": "text",
+          "label" : "Heading",
+          "id": "sbs_strap_heading"
+        },
+        {
+          "type": "url",
+          "label" : "Link",
+          "id": "sbs_strap_link"
+        },
+        {
+          "type": "text",
+          "label" : "Link Title",
+          "id": "sbs_strap_link_title"
+        },
+        {
+          "type": "image_picker",
+          "label" : "Strap Image",
+          "id": "sbs_strap_img"
+        },
+        {
+          "type": "text",
+          "label" : "Image Alt",
+          "id": "sbs_strap_img_alt"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by Strap"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,220 @@
+<style>
+    .drawer .swiper-button-next, .drawer .swiper-button-prev {
+      color: #000;
+      font-size: 0;
+      background-color: transparent;
+      padding: 8px;
+    }
+    a.related-add-to-cart.button.button-1.transition {
+      background-color: #000;
+      padding: 2px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: normal;
+      color: #fff;
+      border: none;
+      transition: bottom 0.5s ease, opacity 0.5s ease;
+      display: inline-block;
+    }
+    .drawer .swiper-button-next:after,
+    .drawer .swiper-button-prev:after{
+      content: '' !important;
+      border: solid black;
+      display: inline-block;
+      padding: 5px;
+      border-width: 0 2px 2px 0;
+    }
+    .drawer .swiper-button-prev:after{
+      transform: rotate(135deg);
+      -webkit-transform: rotate(135deg);
+    }
+    .drawer .swiper-button-next:after{
+      transform: rotate(-45deg);
+      -webkit-transform: rotate(-45deg);
+    }
+    .drawer .swiper-button-next,
+    .drawer .swiper-button-prev{
+      height: auto !important;
+      width: auto !important;
+      top: calc(50% - 6px);
+      right: 5px;
+    }
+    .drawer .swiper-button-prev {
+      left: 5px !important;
+      right: auto;
+    }
+    .related-products .iner_cart_itm {
+      display: flex;
+      gap: 10px;
+      background: transparent;
+      margin: 0 0 10px;
+    }
+    .related-products .iner_cart_itm .cart_itm_detail {
+      width: calc(100% - 83px);
+    }
+    .related-products .iner_cart_itm .cart_itm_detail .inner_dtl_dv {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding-right: 2px;
+      flex-direction: column;
+    }
+
+    select.popular-product-variants {
+      padding: 3px 6px;
+      padding-right: 22px;
+      font-size: 12px;
+      background-size: 8px;
+      margin: 2px 0;
+      display: block;
+    }
+    span.value.cart_itm_price {
+      font-size: 12px;
+      display: block;
+      margin: 2px 0;
+      text-align: left;
+    }
+    #CartDrawer .related-product-list {
+      position: relative;
+    }
+    .drawer .swiper-button-next {
+      top: calc(50% + 36px);
+      transform: translate(70%, -50%);
+    }
+    .drawer .swiper-button-prev {
+      top: calc(50% + 36px);
+      left: 0 !important;
+      transform: translate(-70%, -50%);
+    }
+    #CartDrawer .jdgm-prev-badge {
+      text-align: left;
+    }
+</style>
+
+{%- assign val_nms = '' -%}
+{%- for item in cart.items -%}
+  {%- assign val_name = item.product.handle -%}
+  {%- assign val_nm = val_name | append: ',' -%}
+  {%- assign val_nms = val_nms | append: val_nm -%}
+{%- endfor -%}
+{%- assign name_array = val_nms | split: ',' | uniq -%}
+{% assign count = 0 %}
+{% for pro in settings.related_product_list %}
+  {% unless name_array contains pro.handle %}
+    {% assign count = count | plus: 1 %}
+  {% endunless %}
+{% endfor %}
+
+<style>
+  {% if count > 0 %}
+   #CartDrawer .related-product-list {
+      display: block;
+    }
+  {% else %}
+   #CartDrawer .related-product-list {
+      display: none;
+    }
+  {% endif %}
+</style>
+
+{% if count > 0 %}
+  <div id="related-product-list">
+    <div class="related-product-list">
+      <p class="recomandation-title" style="margin: 0; font-size: 16px;">Popular Add Ons</p>
+      <div class="related-products swiper">
+        <div class="product-list swiper-wrapper">
+          {% for pro in settings.related_product_list %}
+            {% if pro.available %}
+              {% unless name_array contains pro.handle %}
+                <div class="product-item swiper-slide">
+                  <div class="iner_cart_itm">
+                    <div class="cart_itm_img">
+                      <a href="{{ pro.url }}">
+                        <img
+                          src="{{ pro.featured_image | image_url: width: 166 }}"
+                          class="cart-item__image"
+                          alt="{{ pro.featured_image.alt | escape }}"
+                          loading="lazy"
+                          width="83"
+                          height="83"
+                        >
+                      </a>
+                    </div>
+                    <div class="cart_itm_detail">
+                      <div class="inner_dtl_dv">
+                        <div class="meta-data-wrapper">
+                          {% if pro.metafields.custom.cart_related_meta_title.value != blank %}
+                            <p style="margin: 0; text-align: left;">
+                              {{ pro.metafields.custom.cart_related_meta_title.value }}
+                            </p>
+                          {% endif %}
+                          <a href="{{ pro.url }}" class="cart_itm_ttl" style="margin: 0; text-align: left;">
+                            {{ pro.title | escape }}
+                          </a>
+                          {% render 'judgeme_widgets',
+                            widget_type: 'judgeme_preview_badge',
+                            concierge_install: true,
+                            product: pro
+                          %}
+                          <!-- Item Variant -->
+                          <div class="variant-and-price">
+                            <div class="cart-drawer_popular-product" data-product-id="{{ pro.id }}">
+                              <div class="cart-drawer__popular-select-wrapper">
+                                {% if pro.variants.size > 1 %}
+                                  <select class="popular-product-variants" data-productid="{{ pro.id }}">
+                                    {% for variant in pro.variants %}
+                                      {% if variant.available %}
+                                        <option
+                                          value="{{ variant.id }}"
+                                          data-featured-image="{{ variant.featured_image | image_url }}"
+                                          data-price="{{- variant.price | money -}}"
+                                          data-compare-price="{{- variant.compare_at_price | money -}}"
+                                        >
+                                          {{- variant.title -}}
+                                        </option>
+                                      {% endif %}
+                                    {% endfor %}
+                                  </select>
+                                {% endif %}
+                              </div>
+                            </div>
+                            <div class="itm_price">
+                              <span class="value cart_itm_price">
+                                <s class="variant-compare-price">{{ pro.compare_at_price | money }}</s>
+                                <span class="variant-price">{{ pro.price | money }}</span>
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="quantity-and-button">
+                          <div class="add_to_cart_dv">
+                            {% if pro.variants.first.available %}
+                              <a
+                                href="javascript:void(0);"
+                                class="related-add-to-cart button button-1 transition"
+                                data-product="{{ pro.selected_or_first_available_variant.id }}"
+                                data-id="{{ pro.selected_or_first_available_variant.id }}"
+                              >
+                                Add
+                              </a>
+                            {% else %}
+                              <a href="javascript:void(0);" class="sold related-add-to-cart" data-id="{{ pro.title }}"
+                                >sold out</a
+                              >
+                            {% endif %}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endunless %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      <div class="swiper-button-next">next</div>
+      <div class="swiper-button-prev">previous</div>
+    </div>
+  </div>
+{% endif %}

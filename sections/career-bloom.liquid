@@ -1,0 +1,165 @@
+<style>
+    section.career-bloom .career-box {
+        position: relative;
+    }
+    section.career-bloom .career-box .career-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #fff;
+        max-width: 745px;
+        width: 100%;
+    }
+    .career-bg-img img {
+        vertical-align: top;
+    }
+    section.career-bloom .career-box .career-text .left-text-box {
+        max-width: 420px;
+        width: 100%;
+        text-transform: uppercase;
+        text-align: right;
+    }
+    section.career-bloom .career-box .career-text .left-text-box h2 {
+        font-size: 93px;
+        font-weight: bold;
+        text-align: right;
+        line-height: 1;
+    }
+    section.career-bloom .career-box .career-text .left-text-box span {
+        font-size: 52px;
+        line-height: 1;
+        font-weight: bold;
+    }
+    section.career-bloom .career-box .career-text .left-text-box span.left-bottom-text {
+        font-size: 70px;
+    }
+    section.career-bloom .career-box .career-text .right-text-box h2 {
+        font-size: 126px;
+        line-height: 1;
+        text-transform: uppercase;
+        max-width: 477px;
+        margin-left: auto;
+    }
+    section.career-bloom .career-box .career-text h2 {
+        margin: 0;
+    }
+    @media screen and (min-width: 768px){
+        .career-bg-img img.mob-show {
+            display: none;
+        }
+    }
+    @media screen and (max-width: 1200px){
+        section.career-bloom .career-box .career-text .left-text-box h2{
+            font-size: 70px;
+        }
+        section.career-bloom .career-box .career-text .right-text-box h2{
+            font-size: 100px;
+        }
+    }
+    @media screen and (max-width: 940px){
+        section.career-bloom .career-box .career-bg-img {
+            height: 350px;
+        }
+        section.career-bloom .career-box .career-bg-img img {
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+    @media screen and (max-width: 767px){
+        .career-bg-img img.desk-show {
+            display: none;
+        }
+        section.career-bloom .career-box .career-text{
+            max-width: 390px;
+        }
+        section.career-bloom .career-box .career-bg-img{
+            height: auto;
+        }
+        section.career-bloom .career-box .career-bg-img img{
+            width: 100%;
+        }
+        section.career-bloom .career-box .career-text .left-text-box{
+            max-width: 210px;
+        }
+        section.career-bloom .career-box .career-text .left-text-box h2{
+            font-size: 50px;
+        }
+        section.career-bloom .career-box .career-text .left-text-box span {
+            font-size: 28px;
+        }
+        section.career-bloom .career-box .career-text .left-text-box span.left-bottom-text {
+            font-size: 39px;
+        }
+        section.career-bloom .career-box .career-text .right-text-box h2 {
+            font-size: 70px;
+            max-width: 255px;
+        }
+    }
+</style>
+
+<section class="career-bloom">
+    <div class="career-box">
+        <div class="career-bg-img">
+            <img class="desk-show" src="{{ section.settings.image_desk | img_url: 'master' }}" alt="{{ section.settings.image_desk.alt }}">
+            <img class="mob-show" src="{{ section.settings.image_mob | img_url: 'master' }}" alt="{{ section.settings.image_mob.alt }}">
+        </div>
+        <div class="career-text">
+            <div class="left-text-box">
+                <h2>{{section.settings.text_1}}</h2>
+                <span>{{section.settings.text_2}}</span>
+            </div>
+            <div class="right-text-box">
+                <h2>{{section.settings.text_3}}</h2>
+            </div>
+            <div class="left-text-box">
+                <span class="left-bottom-text">{{section.settings.text_4}}</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% schema %}
+  {
+    "name": "Career Bloom",
+    "settings":
+        [
+            {
+                "type": "image_picker",
+                "id": "image_desk",
+                "label": "Img Desk"
+            },
+            {
+                "type": "image_picker",
+                "id": "image_mob",
+                "label": "Img Mob"
+            },
+            {
+                "type": "text",
+                "id": "text_1",
+                "label": "Text 1"
+            },
+            {
+                "type": "text",
+                "id": "text_2",
+                "label": "Text 2"
+            },
+            {
+                "type": "text",
+                "id": "text_3",
+                "label": "Text 3"
+            },
+            {
+                "type": "text",
+                "id": "text_4",
+                "label": "Text 4"
+            }
+       ],
+
+    "presets": [
+    {
+      "name": "Career Bloom",
+      "category": "Image"
+    }
+  ]
+  }
+{% endschema %}

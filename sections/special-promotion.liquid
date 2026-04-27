@@ -1,0 +1,394 @@
+<div class="spec_prom_grid_container">
+  <div class="spec_prom_grid_item">
+     <video autoplay loop muted playsinline>
+      <source type="video/mp4" src="{{ section.settings.promotion_video.sources[1].url }}">
+    </video>
+  </div>
+  <div class="spec_prom_grid_item">
+  <img src="{{ section.settings.promotion_image | img_url: 'original' }}" alt="{{ section.settings.promotion_image.alt }}">
+  </div>
+  <div class="spec_prom_grid_item">
+    <div class="spec_prom_slider">
+      <div class="spec_prom_slider-container">
+
+        {%- if section.settings.product_png_img_1 -%}
+        <div class="spec_prom_slide active">
+          <img src="{{ section.settings.product_png_img_1 | img_url: 'original'  }}" alt="{{ section.settings.product_png_img_1.alt }}">
+          <div>
+            <span class="spec_prom_badge">{{ section.settings.badge_text }}</span>
+            <h3>{{ section.settings.heading_text }}</h3>
+            <p class="spec_prom_description">{{ section.settings.paragraph_text }}</p>
+            <a href="{{ section.settings.link_url }}">{{ section.settings.link_text }}</a>
+          </div>
+        </div>
+          {%- endif -%}
+          {%- if section.settings.product_png_img_2 -%}
+        <div class="spec_prom_slide">
+          <img src="{{ section.settings.product_png_img_2 | img_url: 'original' }}" alt="{{ section.settings.product_png_img_2.alt }}">
+          <div>
+            <span class="spec_prom_badge">{{ section.settings.badge_text }}</span>
+            <h3>{{ section.settings.heading_text }}</h3>
+            <p class="spec_prom_description">{{ section.settings.paragraph_text }}</p>
+            <a href="{{ section.settings.link_url }}">{{ section.settings.link_text }}</a>
+          </div>
+        </div>
+        {%- endif -%}
+        {%- if section.settings.product_png_img_3 -%}
+        <div class="spec_prom_slide">
+          <img src="{{ section.settings.product_png_img_3 | img_url: 'original'  }}" alt="{{ section.settings.product_png_img_3.alt }}">
+          <div>
+            <span class="spec_prom_badge">{{ section.settings.badge_text }}</span>
+            <h3>{{ section.settings.heading_text }}</h3>
+            <p class="spec_prom_description">{{ section.settings.paragraph_text }}</p>
+            <a href="{{ section.settings.link_url }}">{{ section.settings.link_text }}</a>
+          </div>
+        </div>
+        {%- endif -%}
+        {%- if section.settings.product_png_img_4 -%}
+        <div class="spec_prom_slide">
+          <img src="{{ section.settings.product_png_img_4 | img_url: 'original'  }}" alt="{{ section.settings.product_png_img_4.alt }}">
+          <div>
+            <span class="spec_prom_badge">{{ section.settings.badge_text }}</span>
+            <h3>{{ section.settings.heading_text }}</h3>
+            <p class="spec_prom_description">{{ section.settings.paragraph_text }}</p>
+            <a href="{{ section.settings.link_url }}">{{ section.settings.link_text }}</a>
+          </div>
+        </div>
+        {%- endif -%}
+        {%- if section.settings.product_png_img_5 -%}
+        <div class="spec_prom_slide">
+          <img src="{{ section.settings.product_png_img_5 | img_url: 'original'  }}" alt="{{ section.settings.product_png_img_5.alt }}">
+          <div>
+            <span class="spec_prom_badge">{{ section.settings.badge_text }}</span>
+            <h3>{{ section.settings.heading_text }}</h3>
+            <p class="spec_prom_description">{{ section.settings.paragraph_text }}</p>
+            <a href="{{ section.settings.link_url }}">{{ section.settings.link_text }}</a>
+          </div>
+        </div>
+        {%- endif -%}
+        {%- if section.settings.product_png_img_6 -%}
+        <div class="spec_prom_slide">
+          <img src="{{ section.settings.product_png_img_6 | img_url: 'original'  }}" alt="{{ section.settings.product_png_img_6.alt }}">
+          <div>
+            <span class="spec_prom_badge">{{ section.settings.badge_text }}</span>
+            <h3>{{ section.settings.heading_text }}</h3>
+            <p class="spec_prom_description">{{ section.settings.paragraph_text }}</p>
+            <a href="{{ section.settings.link_url }}">{{ section.settings.link_text }}</a>
+          </div>
+        </div>
+        {%- endif -%}
+        {%- if section.settings.product_png_img_7 -%}
+        <div class="spec_prom_slide">
+          <img src="{{ section.settings.product_png_img_7 | img_url: 'original'  }}" alt="{{ section.settings.product_png_img_7.alt }}">
+          <div>
+            <span class="spec_prom_badge">{{ section.settings.badge_text }}</span>
+            <h3>{{ section.settings.heading_text }}</h3>
+            <p class="spec_prom_description">{{ section.settings.paragraph_text }}</p>
+            <a href="{{ section.settings.link_url }}">{{ section.settings.link_text }}</a>
+          </div>
+        </div>
+        {%- endif -%}
+        {%- if section.settings.product_png_img_8 -%}
+        <div class="spec_prom_slide">
+          <img src="{{ section.settings.product_png_img_8 | img_url: 'original'  }}" alt="{{ section.settings.product_png_img_8.alt }}">
+          <div>
+            <span class="spec_prom_badge">{{ section.settings.badge_text }}</span>
+            <h3>{{ section.settings.heading_text }}</h3>
+            <p class="spec_prom_description">{{ section.settings.paragraph_text }}</p>
+            <a href="{{ section.settings.link_url }}">{{ section.settings.link_text }}</a>
+          </div>
+        </div>
+        {%- endif -%}
+
+      </div>
+      <div class="spec_prom_slider-buttons">
+        <button class="spec_prom_prev-button"><</button>
+            <button class="spec_prom_next-button">></button>
+            <span class="spec_prom_active-slide-number"></span> / <span class="spec_prom_total-slide-number"></span>
+      </div>
+    </div>
+  </div>
+</div>
+{%- if section.settings.divider -%}<hr class="footer_hr">{%- endif -%}
+{% schema %}
+{
+  "name": "Special Promotion",
+  "settings": [
+        {
+          "type": "text",
+          "id": "promotion_title",
+          "label": "Title",
+          "default": "Sylvi Special Offer"
+        },
+        {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Divider",
+      "default": false
+      },
+        {
+          "id":"promotion_video",
+          "type":"video",
+          "label":"Promotion Video"
+        },
+        {
+          "id": "promotion_image",
+          "type": "image_picker",
+          "label": "Promotion image"
+        },
+        {
+          "id": "badge_text",
+          "type": "text",
+          "label": "Badge Text"
+        },
+        {
+          "id": "heading_text",
+          "type": "text",
+          "label": "Heading Text"
+        },
+        {
+          "id": "paragraph_text",
+          "type": "text",
+          "label": "Paragrapgh Text"
+        },
+        {
+          "id": "link_url",
+          "type": "url",
+          "label": "Link"
+        },
+        {
+          "id": "link_text",
+          "type": "text",
+          "label": "Link Text"
+        },
+        {
+          "id": "product_png_img_1",
+          "type": "image_picker",
+          "label": "Product Image 1"
+        },
+        {
+          "id": "product_png_img_2",
+          "type": "image_picker",
+          "label": "Product Image 2"
+        },
+        {
+          "id": "product_png_img_3",
+          "type": "image_picker",
+          "label": "Product Image 3"
+        },
+        {
+          "id": "product_png_img_4",
+          "type": "image_picker",
+          "label": "Product Image 4"
+        },
+        {
+          "id": "product_png_img_5",
+          "type": "image_picker",
+          "label": "Product Image 5"
+        },
+        {
+          "id": "product_png_img_6",
+          "type": "image_picker",
+          "label": "Product Image 6"
+        },
+        {
+          "id": "product_png_img_7",
+          "type": "image_picker",
+          "label": "Product Image 7"
+        },
+        {
+          "id": "product_png_img_8",
+          "type": "image_picker",
+          "label": "Product Image 8"
+        }
+  ],
+  "presets": [
+    {
+      "name": "Special Promotion"
+    }
+  ]
+}
+{% endschema %}
+
+{%- style -%}
+  .spec_prom_grid_container {
+  max-width: 1260px;
+  margin: 50px auto;
+  display: grid;
+  grid-auto-columns: 1fr;
+  gap: 0.5em;
+  grid-template-areas:
+    "one two"
+    "one three";
+}
+
+  @media (max-width: 767px) {
+    .spec_prom_grid_container{
+      margin: 30px auto;
+    }
+  }
+
+.spec_prom_grid_item {
+  /* align-self: flex-end; */
+  background-color: #fff;
+  border-radius: 0.5em;
+  padding: 0.5em;
+  color: black;
+}
+.spec_prom_grid_item:nth-child(1) {
+  background-color: transparent;
+  grid-area: one;
+  padding-bottom: 0;
+}
+
+.spec_prom_grid_item:nth-child(2) {
+  align-self: flex-start;
+  background-color: transparent;
+  grid-area: two;
+}
+
+.spec_prom_grid_item:nth-child(3) {
+  grid-area: three;
+}
+.spec_prom_grid_item img,
+.spec_prom_grid_item video {
+  max-width: 100%;
+}
+@media screen and (max-width: 600px) {
+  .spec_prom_grid_container {
+    grid-template-areas:
+      "one"
+      "two"
+      "three";
+  }
+}
+
+.spec_prom_slider {
+  position: relative;
+}
+
+.spec_prom_slider-container {
+  display: flex;
+  overflow: hidden;
+}
+
+.spec_prom_slide {
+  flex: 0 0 100%;
+}
+
+.spec_prom_slider-container img {
+  width: 50%;
+  height: auto;
+}
+
+.spec_prom_slider-buttons {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.spec_prom_prev-button,
+.spec_prom_next-button {
+  background-color: #f1f1f1;
+  color: #000;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.spec_prom_prev-button:hover,
+.spec_prom_next-button:hover {
+  background-color: #ddd;
+}
+
+.spec_prom_slide:not(.active) {
+  display: none;
+}
+
+.spec_prom_slide {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+}
+.spec_prom_badge {
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  padding: 5px 10px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.spec_prom_slide h3 {
+  text-transform: uppercase;
+  margin: 10px 0;
+}
+.spec_prom_slide a {
+  border: 1px solid #e2e2e2;
+  background-color: #333333;
+  color: #ffffff;
+  text-decoration: none;
+  line-height: 30px;
+  display: inline-block;
+  padding: 0 20px;
+  transition: background-color 0.6s ease, color 0.2s ease;
+  margin-top: 10px;
+}
+
+.spec_prom_slide a:hover {
+  background: #f1f1f1;
+  color: #000;
+}
+.spec_prom_active-slide-number {
+  margin-left: 15px;
+}
+
+{%- endstyle -%}
+
+
+
+{% javascript %}
+const spec_prom_prevButton = document.querySelector(".spec_prom_prev-button");
+const spec_prom_nextButton = document.querySelector(".spec_prom_next-button");
+const spec_prom_sliderContainer = document.querySelector(
+  ".spec_prom_slider-container"
+);
+
+let spec_prom_position = 0;
+const spec_prom_slides = Array.from(
+  spec_prom_sliderContainer.getElementsByClassName("spec_prom_slide")
+);
+const spec_prom_totalSlides = spec_prom_slides.length;
+
+// Display initial active slide number and total number of slides
+const spec_prom_activeSlideNumber = document.querySelector(
+  ".spec_prom_active-slide-number"
+);
+const spec_prom_totalSlideNumber = document.querySelector(
+  ".spec_prom_total-slide-number"
+);
+spec_prom_activeSlideNumber.textContent = spec_prom_position + 1;
+spec_prom_totalSlideNumber.textContent = spec_prom_totalSlides;
+
+spec_prom_prevButton.addEventListener("click", spec_prom_slideToPrevImage);
+spec_prom_nextButton.addEventListener("click", spec_prom_slideToNextImage);
+
+function spec_prom_slideToPrevImage() {
+  spec_prom_slides[spec_prom_position].classList.remove("active");
+  spec_prom_position =
+    (spec_prom_position - 1 + spec_prom_totalSlides) % spec_prom_totalSlides;
+  spec_prom_slides[spec_prom_position].classList.add("active");
+
+  // Update active slide number
+  spec_prom_activeSlideNumber.textContent = spec_prom_position + 1;
+}
+
+function spec_prom_slideToNextImage() {
+  spec_prom_slides[spec_prom_position].classList.remove("active");
+  spec_prom_position = (spec_prom_position + 1) % spec_prom_totalSlides;
+  spec_prom_slides[spec_prom_position].classList.add("active");
+
+  // Update active slide number
+  spec_prom_activeSlideNumber.textContent = spec_prom_position + 1;
+}
+
+{% endjavascript %}

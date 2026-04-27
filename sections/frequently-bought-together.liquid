@@ -1,0 +1,306 @@
+<div class="frequently-bought__wrapper">
+  <h3 class="frequently-bought__heading">Frequently Bought Together</h3>
+
+  <ul class="frequently-bought__product-list frequently-bought__product-list-buy3at">
+    {% for block in section.blocks %}
+      {% assign product = all_products[block.settings.product] %}
+      {% if forloop.index > 1 %}
+        <li class="frequently-bought__plus-icon frequently-bought__plus-icon-buy3at">+</li>
+      {% endif %}
+      <li class="frequently-bought__product frequently-bought__product-buy3at">
+        <a href="{{ product.url }}">
+          <div class="frequently-bought__image">
+            <img
+              src="{{ product.featured_image | img_url: '500x' }}"
+              alt="{{ product.title }}"
+              loading="lazy"
+              width="200"
+              height="200"
+            >
+          </div>
+          <div class="frequently-bought__content">
+            <h5 class="frequently-bought__product-title">{{ product.title }}</h5>
+            <span class="frequently-bought__product-price">{{ product.price | money }}</span>
+          </div>
+          <input
+            type="checkbox"
+            class="frequently-bought__input"
+            checked
+            data-product-price="{{ product.price | divided_by: 100 }}"
+            data-product-id="{{ product.id }}"
+          >
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <button class="frequently-bought__atc-button">
+    <span>Add To Cart: </span>
+    <span class="frequently-bought__total-price" data-total-price="0">Rs. 0</span>
+    <span class="frequently-bought__final-price hide-element" data-final-price="999">Rs. 999</span>
+  </button>
+
+  <h2 class="frequently-bought__display-text">Buy3@999</h2>
+</div>
+{% schema %}
+{
+  "name": "Frequently Together",
+  "tag": "section",
+  "class": "frequently-bought-section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Frequently Bought Together"
+    }
+  ]
+}
+{% endschema %}
+
+{% style %}
+    .frequently-bought__wrapper {
+      background-color: #fff;
+    }
+
+    .frequently-bought__heading {
+      color: #ffffff;
+      background: #000000;
+    }
+
+    .frequently-bought__atc-button {
+      color: #ffffff;
+      background-color: #000000;
+    }
+
+    .frequently-bought__plus-icon {
+      color: #000;
+    }
+
+    .frequently-bought__display-text {
+      color: #000000;
+    }
+    .frequently-bought__wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    padding-top: 30px;
+    margin: 5rem 0 30px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px #0000001a;
+    position: relative;
+  }
+
+  .frequently-bought__heading {
+    position: absolute;
+    top: -5%;
+    left: auto;
+    font-size: 15px;
+    padding: 10px 15px;
+    border-radius: 25px;
+  }
+
+  .frequently-bought__product-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .frequently-bought__product-list-bogo {
+    margin: 0 8%;
+  }
+
+  .frequently-bought__product-list-b2g2 {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .frequently-bought__product {
+    position: relative;
+  }
+
+  .frequently-bought__image img {
+    display: block;
+    border-radius: 0.4rem;
+  }
+
+  .frequently-bought__product-bogo {
+    width: 47%
+  }
+
+  .frequently-bought__product-b2g2 a {
+    display: flex;
+    gap: 10px;
+  }
+
+  .frequently-bought__product-b2g2 .frequently-bought__image {
+    width: calc(25% - 5px);
+  }
+
+  .frequently-bought__product-buy3at {
+    width: 30%
+  }
+
+  .frequently-bought__plus-icon {
+    font-size: 24px;
+    font-weight: 700;
+    align-self: center;
+    text-align: center;
+  }
+
+  .frequently-bought__plus-icon-bogo {
+    width: 6%;
+  }
+
+  .frequently-bought__plus-icon-b2g2 {
+    display: none;
+  }
+
+  .frequently-bought__plus-icon-buy3at {
+    width: 5%
+  }
+
+  .frequently-bought__input {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 16px!important;
+    height: 16px;
+  }
+
+  .frequently-bought__content {
+    text-align: center;
+    padding-top: 5px;
+  }
+
+  .frequently-bought__product-b2g2 .frequently-bought__content {
+    justify-content: start;
+    text-align: left;
+    width: calc(75% - 5px);
+  }
+
+  .frequently-bought__product-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .frequently-bought__product-price {
+    font-size: 16px;
+  }
+
+  .frequently-bought__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .frequently-bought__atc-button {
+    padding: 10px 20px;
+    margin-top: 20px;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .frequently-bought__atc-button[disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .frequently-bought__atc-button span {
+    font-size: 15px;
+  }
+
+  .frequently-bought__atc-button .total-price {
+    font-size: 12px;
+    opacity: 0.7;
+  }
+
+  .strikethrough {
+    text-decoration: line-through;
+  }
+
+  .hide-element {
+    display: none;
+  }
+
+  .frequently-bought__display-text {
+    margin-top: 5px;
+  }
+
+  @media screen and (min-width: 960px){
+    .frequently-bought__wrapper {
+      padding-top: 40px;
+      margin-top: 7rem;
+    }
+
+    .frequently-bought__heading {
+      font-size: 22px;
+    }
+
+    .frequently-bought__atc-button span {
+      font-size: 18px;
+    }
+
+    .frequently-bought__atc-button .total-price {
+      font-size: 15px;
+    }
+
+    .frequently-bought__product-b2g2 .frequently-bought__image {
+      max-width:15%;
+    }
+  }
+{% endstyle %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const checkboxes = document.querySelectorAll('.frequently-bought__input');
+    const totalPriceEl = document.querySelector('.frequently-bought__total-price');
+    const finalPriceEl = document.querySelector('.frequently-bought__final-price');
+    const discountThreshold = 3;
+    const discountedPrice = 999;
+
+    function updateTotal() {
+      let total = 0;
+      let selectedCount = 0;
+
+      checkboxes.forEach(cb => {
+        if (cb.checked) {
+          total += parseFloat(cb.dataset.productPrice);
+          selectedCount++;
+        }
+      });
+
+      if (selectedCount >= discountThreshold) {
+        finalPriceEl.classList.remove('hide-element');
+        totalPriceEl.textContent = `Rs. ${discountedPrice}`;
+      } else {
+        finalPriceEl.classList.add('hide-element');
+        totalPriceEl.textContent = `Rs. ${total}`;
+      }
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateTotal));
+    updateTotal();
+  });
+</script>

@@ -1,0 +1,186 @@
+<!-- section/variant_description.liquid -->
+{% if product.has_only_default_variant %}
+
+{%- else -%}
+  <style>
+    .var_features ul, .var_features li{
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .var_features {
+      display: none;
+      max-width: 100%;
+      width: 100%;
+    }
+    .flex_list > * {
+      width: 50%;
+    }
+    .var_features li:nth-child(even) .flex_list {
+      flex-direction: row-reverse;
+    }
+    .flex_list {
+      display: flex;
+      align-items: center;
+    }
+    .content_element h2 {
+      font-size: 18px;
+      line-height: 30px;
+      letter-spacing: 0.55px;
+    }
+    .var_features li:nth-child(even) .flex_list .content_element {
+      padding-right: 80px;
+      padding-left: 0;
+    }
+    .content_element {
+      padding-left: 80px;
+    }
+    .image_element img {
+      width: 100%;
+    }
+
+    @media (min-width: 1050px){
+      .flex_list{
+        margin: 0 6%;
+      }
+    }
+
+    @media (max-width: 767px){
+      .flex_list{
+        flex-direction: column;
+      }
+      .flex_list > * {
+        width: 100%;
+      }
+      .var_features li:nth-child(even) .flex_list {
+        flex-direction: column;
+      }
+      .content_element {
+        padding: 20px 0;
+      }
+      .var_features li:nth-child(even) .flex_list .content_element{
+        padding-right: 0;
+      }
+    }
+  </style>
+  {% unless product.has_only_default_variant %}
+
+    <div class="var_tab_content">
+      {% for variant in product.variants %}
+        <ul class="var_features page-width" id="{{ variant.title | handle  }}_{{ variant.id }}">
+
+          {% if variant.metafields.custom.variant_dial_image != blank %}
+            <li>
+              <div class="flex_list">
+                <div class="image_element aos-init aos-animate">
+                  {% if variant.metafields.custom.variant_dial_image != blank %}
+                    <img src="{{ variant.metafields.custom.variant_dial_image | image_url }}" alt="dial" width="auto" height="auto" />
+                  {% else %}
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {% endif %}
+                </div>
+                <div class="content_element aos-init aos-animate">
+                  {% if variant.metafields.custom.variant_dial_decsription != blank %}
+                    {{ variant.metafields.custom.variant_dial_decsription | metafield_tag }}
+                  {% else %}
+                    <h2>{{ section.settings.place_holder_title }}</h2>
+                    {{ section.settings.place_holder_dec }}
+                  {% endif %}
+                </div>
+              </div>
+            </li>
+          {% endif %}
+
+          {% if variant.metafields.custom.variant_functions_image != blank %}
+            <li>
+              <div class="flex_list">
+                <div class="image_element aos-init aos-animate">
+                  {% if variant.metafields.custom.variant_functions_image != blank %}
+                    <img src="{{ variant.metafields.custom.variant_functions_image | image_url }}" alt="functions" width="auto" height="auto" />
+                  {% else %}
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {% endif %}
+                </div>
+                <div class="content_element aos-init aos-animate">
+                  {% if variant.metafields.custom.variant_functions_decsription != blank %}
+                    {{ variant.metafields.custom.variant_functions_decsription | metafield_tag }}
+                  {% else %}
+                    <h2>{{ section.settings.place_holder_title }}</h2>
+                    {{ section.settings.place_holder_dec }}
+                  {% endif %}
+                </div>
+              </div>
+            </li>
+          {% endif %}
+
+          {% if variant.metafields.custom.variant_strap_image != blank %}
+            <li>
+              <div class="flex_list">
+                <div class="image_element aos-init aos-animate">
+                  {% if variant.metafields.custom.variant_strap_image != blank %}
+                    <img src="{{ variant.metafields.custom.variant_strap_image | image_url }}" alt="strap" width="auto" height="auto" />
+                  {% else %}
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {% endif %}
+                </div>
+                <div class="content_element aos-init aos-animate">
+                  {% if variant.metafields.custom.variant_strap_decsription != blank %}
+                    {{ variant.metafields.custom.variant_strap_decsription | metafield_tag }}
+                  {% else %}
+                    <h2>{{ section.settings.place_holder_title }}</h2>
+                    {{ section.settings.place_holder_dec }}
+                  {% endif %}
+                </div>
+              </div>
+            </li>
+          {% endif %}
+
+          {% if variant.metafields.custom.variant_packaging_image != blank %}
+            <li>
+              <div class="flex_list">
+                <div class="image_element aos-init aos-animate">
+                    {% if variant.metafields.custom.variant_packaging_image != blank %}
+                      <img src="{{ variant.metafields.custom.variant_packaging_image | image_url }}" alt="boxing" width="auto" height="auto" />
+                  {% else %}
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {% endif %}
+                </div>
+                <div class="content_element aos-init aos-animate">
+                  {% if variant.metafields.custom.variant_packaging_decsription != blank %}
+                    {{ variant.metafields.custom.variant_packaging_decsription | metafield_tag }}
+                  {% else %}
+                    <h2>{{ section.settings.place_holder_title }}</h2>
+                    {{ section.settings.place_holder_dec }}
+                  {% endif %}
+                </div>
+              </div>
+            </li>
+          {% endif %}
+
+        </ul>
+      {% endfor %}
+    </div>
+  {% endunless %}
+
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Variant Tab Description",
+    "settings": [{
+      "type": "text",
+      "id": "place_holder_title",
+      "label": "Placeholder Title",
+      "default": "Section Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "place_holder_dec",
+      "label": "Placeholder Description",
+      "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>"
+    }],
+    "presets": [{
+      "name": "Variant Tab Description"
+    }]
+  }
+{% endschema %}

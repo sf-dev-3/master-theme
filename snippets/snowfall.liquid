@@ -1,0 +1,113 @@
+<style>
+  .snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    pointer-events: none;
+  }
+
+  .snowflake {
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    0% {
+      opacity: 0;
+      transform: translateY(0);
+    } 10% {
+      opacity: 1;
+    } 100% {
+      opacity: 0.5;
+      transform: translateY(100vh);
+    }
+  }
+
+  @keyframes diagonal-fall {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0);
+    } 10% {
+      opacity: 1;
+    } 100% {
+      opacity: 0.25;
+      transform: translate(10vw, 100vh);
+    }
+  }
+</style>
+
+<div class="snow-container"></div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const snowContainer = document.querySelector(".snow-container");
+    const particlesPerThousandPixels = 10;
+    const fallSpeed = 0.25;
+    const pauseWhenNotActive = true;
+    const maxSnowflakes = 500;
+    const snowflakes = [];
+    let snowflakeInterval;
+    let isTabActive = true;
+    function resetSnowflake(snowflake) {
+      const size = Math.random() * 8 + 1;
+      const viewportWidth = window.innerWidth - size;
+      const viewportHeight = window.innerHeight;
+      snowflake.style.width = `${size}px`;
+      snowflake.style.height = `${size}px`;
+      snowflake.style.left = `${Math.random() * viewportWidth}px`;
+      snowflake.style.top = `-${size}px`;
+      const animationDuration = (Math.random() * 3 + 2) / fallSpeed;
+      snowflake.style.animationDuration = `${animationDuration}s`;
+      snowflake.style.animationTimingFunction = "linear";
+      snowflake.style.animationName = Math.random() < 0.5 ? "fall" : "diagonal-fall";
+      setTimeout(() => {
+        if (parseInt(snowflake.style.top, 10) < viewportHeight) {
+          resetSnowflake(snowflake);
+        } else {
+          snowflake.remove();
+        }
+      }, animationDuration * 1000);
+    }
+    function createSnowflake() {
+      if (snowflakes.length < maxSnowflakes) {
+        const snowflake = document.createElement("div");
+        snowflake.classList.add("snowflake");
+        snowflakes.push(snowflake);
+        snowContainer.appendChild(snowflake);
+        resetSnowflake(snowflake);
+      }
+    }
+    function generateSnowflakes() {
+      const numberOfParticles = Math.ceil((window.innerWidth * window.innerHeight) / 1000) * particlesPerThousandPixels;
+      const interval = 5000 / numberOfParticles;
+      clearInterval(snowflakeInterval);
+      snowflakeInterval = setInterval(() => {
+        if (isTabActive && snowflakes.length < maxSnowflakes) {
+          requestAnimationFrame(createSnowflake);
+        }
+      }, interval);
+    }
+    function handleVisibilityChange() {
+      if (!pauseWhenNotActive) return;
+      isTabActive = !document.hidden;
+      if (isTabActive) {
+        generateSnowflakes();
+      } else {
+        clearInterval(snowflakeInterval);
+      }
+    }
+    generateSnowflakes();
+    window.addEventListener("resize", () => {
+      clearInterval(snowflakeInterval);
+      setTimeout(generateSnowflakes, 1000);
+    });
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+  });
+</script>

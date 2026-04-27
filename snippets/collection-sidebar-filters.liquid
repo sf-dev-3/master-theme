@@ -1,0 +1,395 @@
+{% if section.settings.show_filter_summary_sidebar %}
+<ul class="no-bullets tag-list tag-list--active-tags">
+  {%- assign has_active_filters = false -%}
+
+  {%- for filter in collection.filters -%}
+    {%- for filter_value in filter.active_values -%}
+      {%- assign has_active_filters = true -%}
+      <li class="tag tag--remove">
+        <a class="btn btn--no-animate remove-filter" href="{{ filter_value.url_to_remove }}">
+          {{ filter_value.label | escape }}
+          <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64">
+            <path d="M19 17.61l27.12 27.13m0-27.12L19 44.74"/>
+          </svg>
+        </a>
+      </li>
+    {%- endfor -%}
+
+    {%- if filter.type == 'price_range' and filter.min_value.value and filter.max_value.value -%}
+      {%- assign has_active_filters = true -%}
+      <li class="tag tag--remove">
+        <a class="btn btn--no-animate remove-filter" href="{{ filter.url_to_remove }}">
+           Range Rs.{{ filter.min_value.value | money_without_currency }} - Rs.{{ filter.max_value.value | money_without_currency }}
+          <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64">
+            <path d="M19 17.61l27.12 27.13m0-27.12L19 44.74"/>
+          </svg>
+        </a>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if has_active_filters -%}
+    <li class="tag tag--clear-all">
+      <a class="btn btn--no-animate btn--clear-all" href="{{ collection.url }}">
+        Clear All
+      </a>
+    </li>
+  {%- endif -%}
+</ul>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    function addEventListeners() {
+      document.querySelectorAll(".remove-filter").forEach(function(button) {
+        button.addEventListener("click", function(event) {
+          event.preventDefault();
+          window.location.href = this.getAttribute("href");
+        });
+      });
+
+      const clearAllButton = document.querySelector(".btn--clear-all");
+      if (clearAllButton) {
+        clearAllButton.addEventListener("click", function(event) {
+          event.preventDefault();
+          window.location.href = this.getAttribute("href");
+        });
+      }
+    }
+
+    addEventListeners();
+
+    const observer = new MutationObserver(function() {
+      addEventListeners();
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+</script>
+{% endif %}
+
+
+<form class="filter-form">
+  {%- for filter in collection.filters -%}
+    {%- capture filter_id -%}filter-{{ filter.label | handleize }}{%- endcapture -%}
+    {%- assign filter_index = forloop.index -%}
+    {%- assign collapsed_state = section.settings.collapsed -%}
+
+    <div class="collection-sidebar__group--{{ filter_index }} filter-block">
+      <div class="collection-sidebar__group">
+        {%- render 'collection-sidebar-filter-trigger',
+          id: filter_id,
+          location: location,
+          title: filter.label,
+          index: filter_index,
+          collapsed_state: collapsed_state
+        -%}
+        <div
+          id="{{ location }}-{{ filter_index }}-{{ filter_id }}"
+          class="collapsible-content collapsible-content--sidebar{% unless collapsed_state %} is-open{% endunless %}"
+          data-collapsible-id="{{ filter_id }}"
+          {% unless collapsed_state %}
+            style="height: auto;"
+          {% endunless %}
+        >
+          <div class="collapsible-content__inner">
+            {%- case filter.type -%}
+              {%- when 'list' -%}
+                {%- liquid
+                  assign is_color = false
+                  assign swatch_file_extension = 'png'
+                  if section.settings.enable_color_swatches
+                    assign swatch_trigger = 'products.general.color_swatch_trigger' | t | downcase
+                    assign downcased_label = filter.label | downcase
+                    if downcased_label contains swatch_trigger
+                      assign is_color = true
+                    elsif swatch_trigger == 'color' and downcased_label contains 'colour'
+                      assign is_color = true
+                    endif
+                  endif
+                -%}
+
+                <ul class="no-bullets tag-list">
+                  {%- assign tag_count = filter.values.size -%}
+                  {%- for filter_value in filter.values -%}
+                    {%- liquid
+                      assign tag_count = tag_count | plus: 1
+                      assign filter_value_index = forloop.index
+
+                      assign color_file_name = filter_value.label | handle | append: '.' | append: swatch_file_extension
+                      assign color_image = color_file_name | file_img_url: '50x50' | prepend: 'https:' | split: '?' | first
+                      assign color_swatch_fallback = filter_value.label | split: ' ' | last | handle
+                    -%}
+
+                    <li class="tag{% if filter_value.active %} tag--active{% endif %}{% if is_color %} tag--swatch{% endif %}{% if filter_value.count == 0%} hide{% endif %}">
+                      <label class="text-label" style="display:flex; gap:0 5px;">
+                        <input
+                          type="checkbox"zs
+                          name="{{ filter_value.param_name }}"
+                          value="{{ filter_value.value }}"
+                          {% if filter_value.active %}
+                            checked
+                          {% endif %}
+                        >
+
+                        {%- if is_color -%}
+                          <span
+                            class="color-swatch color-swatch--filter color-swatch--{{ tag_name | handle }}"
+                            title="{{ filter_value.label }}"
+                            style="
+                              background-color: {{ color_swatch_fallback }} ;
+                              {% if images[color_file_name] != blank %}
+                                background-image: url({{ color_image }});
+                              {% endif %}
+                            "
+                          >
+                            {{ filter_value.label }}
+                          </span>
+                          <span class="tag-text hide">{{ filter_value.label | escape }}</span>
+                        {%- else -%}
+                          {%- render 'variant-button',
+                            block: block,
+                            product: product,
+                            form_id: form_id,
+                            section_id: section_id,
+                            option: option,
+                            forloop: forloop,
+                            variant_labels: block.settings.variant_labels,
+                            is_color: is_color,
+                            color_option_index: color_option_index,
+                            connect_to_sizechart: connect_to_sizechart,
+                            sizechart_index: sizechart_index
+                          -%}
+                          {% render 'color-option', product: product, option: option, block: block %}
+
+                          {%- liquid
+                            assign color_code = ''
+                            for colorData in swatchColors
+                              assign colorDataArr = colorData | split: ':'
+                              assign color_name = colorDataArr[0] | strip
+                              assign color_hex = colorDataArr[1] | strip
+                              if color_name == value
+                                assign color_code = color_hex
+                                break
+                              endif
+                            endfor
+                          -%}
+
+                          <!--
+                            {% assign colorMapping = settings.swatchColors | newline_to_br | split: '<br />' %}
+                            {% assign selectedColor = '' %}
+
+                            {% for colorPair in colorMapping %}
+                              {% assign colorParts = colorPair | split: ':' %}
+                              {% assign colorName = colorParts[0] | strip %}
+                              {% assign colorValue = colorParts[1] | strip %}
+
+                              {% if colorName == filter_value.label %}
+                                {% assign selectedColor = colorValue %}
+                              {% endif %}
+                            {% endfor %}
+
+                            {% assign colorList = selectedColor | split: '#' %}
+                            {% assign swatch_file_extension = 'png' %}
+                            {% assign color_image = '' %}
+                            {% assign color_file_name = filter_value.label
+                              | handle
+                              | append: '.'
+                              | append: swatch_file_extension
+                            %}
+                            {% assign color_image = color_file_name
+                              | file_img_url: '50x50'
+                              | prepend: 'https:'
+                              | split: '?'
+                              | first
+                            %}
+                            {% assign color_swatch_fallback = filter_value.label | split: ' ' | last | handle %}
+
+                            {%- comment -%} Fetch the metaobject color image if available {%- endcomment -%}
+                            {% assign color_metaobject = shop.metaobjects.color[filter_value.label] %}
+
+                            {% if color_metaobject and color_metaobject.image != blank %}
+                              {% assign color_image = color_metaobject.image | image_url: width: 50, height: 50 %}
+                            {% elsif settings.color_or_image == 'image' %}
+                              {% assign color_image = selectedColor
+                                | prepend: 'swatches/'
+                                | append: '.'
+                                | append: swatch_file_extension
+                                | asset_url
+                              %}
+                            {% endif %}
+
+                            <label
+                              for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+                              class="color-swatch {% if swatchStyle == 'round' %}round{% endif %}"
+                              style="display: flex; height: 20px; width: 60px; overflow: hidden; border: 1px solid #000;"
+                              data-value="{{ value }}"
+                            >
+                              {% if section.settings.color_or_image == 'color' %}
+                                {% for color in colorList %}
+                                  {% if color != '' %}
+                                    <span class="color-box" style="background-color: #{{ color }}; flex: 1;"></span>
+                                  {% endif %}
+                                {% endfor %}
+                              {% elsif section.settings.color_or_image == 'image' and color_image != '' %}
+                                <span
+                                  class="color-box"
+                                  style="background-image: url('{{ color_image }}'); background-size: cover; background-position: center; flex: 1;"
+                                ></span>
+                                <script>
+                                  var colorImage = "{{ color_image | escape }}"; // Escape to prevent Liquid errors
+                                  console.log("Color Image URL:", colorImage);
+                                </script>
+                              {% endif %}
+                            </label>
+                          -->
+                          <!-- Only show the checkbox if no color is selected, or the setting is false -->
+                          {% if selectedColor == '' %}
+                            {% if section.settings.normal_checkbox %}
+                                <span class="tag-checkbox color-checkbox"></span>
+                            {% endif %}
+                          {% else %}
+                            {% if section.settings.color_checkbox %}
+                              <span class="tag-checkbox color-checkbox"></span>
+                            {% endif %}
+                          {% endif %}
+                          {% if section.settings.show_color %}
+                            {% assign colorMapping = settings.swatchColors | newline_to_br | split: '<br />' %}
+                            {% assign selectedColor = '' %}
+
+                            {% for colorPair in colorMapping %}
+                              {% assign colorParts = colorPair | split: ':' %}
+                              {% assign colorName = colorParts[0] | strip %}
+                              {% assign colorValue = colorParts[1] | strip %}
+
+                              {% if colorName == filter_value.label %}
+                                {% assign selectedColor = colorValue %}
+                              {% endif %}
+                            {% endfor %}
+
+                            {%- assign colorList = selectedColor | remove_first: '#' | split: '#' -%}
+                            {%- assign colorCount = colorList | size -%}
+
+                            {% if selectedColor != '' %}
+                              <style>
+                                .color-swatch:before{
+                                  {% if section.settings.swatch_style == 'round' %}border-radius: 50%;{% endif %}
+                                  {% if section.settings.swatch_style == 'square' %}border-radius: 0;{% endif %}
+                                  {% if section.settings.swatch_style == 'square-rounded' %}border-radius: 10px;{% endif %}
+                                  {% if section.settings.swatch_style == 'portrait' %}width: 40px; height: 60px;{% endif %}
+                                }
+                                .tag--active .color-swatch:before, input:checked~.tag-checkbox:after{
+                                  border-color: #000000;
+                                  border: 2px solid;
+                                }
+                                .tag--active>label {
+                                  /* border: 1px solid; */
+                                  padding: 5px 0 0;
+                                }
+                                .color-swatch:before{
+                                   border: 2px solid;
+                                    border-color: #ffffff;`
+                                 }
+                              </style>
+                              <label
+                                for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+                                class="color-swatch"
+                                style="
+                                  display: flex;
+                                  height: {{ section.settings.swatch_size | default: 30 }}px;
+                                  width: {{ section.settings.swatch_size | default: 30 }}px;
+                                  overflow: hidden;
+                                  {% if section.settings.swatch_style == 'round' %}border-radius: 50%;{% endif %}
+                                  {% if section.settings.swatch_style == 'square' %}border-radius: 0;{% endif %}
+                                  {% if section.settings.swatch_style == 'square-rounded' %}border-radius: 10px;{% endif %}
+                                  {% if section.settings.swatch_style == 'portrait' %}width: 40px; height: 60px;{% endif %}
+                                "
+                                data-value="{{ value }}"
+                              >
+                                {% for color in colorList limit: 4 %}
+                                  {% if color != '' %}
+                                    {% assign widthPercentage = 100 | divided_by: colorCount %}
+                                    <span
+                                      class="color-box"
+                                      style="background-color: #{{ color }}; flex: 0 0 {{ widthPercentage }}%;"
+                                    ></span>
+                                  {% endif %}
+                                {% endfor %}
+                              </label>
+                            {% endif %}
+                          {% endif %}
+
+                          <span class="tag-text">{{ filter_value.label | escape }}</span> ({{ filter_value.count }})
+                        {%- endif -%}
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+
+                {%- if tag_count == 0 -%}
+                  {%- style -%}
+                    .collection-sidebar__group--{{ filter_index }} { display: none; }
+                  {%- endstyle -%}
+                {%- endif -%}
+              {%- when 'price_range' -%}
+                {% comment %} Comma code from Dawn {% endcomment %}
+                {% liquid
+                  assign currencies_using_comma_decimals = 'ANG,ARS,BRL,BYN,BYR,CLF,CLP,COP,CRC,CZK,DKK,EUR,HRK,HUF,IDR,ISK,MZN,NOK,PLN,RON,RUB,SEK,TRY,UYU,VES,VND' | split: ','
+                  assign uses_comma_decimals = false
+
+                  if currencies_using_comma_decimals contains cart.currency.iso_code
+                    assign uses_comma_decimals = true
+                  endif
+
+                  assign filter_min_value = filter.min_value.value | money_without_currency | replace: ',', ''
+                  assign filter_max_value = filter.max_value.value | money_without_currency | replace: ',', ''
+                  assign filter_range_min = filter.range_min | money_without_currency | replace: ',', ''
+                  assign filter_range_max = filter.range_max | money_without_currency | replace: ',', ''
+
+                  if uses_comma_decimals
+                    if filter.min_value.value
+                      assign filter_min_value = filter.min_value.value | money_without_currency | replace: '.', '' | replace: ',', '.'
+                    endif
+
+                    if filter.max_value.value
+                      assign filter_max_value = filter.max_value.value | money_without_currency | replace: '.', '' | replace: ',', '.'
+                    endif
+
+                    assign filter_range_min = filter.range_min | money_without_currency | replace: '.', '' | replace: ',', '.'
+                    assign filter_range_max = filter.range_max | money_without_currency | replace: '.', '' | replace: ',', '.'
+                  endif
+                %}
+                <div
+                  class="price-range"
+                  data-min-value="{{ filter_min_value }}"
+                  data-min-name="{{ filter.min_value.param_name }}"
+                  data-min="{{ filter_range_min }}"
+                  data-max-value="{{ filter_max_value }}"
+                  data-max-name="{{ filter.max_value.param_name }}"
+                  data-max="{{ filter_range_max }}"
+                >
+                  <div class="price-range__display-wrapper">
+                    <span class="price-range__display-min">{{ filter_min_value }}</span>
+                    <span class="price-range__display-max">{{ filter_max_value }}</span>
+                  </div>
+                  <div class="price-range__slider-wrapper">
+                    <div class="price-range__slider"></div>
+                  </div>
+                  <input
+                    class="price-range__input price-range__input-min"
+                    name="{{ filter.min_value.param_name }}"
+                    value="{{ filter_min_value }}"
+                    readonly
+                  >
+                  <input
+                    class="price-range__input price-range__input-max"
+                    name="{{ filter.max_value.param_name }}"
+                    value="{{ filter_max_value }}"
+                    readonly
+                  >
+                </div>
+            {%- endcase -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endfor -%}
+</form>

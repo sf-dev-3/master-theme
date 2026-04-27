@@ -1,0 +1,94 @@
+{% if collection.metafields.custom.faq_question_1 or collection.metafields.custom.faq_question_2 or collection.metafields.custom.faq_question_3 or collection.metafields.custom.faq_question_4 or collection.metafields.custom.faq_question_5 %}
+  <center><h2>Frequently Asked Questions</h2></center>
+<div class="faq_main_div">
+  <div class='faq_d-display'>
+    <div class='faq_d-details'>
+      {% if collection.metafields.custom.faq_question_1 %}
+      <details class='faq_tab-control' open>
+        <summary>{{ collection.metafields.custom.faq_question_1 }}</summary>
+        <p>{{ collection.metafields.custom.faq_answer_1 }}</p>
+      </details>
+      {% endif %}
+      {% if collection.metafields.custom.faq_question_2 %}
+      <details class='faq_tab-control'>
+        <summary>{{ collection.metafields.custom.faq_question_2 }}</summary>
+        <p>{{ collection.metafields.custom.faq_answer_2 }}</p>
+      </details>
+      {% endif %}
+      {% if collection.metafields.custom.faq_question_2 %}
+      <details class='faq_tab-control'>
+        <summary>{{ collection.metafields.custom.faq_question_3 }}</summary>
+        <p>{{ collection.metafields.custom.faq_answer_3 }}</p>
+      </details>
+      {% endif %}
+      {% if collection.metafields.custom.faq_question_2 %}
+      <details class='faq_tab-control'>
+        <summary>{{ collection.metafields.custom.faq_question_4 }}</summary>
+        <p>{{ collection.metafields.custom.faq_answer_4 }}</p>
+      </details>
+      {% endif %}
+      {% if collection.metafields.custom.faq_question_2 %}
+      <details class='faq_tab-control'>
+        <summary>{{ collection.metafields.custom.faq_question_5 }}</summary>
+        <p>{{ collection.metafields.custom.faq_answer_5 }}</p>
+      </details>
+      {% endif %}
+    </div>
+    <div class='faq_d-imgs'>
+      <div class='faq_imgs'></div>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% schema %}
+{
+  "name": "Collection FAQs",
+  "presets": [
+    {
+      "name": "Collection FAQs"
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+
+{% endjavascript %}
+{% style %}
+/* --- Make columns independent so image doesn't stretch with FAQs --- */
+.faq_main_div .faq_d-display {
+  align-items: center; /* instead of default stretch */
+}
+
+/* --- Right column: optional sticky so image stays in view (remove if not wanted) --- */
+.faq_main_div .faq_d-imgs {
+  align-self: flex-start;
+  position: sticky;
+  top: 80px;               /* adjust for your header height */
+}
+
+/* --- Image box: fixed-but-responsive height + cover crop --- */
+.faq_main_div .faq_imgs {
+  width: 100%;
+  height: clamp(320px, 35vh, 560px);  /* set your preferred band or use a fixed px value */
+  border-radius: 8px;
+  overflow: hidden;
+
+  /* Background image from collection (keeps structure unchanged) */
+  background-image: url('{{ collection.image | image_url: width: 1600 }}');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  /* If your FAQ image comes from a metafield, comment the line above and use this: */
+  /* background-image: url('{{ collection.metafields.custom.faq_image | image_url: width: 1600 }}'); */
+}
+
+/* --- Mobile tweaks: disable sticky and set a simpler height --- */
+@media (max-width: 768px) {
+  .faq_main_div .faq_d-imgs { display:none }
+}
+{% endstyle %}

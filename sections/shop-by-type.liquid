@@ -1,0 +1,302 @@
+{% assign use_slider = false %}
+{% if section.settings.desktop_view_type == 'slider' or section.settings.mobile_view_type == 'slider' %}
+  {% assign use_slider = true %}
+{% endif %}
+
+<div
+  class="shop_by_price_outer"
+  data-section-id="{{ section.id }}"
+  style="
+    --dot-bg: {{ section.settings.pagination_dot_color }};
+    --dot-bg-active: {{ section.settings.pagination_dot_active_color }};
+  "
+>
+  <h2 class="shop-title">{{ section.settings.main_heading }}</h2>
+
+  <!-- ================= DESKTOP ================= -->
+  <div class="desktop-only">
+    {% if section.settings.desktop_view_type == 'slider' %}
+      <div
+        class="shop_by_price_slider desktop-slider"
+        data-autoplay="{{ section.settings.slider_autoplay }}"
+        data-speed="{{ section.settings.slider_autoplay_speed }}"
+        data-dots="{{ section.settings.show_dots }}"
+        data-arrows="{{ section.settings.show_arrows }}"
+        style="--slider-gap: {{ section.settings.desktop_slider_gap }}px"
+      >
+        {% for block in section.blocks %}
+          {% assign collection = collections[block.settings.collection] %}
+          <a href="{{ collection.url }}" class="price_card">
+            <img
+              src="{{ block.settings.desktop_image | img_url: '1200x' }}"
+              alt="{{ block.settings.image_alt | escape }}"
+              loading="lazy"
+            >
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="shop_by_price_grid desktop-align-{{ section.settings.desktop_grid_alignment }}">
+        {% for block in section.blocks %}
+          {% assign collection = collections[block.settings.collection] %}
+          <a href="{{ collection.url }}" class="price_card">
+            <img
+              src="{{ block.settings.desktop_image | img_url: '1200x' }}"
+              alt="{{ block.settings.image_alt | escape }}"
+              loading="lazy"
+            >
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- ================= MOBILE ================= -->
+  <div class="mobile-only">
+    {% if section.settings.mobile_view_type == 'slider' %}
+      <div
+        class="shop_by_price_slider mobile-slider"
+        data-autoplay="{{ section.settings.slider_autoplay }}"
+        data-speed="{{ section.settings.slider_autoplay_speed }}"
+        data-dots="{{ section.settings.show_dots }}"
+        data-arrows="{{ section.settings.show_arrows }}"
+        style="--slider-gap: {{ section.settings.mobile_slider_gap }}px"
+      >
+        {% for block in section.blocks %}
+          {% assign collection = collections[block.settings.collection] %}
+          <a href="{{ collection.url }}" class="price_card">
+            <img
+              src="{{ block.settings.mobile_image | default: block.settings.desktop_image | img_url: '800x' }}"
+              alt="{{ block.settings.image_alt | escape }}"
+              loading="lazy"
+            >
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="shop_by_price_grid mobile-align-{{ section.settings.mobile_grid_alignment }}">
+        {% for block in section.blocks %}
+          {% assign collection = collections[block.settings.collection] %}
+          <a href="{{ collection.url }}" class="price_card mobile-{{ block.settings.mobile_width }}">
+            <img
+              src="{{ block.settings.mobile_image | default: block.settings.desktop_image | img_url: '800x' }}"
+              alt="{{ block.settings.image_alt | escape }}"
+              loading="lazy"
+            >
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% if use_slider %}
+<!-- ================= SLICK ASSETS ================= -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+<!-- ================= SLICK INIT ================= -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.shop_by_price_slider').forEach(function (slider) {
+
+      var autoplayEnabled = slider.dataset.autoplay === 'true';
+      var autoplaySpeed   = autoplayEnabled ? parseInt(slider.dataset.speed, 10) : 0;
+
+      $(slider).slick({
+        infinite: true,
+        centerMode: true,
+        centerPadding: '0px',
+        slidesToShow: slider.classList.contains('desktop-slider') ? 3 : 1,
+        dots: slider.dataset.dots === 'true',
+        arrows: slider.dataset.arrows === 'true',
+        autoplay: autoplayEnabled,
+        autoplaySpeed: autoplaySpeed,
+        responsive: [
+          {
+            breakpoint: 768,
+            settings: {
+              slidesToShow: 1,
+              centerMode: true
+            }
+          }
+        ]
+      });
+
+    });
+  });
+</script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Shop by Price",
+  "settings": [
+    { "type": "text", "id": "main_heading", "label": "Heading", "default": "SHOP BY PRICE" },
+
+    {
+      "type": "select",
+      "id": "desktop_view_type",
+      "label": "Desktop View",
+      "default": "grid",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "slider", "label": "Slider" }
+      ]
+    },
+
+    {
+      "type": "select",
+      "id": "mobile_view_type",
+      "label": "Mobile View",
+      "default": "slider",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "slider", "label": "Slider" }
+      ]
+    },
+
+    {
+      "type": "select",
+      "id": "desktop_grid_alignment",
+      "label": "Desktop Grid Alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+
+    {
+      "type": "select",
+      "id": "mobile_grid_alignment",
+      "label": "Mobile Grid Alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+
+    { "type": "range", "id": "desktop_slider_gap", "label": "Desktop Slider Gap", "min": 0, "max": 40, "step": 2, "default": 20 },
+    { "type": "range", "id": "mobile_slider_gap", "label": "Mobile Slider Gap", "min": 0, "max": 30, "step": 2, "default": 12 },
+
+    { "type": "checkbox", "id": "slider_autoplay", "label": "Enable Autoplay", "default": true },
+    { "type": "range", "id": "slider_autoplay_speed", "label": "Autoplay Speed (ms)", "min": 1000, "max": 8000, "step": 500, "default": 3000 },
+
+    { "type": "checkbox", "id": "show_dots", "label": "Show Dots", "default": true },
+    { "type": "checkbox", "id": "show_arrows", "label": "Show Arrows", "default": false },
+
+    { "type": "color", "id": "pagination_dot_color", "label": "Dot Color", "default": "#cccccc" },
+    { "type": "color", "id": "pagination_dot_active_color", "label": "Active Dot Color", "default": "#000000" }
+  ],
+
+  "blocks": [
+    {
+      "type": "price",
+      "name": "Price Card",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "desktop_image", "label": "Desktop Image" },
+        { "type": "image_picker", "id": "mobile_image", "label": "Mobile Image" },
+        { "type": "text", "id": "image_alt", "label": "Alt Text" },
+        {
+          "type": "select",
+          "id": "mobile_width",
+          "label": "Mobile Grid Width",
+          "default": "full",
+          "options": [
+            { "value": "full", "label": "100%" },
+            { "value": "half", "label": "50%" }
+          ]
+        }
+      ]
+    }
+  ],
+
+  "presets": [
+    { "name": "Shop by Price – Slick Dynamic" }
+  ]
+}
+{% endschema %}
+
+{% style %}
+.shop_by_price_outer {
+  max-width: 1300px;
+  margin: auto;
+  padding: 0 12px;
+}
+
+.shop-title {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* VISIBILITY */
+.desktop-only { display: block; }
+.mobile-only { display: none; }
+
+@media (max-width: 768px) {
+  .desktop-only { display: none; }
+  .mobile-only { display: block; }
+}
+
+/* GRID */
+.shop_by_price_grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.desktop-align-left { justify-content: flex-start; }
+.desktop-align-center { justify-content: center; }
+.desktop-align-right { justify-content: flex-end; }
+
+.mobile-align-left { justify-content: flex-start; }
+.mobile-align-center { justify-content: center; }
+.mobile-align-right { justify-content: flex-end; }
+
+.price_card img {
+  width: 100%;
+  display: block;
+}
+
+/* GRID WIDTHS */
+@media (min-width: 769px) {
+  .shop_by_price_grid .price_card {
+    flex: 0 0 calc(25% - 20px);
+    gap: 10px;
+  }
+}
+
+.price_card.mobile-full { flex: 0 0 100%; }
+.price_card.mobile-half { flex: 0 0 calc(50% - 10px); }
+
+/* SLICK */
+.shop_by_price_slider .price_card {
+  padding: 0 calc(var(--slider-gap) / 2);
+}
+
+.mobile-slider .slick-slide {
+  opacity: 0.4;
+  transform: scale(0.9);
+  transition: 0.3s ease;
+}
+
+.mobile-slider .slick-center {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* DOTS */
+.shop_by_price_outer .slick-dots li button:before {
+  color: var(--dot-bg);
+}
+
+.shop_by_price_outer .slick-dots li.slick-active button:before {
+  color: var(--dot-bg-active);
+}
+{% endstyle %}

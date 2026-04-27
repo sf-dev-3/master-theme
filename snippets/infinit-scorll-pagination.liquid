@@ -1,0 +1,53 @@
+<style>
+  .infinite_next {
+      list-style: none;
+  }
+  .pagination .pagination__list>li {
+      max-width: 100%;
+      text-align: center;
+  }
+  .pagination .pagination__list>li a.pagination__item.pagination__item--prev.pagination__item-arrow.motion-reduce {
+      display: inline-block;
+      text-decoration:none;
+  }
+  .pagination .pagination__list>li a.pagination__item.pagination__item--prev.pagination__item-arrow.motion-reduce span.loading_animation {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+  }
+  .scroll-loader {
+      content: "";
+      margin-top: 0;
+      display: block;
+      width: 24px;
+      height: 24px;
+      left: 50%;
+      top: 50%;
+      margin-left: 12px;
+      border-radius: 50%;
+      border: 3px solid;
+      border-color: #000 #f4f4f1 #f4f4f1;
+      animation: 1s linear infinite spin;
+  }
+</style>
+{%- if paginate.parts.size > 0 -%}
+  <div class="pagination-wrapper">
+    <nav class="pagination" role="navigation">
+      <ul class="pagination__list list-unstyled" role="list">
+
+        {%- if paginate.next -%}
+          <li class="infinite_next">
+            <a
+              href="{{ paginate.next.url }}{{ anchor }}"
+              class="pagination__item pagination__item--prev pagination__item-arrow motion-reduce"
+              aria-label="{{ 'general.pagination.next' | t }}"
+            >
+              {%- render 'icon-caret' -%}
+            </a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </nav>
+  </div>
+{%- endif -%}

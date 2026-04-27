@@ -1,0 +1,693 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "apple_hero_a84MVD": {
+      "type": "apple-hero",
+      "blocks": {
+        "illustration_pHEydX": {
+          "type": "illustration",
+          "settings": {
+            "slot": "ipad",
+            "lottie_url": "",
+            "fallback_image": "shopify://shop_images/1_f60d2ef1-fc78-4698-b16b-a7a3b0f28168.svg",
+            "alt": "",
+            "scale_pct": 50,
+            "scale_pct_tablet": 40,
+            "scale_pct_mobile": 100,
+            "bp_gte_1920": 70,
+            "bp_1440_1919": 70,
+            "bp_1300_1439": 100,
+            "bp_1200_1299": 90,
+            "bp_992_1199": 100,
+            "bp_768_991": 100,
+            "bp_576_767": 100,
+            "bp_481_575": 100,
+            "bp_376_480": 100,
+            "bp_lte_375": 100,
+            "object_fit": "contain",
+            "off_left_lte_375": 0,
+            "off_top_lte_375": 50,
+            "off_left_376_480": 0,
+            "off_top_376_480": 50,
+            "off_left_481_575": -33,
+            "off_top_481_575": 20,
+            "off_left_576_767": 0,
+            "off_top_576_767": 0,
+            "off_left_768_991": -20,
+            "off_top_768_991": 35,
+            "off_left_992_1199": -20,
+            "off_top_992_1199": 20,
+            "off_left_1200_1299": -30,
+            "off_top_1200_1299": 20,
+            "off_left_1300_1439": -37,
+            "off_top_1300_1439": 30,
+            "off_left_1440_1919": -15,
+            "off_top_1440_1919": 20,
+            "off_left_gte_1920": -20,
+            "off_top_gte_1920": 20
+          }
+        },
+        "photo_7tqGDJ": {
+          "type": "photo",
+          "settings": {
+            "slot": "ipad",
+            "image_desktop": "shopify://shop_images/1_cc53d40b-007b-4b43-81a7-a75fd3f1f3a5_1.webp",
+            "image_tablet": "shopify://shop_images/1_cc53d40b-007b-4b43-81a7-a75fd3f1f3a5_1.webp",
+            "image_mobile": "shopify://shop_images/1_cc53d40b-007b-4b43-81a7-a75fd3f1f3a5_1.webp",
+            "external_url": "",
+            "alt": "",
+            "scale_pct": 50,
+            "scale_pct_tablet": 40,
+            "scale_pct_mobile": 100,
+            "bp_gte_1920": 70,
+            "bp_1440_1919": 70,
+            "bp_1300_1439": 100,
+            "bp_1200_1299": 90,
+            "bp_992_1199": 100,
+            "bp_768_991": 100,
+            "bp_576_767": 100,
+            "bp_481_575": 100,
+            "bp_376_480": 100,
+            "bp_lte_375": 100,
+            "object_fit": "contain",
+            "include_in_duplicate": true,
+            "off_left_lte_375": -33,
+            "off_top_lte_375": 40,
+            "off_left_376_480": -32,
+            "off_top_376_480": 42,
+            "off_left_481_575": -40,
+            "off_top_481_575": 0,
+            "off_left_576_767": 0,
+            "off_top_576_767": 0,
+            "off_left_768_991": -38,
+            "off_top_768_991": 17,
+            "off_left_992_1199": -29,
+            "off_top_992_1199": 5,
+            "off_left_1200_1299": -30,
+            "off_top_1200_1299": -18,
+            "off_left_1300_1439": -40,
+            "off_top_1300_1439": -8,
+            "off_left_1440_1919": -25,
+            "off_top_1440_1919": 8,
+            "off_left_gte_1920": -29,
+            "off_top_gte_1920": 5
+          }
+        },
+        "illustration_rAzEED": {
+          "type": "illustration",
+          "settings": {
+            "slot": "watch",
+            "lottie_url": "",
+            "fallback_image": "shopify://shop_images/2_1.svg",
+            "alt": "",
+            "scale_pct": 70,
+            "scale_pct_tablet": 40,
+            "scale_pct_mobile": 100,
+            "bp_gte_1920": 70,
+            "bp_1440_1919": 70,
+            "bp_1300_1439": 100,
+            "bp_1200_1299": 100,
+            "bp_992_1199": 100,
+            "bp_768_991": 100,
+            "bp_576_767": 100,
+            "bp_481_575": 100,
+            "bp_376_480": 100,
+            "bp_lte_375": 100,
+            "object_fit": "contain",
+            "off_left_lte_375": 40,
+            "off_top_lte_375": 50,
+            "off_left_376_480": 50,
+            "off_top_376_480": 50,
+            "off_left_481_575": 0,
+            "off_top_481_575": 0,
+            "off_left_576_767": 0,
+            "off_top_576_767": 0,
+            "off_left_768_991": 33,
+            "off_top_768_991": 20,
+            "off_left_992_1199": 25,
+            "off_top_992_1199": 0,
+            "off_left_1200_1299": 32,
+            "off_top_1200_1299": 0,
+            "off_left_1300_1439": 25,
+            "off_top_1300_1439": 0,
+            "off_left_1440_1919": 22,
+            "off_top_1440_1919": 13,
+            "off_left_gte_1920": 26,
+            "off_top_gte_1920": 3
+          }
+        },
+        "photo_eKAWdi": {
+          "type": "photo",
+          "settings": {
+            "slot": "watch",
+            "image_desktop": "shopify://shop_images/2_729aff6e-60de-4b0c-984e-88875e21e756_1.webp",
+            "image_tablet": "shopify://shop_images/2_729aff6e-60de-4b0c-984e-88875e21e756_1.webp",
+            "image_mobile": "shopify://shop_images/2_729aff6e-60de-4b0c-984e-88875e21e756_1.webp",
+            "external_url": "",
+            "alt": "",
+            "scale_pct": 70,
+            "scale_pct_tablet": 32,
+            "scale_pct_mobile": 100,
+            "bp_gte_1920": 70,
+            "bp_1440_1919": 70,
+            "bp_1300_1439": 100,
+            "bp_1200_1299": 100,
+            "bp_992_1199": 85,
+            "bp_768_991": 100,
+            "bp_576_767": 100,
+            "bp_481_575": 100,
+            "bp_376_480": 100,
+            "bp_lte_375": 100,
+            "object_fit": "contain",
+            "include_in_duplicate": true,
+            "off_left_lte_375": 40,
+            "off_top_lte_375": 50,
+            "off_left_376_480": 0,
+            "off_top_376_480": 0,
+            "off_left_481_575": 0,
+            "off_top_481_575": 0,
+            "off_left_576_767": 0,
+            "off_top_576_767": 0,
+            "off_left_768_991": 35,
+            "off_top_768_991": 0,
+            "off_left_992_1199": 32,
+            "off_top_992_1199": 18,
+            "off_left_1200_1299": 30,
+            "off_top_1200_1299": 0,
+            "off_left_1300_1439": 25,
+            "off_top_1300_1439": 0,
+            "off_left_1440_1919": 22,
+            "off_top_1440_1919": 14,
+            "off_left_gte_1920": 26,
+            "off_top_gte_1920": 3
+          }
+        },
+        "illustration_xNNAqH": {
+          "type": "illustration",
+          "settings": {
+            "slot": "iphone",
+            "lottie_url": "",
+            "fallback_image": "shopify://shop_images/3_1.svg",
+            "alt": "",
+            "scale_pct": 50,
+            "scale_pct_tablet": 40,
+            "scale_pct_mobile": 100,
+            "bp_gte_1920": 70,
+            "bp_1440_1919": 70,
+            "bp_1300_1439": 100,
+            "bp_1200_1299": 100,
+            "bp_992_1199": 100,
+            "bp_768_991": 100,
+            "bp_576_767": 100,
+            "bp_481_575": 100,
+            "bp_376_480": 100,
+            "bp_lte_375": 100,
+            "object_fit": "contain",
+            "off_left_lte_375": -45,
+            "off_top_lte_375": 60,
+            "off_left_376_480": 0,
+            "off_top_376_480": 0,
+            "off_left_481_575": -43,
+            "off_top_481_575": 0,
+            "off_left_576_767": 0,
+            "off_top_576_767": 0,
+            "off_left_768_991": -35,
+            "off_top_768_991": 0,
+            "off_left_992_1199": -34,
+            "off_top_992_1199": 45,
+            "off_left_1200_1299": -34,
+            "off_top_1200_1299": 34,
+            "off_left_1300_1439": -33,
+            "off_top_1300_1439": 9,
+            "off_left_1440_1919": -35,
+            "off_top_1440_1919": 45,
+            "off_left_gte_1920": -34,
+            "off_top_gte_1920": 0
+          }
+        },
+        "photo_BgqbEA": {
+          "type": "photo",
+          "settings": {
+            "slot": "iphone",
+            "image_desktop": "shopify://shop_images/3_bf3a3b6d-e11b-4aa9-81fc-1fb7505ec35b_1.webp",
+            "image_tablet": "shopify://shop_images/3_bf3a3b6d-e11b-4aa9-81fc-1fb7505ec35b_1.webp",
+            "image_mobile": "shopify://shop_images/3_bf3a3b6d-e11b-4aa9-81fc-1fb7505ec35b_1.webp",
+            "external_url": "",
+            "alt": "",
+            "scale_pct": 50,
+            "scale_pct_tablet": 40,
+            "scale_pct_mobile": 100,
+            "bp_gte_1920": 70,
+            "bp_1440_1919": 70,
+            "bp_1300_1439": 100,
+            "bp_1200_1299": 100,
+            "bp_992_1199": 100,
+            "bp_768_991": 100,
+            "bp_576_767": 100,
+            "bp_481_575": 100,
+            "bp_376_480": 100,
+            "bp_lte_375": 100,
+            "object_fit": "contain",
+            "include_in_duplicate": true,
+            "off_left_lte_375": -45,
+            "off_top_lte_375": 60,
+            "off_left_376_480": 0,
+            "off_top_376_480": 0,
+            "off_left_481_575": -43,
+            "off_top_481_575": 0,
+            "off_left_576_767": 0,
+            "off_top_576_767": 0,
+            "off_left_768_991": -35,
+            "off_top_768_991": 0,
+            "off_left_992_1199": -34,
+            "off_top_992_1199": 45,
+            "off_left_1200_1299": -34,
+            "off_top_1200_1299": 34,
+            "off_left_1300_1439": -33,
+            "off_top_1300_1439": 20,
+            "off_left_1440_1919": -35,
+            "off_top_1440_1919": 45,
+            "off_left_gte_1920": -34,
+            "off_top_gte_1920": 0
+          }
+        },
+        "illustration_BzbR4d": {
+          "type": "illustration",
+          "settings": {
+            "slot": "homepod",
+            "lottie_url": "",
+            "fallback_image": "shopify://shop_images/4_a6d4328f-a219-4b8f-a27e-5b038528fc59.svg",
+            "alt": "",
+            "scale_pct": 80,
+            "scale_pct_tablet": 40,
+            "scale_pct_mobile": 100,
+            "bp_gte_1920": 70,
+            "bp_1440_1919": 70,
+            "bp_1300_1439": 100,
+            "bp_1200_1299": 100,
+            "bp_992_1199": 100,
+            "bp_768_991": 100,
+            "bp_576_767": 100,
+            "bp_481_575": 100,
+            "bp_376_480": 100,
+            "bp_lte_375": 100,
+            "object_fit": "contain",
+            "off_left_lte_375": 30,
+            "off_top_lte_375": 50,
+            "off_left_376_480": 0,
+            "off_top_376_480": 0,
+            "off_left_481_575": 0,
+            "off_top_481_575": 0,
+            "off_left_576_767": 0,
+            "off_top_576_767": 0,
+            "off_left_768_991": 13,
+            "off_top_768_991": 0,
+            "off_left_992_1199": 15,
+            "off_top_992_1199": 45,
+            "off_left_1200_1299": 12,
+            "off_top_1200_1299": 0,
+            "off_left_1300_1439": 13,
+            "off_top_1300_1439": 40,
+            "off_left_1440_1919": 12,
+            "off_top_1440_1919": 50,
+            "off_left_gte_1920": 12,
+            "off_top_gte_1920": 0
+          }
+        },
+        "photo_QpCmge": {
+          "type": "photo",
+          "settings": {
+            "slot": "homepod",
+            "image_desktop": "shopify://shop_images/4_1.webp",
+            "image_tablet": "shopify://shop_images/4_1.webp",
+            "image_mobile": "shopify://shop_images/4_1.webp",
+            "external_url": "",
+            "alt": "",
+            "scale_pct": 80,
+            "scale_pct_tablet": 40,
+            "scale_pct_mobile": 100,
+            "bp_gte_1920": 70,
+            "bp_1440_1919": 70,
+            "bp_1300_1439": 100,
+            "bp_1200_1299": 100,
+            "bp_992_1199": 100,
+            "bp_768_991": 100,
+            "bp_576_767": 100,
+            "bp_481_575": 100,
+            "bp_376_480": 100,
+            "bp_lte_375": 100,
+            "object_fit": "contain",
+            "include_in_duplicate": true,
+            "off_left_lte_375": 30,
+            "off_top_lte_375": 50,
+            "off_left_376_480": 0,
+            "off_top_376_480": 0,
+            "off_left_481_575": 0,
+            "off_top_481_575": 0,
+            "off_left_576_767": 0,
+            "off_top_576_767": 0,
+            "off_left_768_991": 13,
+            "off_top_768_991": 0,
+            "off_left_992_1199": 15,
+            "off_top_992_1199": 45,
+            "off_left_1200_1299": 12,
+            "off_top_1200_1299": 0,
+            "off_left_1300_1439": 13,
+            "off_top_1300_1439": 40,
+            "off_left_1440_1919": 12,
+            "off_top_1440_1919": 48,
+            "off_left_gte_1920": 12,
+            "off_top_gte_1920": 0
+          }
+        },
+        "triangle_icon_CmqAbW": {
+          "type": "triangle_icon",
+          "settings": {
+            "title": "Reduce Landfill",
+            "icon": "shopify://shop_images/G5.svg"
+          }
+        },
+        "triangle_icon_EnhzRw": {
+          "type": "triangle_icon",
+          "settings": {
+            "title": "Reduce Landfill",
+            "icon": "shopify://shop_images/G5.svg"
+          }
+        },
+        "triangle_icon_pgPpkz": {
+          "type": "triangle_icon",
+          "settings": {
+            "title": "Reduce Landfill",
+            "icon": "shopify://shop_images/G5.svg"
+          }
+        }
+      },
+      "block_order": [
+        "illustration_pHEydX",
+        "photo_7tqGDJ",
+        "illustration_rAzEED",
+        "photo_eKAWdi",
+        "illustration_xNNAqH",
+        "photo_BgqbEA",
+        "illustration_BzbR4d",
+        "photo_QpCmge",
+        "triangle_icon_CmqAbW",
+        "triangle_icon_EnhzRw",
+        "triangle_icon_pgPpkz"
+      ],
+      "name": "Grid Banner",
+      "settings": {
+        "eyebrow": "Every Second Counts",
+        "headline": "for Our Planet",
+        "intro": "At Sylvi, we believe true elegance goes beyond design – it's about making a positive impact. Discover how your choice empowers a greener future.",
+        "text_lottie_url": "",
+        "bg_color_illustrations": "#f5f5f7",
+        "bg_color_photos": "#ffffff",
+        "intro_bottom_padding": 140,
+        "photos_height": 200,
+        "simple_mobile": true,
+        "enable_duplicate_strip": true,
+        "inset_tl": 12,
+        "inset_tr": 12,
+        "inset_bl": 12,
+        "inset_br": 12,
+        "d_row_ipad_pct": 10,
+        "d_row_watch_pct": 14,
+        "d_row_macmini_pct": 10,
+        "d_row_iphone_pct": 0,
+        "d_row_macbook_pct": 42,
+        "d_col_lead_pct": 16,
+        "d_col_ipad_pct": 9,
+        "d_col_iphone_pct": 0,
+        "d_col_macbook_pct": 0,
+        "d_col_macmini_pct": 29,
+        "t_row_ipad_pct": 12,
+        "t_row_watch_pct": 16,
+        "t_row_macmini_pct": 18,
+        "t_row_iphone_pct": 11,
+        "t_row_macbook_pct": 44,
+        "t_col_lead_pct": 16,
+        "t_col_ipad_pct": 10,
+        "t_col_iphone_pct": 41,
+        "t_col_macbook_pct": 3,
+        "t_col_macmini_pct": 30,
+        "m_row_macmini_iphone_pct": 79,
+        "m_row_iphone_watch_pct": 21,
+        "m_col_lead_pct": 15,
+        "m_col_macmini_pct": 12,
+        "m_col_watch_pct": 41,
+        "m_col_iphone_pct": 33,
+        "q_gap": 20,
+        "q_gap_tablet": 16,
+        "q_gap_mobile": 12,
+        "q_row_height_desktop": 300,
+        "q_row_height_tablet": 420,
+        "q_row_height_mobile": 200,
+        "show_tringle": false,
+        "center_text": "OUR SUSTAINABILITY PROMISE",
+        "autoplay_enabled": true
+      }
+    },
+    "plan_gallery_8fwaEE": {
+      "type": "plan-gallery",
+      "blocks": {
+        "triangle_icon_bbaH8e": {
+          "type": "triangle_icon",
+          "settings": {
+            "title": "Reduce Landfill",
+            "icon": "shopify://shop_images/G5.svg"
+          }
+        },
+        "triangle_icon_UYzjkP": {
+          "type": "triangle_icon",
+          "settings": {
+            "title": "Mindful Shopping",
+            "icon": "shopify://shop_images/G12.svg"
+          }
+        },
+        "triangle_icon_Tg6AtQ": {
+          "type": "triangle_icon",
+          "settings": {
+            "title": "Circular Economy",
+            "icon": "shopify://shop_images/g8_748ccc8d-4000-49a4-bffd-7d6e3aa02f64.svg"
+          }
+        }
+      },
+      "block_order": [
+        "triangle_icon_bbaH8e",
+        "triangle_icon_UYzjkP",
+        "triangle_icon_Tg6AtQ"
+      ],
+      "name": "Triangle Icons",
+      "settings": {
+        "ring_bg": "shopify://shop_images/Rond_Green_2_1_2_egrd_1.svg",
+        "center_text": "OUR SUSTAINABILITY PROMISE",
+        "autoplay_enabled": true
+      }
+    },
+    "perfectly_imperfect_cQn44i": {
+      "type": "perfectly-imperfect",
+      "settings": {
+        "heading": "The Beauty in Being Perfectly Imperfect",
+        "paragraph1": "In a world striving for perfection, we found beauty in uniqueness. Our Certified Imperfect initiative is at the heart of <span class=\"underlined-text\">Sylvi’s commitment to sustainability.</span> Each year, countless functional watches with minor cosmetic flaws are discarded, adding to unnecessary waste.<br><br>We’re changing that. These watches are brand new, fully functional, and ready to make a statement – only with a unique story to tell. By embracing these small aesthetic differences, you’re not just getting a high-quality Sylvi watch at a special value; you’re actively choosing to <span class=\"underlined-text\">reduce waste and conserve precious resources.</span>",
+        "image": "shopify://shop_images/MG_7621_1.png",
+        "background_color": "#ffffff"
+      }
+    },
+    "environmental_stats_CadhxW": {
+      "type": "environmental-stats",
+      "settings": {
+        "heading": "<span class=\"underlined-text\"> Together, We're Making a Difference</span>",
+        "heading_desc": "See the real-time environmental <span class=\"underlined-text\"> contribution of the Sylvi community</span> through our 'Certified Imperfect' watches.",
+        "icon_imperfect_watch": "shopify://shop_images/G15_ImgID1.png",
+        "icon_co2_waste": "shopify://shop_images/G13_ImgID1_2a714814-ad0a-4271-8faf-22658ad1517e.png",
+        "icon_co2_reduced": "shopify://shop_images/G14_ImgID1.png",
+        "icon_water_saved": "shopify://shop_images/G7.svg",
+        "enable_counter": true,
+        "imperfect_watches_sold": 1000,
+        "co2_waste_reduced_kg": 250,
+        "co2_reduced_kg": 250,
+        "water_saved_ltr": 360,
+        "per_watch_co2": "1.05",
+        "per_watch_material": "70",
+        "per_watch_water": "25",
+        "methodology_link": "",
+        "side_image": "shopify://shop_images/Vector_Smart_Object_1.jpg",
+        "side_image_alt": "Placeholder image",
+        "hide_image": true,
+        "hide_image_tablet": true
+      }
+    },
+    "planet_purpose_yEEK7W": {
+      "type": "planet-purpose",
+      "blocks": {
+        "column_CBLfP9": {
+          "type": "column",
+          "settings": {
+            "col_title": "Our Core Belief",
+            "col_text": "Creating with purpose, conserving with passion, and <span class=\"underlined-text\">caring for every moment </span> and the planet"
+          }
+        },
+        "column_trwkgE": {
+          "type": "column",
+          "settings": {
+            "col_title": "Our Aim",
+            "col_text": "<span class=\"underlined-text\"> Turning imperfections into opportunity </span>  that inspire conscious living"
+          }
+        },
+        "column_bWaYha": {
+          "type": "column",
+          "settings": {
+            "col_title": "What It Means for Us ?",
+            "col_text": "A commitment to  <span class=\"underlined-text\"> sustainability  reducing waste </span> through conscious craftsmanship"
+          }
+        }
+      },
+      "block_order": [
+        "column_CBLfP9",
+        "column_trwkgE",
+        "column_bWaYha"
+      ],
+      "settings": {
+        "bg_image": "shopify://shop_images/Mask_group.png",
+        "bg_image_mobile": "shopify://shop_images/Mask_group_1.png",
+        "heading_text": "At Sylvi, every second counts—for you and the planet",
+        "text_align_desktop": "center",
+        "text_align_tablet": "center",
+        "text_align_mobile": "center",
+        "enable_custom_height": false,
+        "image_height": 500
+      }
+    },
+    "purpose_driven_z39KGj": {
+      "type": "purpose-driven",
+      "blocks": {
+        "card_BHGYTW": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/G8.svg",
+            "title": "Quality Check",
+            "text": "Certified Imperfect watches are functionally perfect, quality-checked."
+          }
+        },
+        "card_fegfap": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/G11.svg",
+            "title": "Minor Imperfections",
+            "text": "Imperfections are only cosmetic like tiny scratches or slight misprints"
+          }
+        },
+        "card_mraCUP": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/G17.svg",
+            "title": "New Life, Less Waste",
+            "text": "Unique pieces are saved from waste and support mindful consumption."
+          }
+        },
+        "card_KHng88": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/G16.svg",
+            "title": "Your Sustainable Statement",
+            "text": "A premium Sylvi watch with a story of sustainability."
+          }
+        }
+      },
+      "block_order": [
+        "card_BHGYTW",
+        "card_fegfap",
+        "card_mraCUP",
+        "card_KHng88"
+      ],
+      "settings": {
+        "heading": "<span class=\"underlined-text\">From Our Hands to Your Wrist: A Purpose-Driven Choice.</span>"
+      }
+    },
+    "trust_badge_GpGpcN": {
+      "type": "trust-badge",
+      "blocks": {
+        "block_CixBBh": {
+          "type": "block",
+          "settings": {
+            "trust_img": "shopify://shop_images/g4.svg",
+            "trust_text": "Eco Packing"
+          }
+        },
+        "block_PXhK4G": {
+          "type": "block",
+          "settings": {
+            "trust_img": "shopify://shop_images/g9_3.svg",
+            "trust_text": "Mindful Shopping"
+          }
+        },
+        "block_aHenRz": {
+          "type": "block",
+          "settings": {
+            "trust_img": "shopify://shop_images/G5.svg",
+            "trust_text": "Circular Economy"
+          }
+        }
+      },
+      "block_order": [
+        "block_CixBBh",
+        "block_PXhK4G",
+        "block_aHenRz"
+      ],
+      "name": "Trust Badges",
+      "settings": {
+        "section_title": "Our Vision for a Greener Tomorrow",
+        "slider_width_desktop": 4,
+        "slider_width_tablet": 3,
+        "slider_width_mobile": 3,
+        "columns_desktop": 9,
+        "columns_tablet": 3,
+        "columns_mobile": 3,
+        "slide_spacing": 10,
+        "autoplay_speed": 2500,
+        "enable_autoplay_desktop": true,
+        "enable_autoplay_tablet": true,
+        "enable_autoplay_mobile": true,
+        "text_transform": "none",
+        "font_weight": "normal",
+        "divider": false
+      }
+    },
+    "hero_banner_FzC7GG": {
+      "type": "hero-banner",
+      "settings": {
+        "bg_image": "shopify://shop_images/Greener_mountain.webp",
+        "bg_image_mobile": "shopify://shop_images/Greener_mountain_Mobile_View.webp",
+        "heading": "Wear Your Values, Make a Statement",
+        "subheading": "Your choice of a 'Certified Imperfect' watch doesn’t just adorn your wrist; it signifies your commitment to conscious consumption and a sustainable future. Explore our collection and be a part of the change.",
+        "button_text": "Explore Certified Imperfect Watches",
+        "button_url": "shopify://collections/certified-imperfect-watches"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "apple_hero_a84MVD",
+    "plan_gallery_8fwaEE",
+    "perfectly_imperfect_cQn44i",
+    "environmental_stats_CadhxW",
+    "planet_purpose_yEEK7W",
+    "purpose_driven_z39KGj",
+    "trust_badge_GpGpcN",
+    "hero_banner_FzC7GG"
+  ]
+}

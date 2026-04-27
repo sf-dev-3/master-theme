@@ -1,0 +1,162 @@
+<style>
+.top-deal .title h2{
+    font-size: 27px;
+    margin: 0 0 30px;
+    text-align: center;
+}
+.top-deal-row {
+    display: grid;
+    justify-content: space-between;
+    gap: 59px;
+    padding: 0 0 120px;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+}
+.top-deal-row .top-deal-column .deal-watch-img img {
+    width: 100%;
+}
+.deal-watch-img img {
+    vertical-align: top;
+}
+.top-deal-row .top-deal-column p.discount-text {
+    font-size: 17px;
+    text-align: center;
+    background: #ff404f;
+    line-height: 1;
+    color: #fff;
+    font-weight: 600;
+    padding: 2.5px 0;
+    margin: 0 0 15px;
+}
+.top-deal-row .top-deal-column p.wach-name {
+    color: #333333;
+    font-size: 20px;
+    text-align: center;
+    line-height: 1;
+    font-weight: 600;
+    margin: 0;
+}
+.top-deal-row .top-deal-column p.watch-name {
+    color: #333333;
+    font-size: 20px;
+    text-align: center;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 0;
+    line-height: 1;
+}
+.top-deal-column.column-2 p.discount-text {
+    background: #015095;
+}
+.top-deal-column.column-3 p.discount-text {
+    background: #ff9801;
+}
+.top-deal-column.column-4 p.discount-text {
+    background: #149840;
+}
+.top-deal-column.column-5 p.discount-text {
+    background: #994f2e;
+}
+.top-deal-column.column-6 p.discount-text {
+    background: #ff9801;
+}
+@media screen and (max-width: 767px){
+    section.top-deal .container {
+        padding: 0 20px;
+    }
+    .top-deal-row {
+        column-gap: 20px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 25px;
+        padding: 0 0 60px;
+    }
+    .deal-watch-img img {
+        width: 100%;
+    }
+}
+@media screen and (max-width: 530px){
+    .top-deal-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media screen and (max-width: 340px){
+    .top-deal-row .top-deal-column p.watch-name{
+        font-size: 17px;
+        margin: 0 0 10px;
+    }
+}
+</style>
+
+<section class="top-deal">
+    <div class="container">
+        <div class="title">
+            <h2>{{ section.settings.title }}</h2>
+        </div>
+        <div class="top-deal-row">
+            {% assign counter = 1 %}
+
+            {% for block in section.blocks %}
+                {% assign class = 'column-' | append: counter %}
+
+                <div class="top-deal-column {{ class }}">
+                    <a href="{{ block.settings.button_url }}" title="">
+                        <div class="deal-watch-img">
+                            <img src="{{ block.settings.watch_img | img_url: 'master' }}" alt="">
+                        </div>
+                        <p class="discount-text">{{ block.settings.disount }}</p>
+                        <p class="watch-name">{{ block.settings.watch_name }}</p>
+                    </a>
+                </div>
+                {% assign counter = counter | plus: 1 %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "Top Deal",
+    "settings": [
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Section Title"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "image",
+            "name": "Deal",
+            "settings": [
+                {
+                    "id": "watch_img",
+                    "type": "image_picker",
+                    "label": "Watch Image"
+                },
+                {
+                  "id": "disount",
+                  "type": "text",
+                  "label": "Discount Text"
+                },
+                {
+                  "id": "watch_name",
+                  "type": "text",
+                  "label": "Watch Name"
+                },
+                {
+                  "id": "button_url",
+                  "type": "url",
+                  "label": "Link"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Top Deal",
+            "category": "Image"
+        }
+    ]
+}
+{% endschema %}

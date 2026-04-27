@@ -1,0 +1,164 @@
+{%- liquid
+  assign output_tab = true
+  if title == blank and tab_content == blank
+    assign output_tab = false
+  endif
+-%}
+{%- if output_tab -%}
+  <div
+    class="collapsibles-wrapper collapsibles-wrapper--border-bottom user-manual-collapsibles"
+    {% unless product.has_only_default_variant %}
+      {% if product.selected_or_first_available_variant.metafields.custom.variant_user_manual_youtube_link == blank
+        and product.selected_or_first_available_variant.metafields.custom.variant_user_manual_pdf == blank %} style="display: none;"{% endif %}
+    {% endunless %}
+  >
+    <button
+      type="button"
+      class="label collapsible-trigger collapsible-trigger-btn collapsible-trigger-btn--borders collapsible--auto-height{% if force_open %} is-open{% endif %}"
+      aria-controls="Product-content-{{ id }}"
+      {% if force_open %}
+        aria-expanded="true"
+      {% endif %}
+    >
+      {{ title }}
+      {%- render 'collapsible-icons' -%}
+    </button>
+    <div
+      id="Product-content-{{ id }}"
+      class="collapsible-content collapsible-content--all{% if force_open %} is-open{% endif %}"
+      {% if force_open %}
+        style="height: auto;"
+      {% endif %}
+    >
+      <div class="collapsible-content__inner rte">
+        {% if product.has_only_default_variant %}
+          {% if product.metafields.usermanual.link.value != blank %}
+            <a href="{{ product.metafields.usermanual.link.value }}" target="_blank" class="btn" style="min-width:100%">
+              Download User Manual
+            </a>
+          {% endif %}
+          {% if product.metafields.user_manual_video.link != blank %}
+            <a
+              href="{{ product.metafields.user_manual_video.link }}"
+              target="_blank"
+              class="btn"
+              style="min-width:100%;margin-top:5px;"
+            >
+              Watch User Manual Video
+            </a>
+          {% endif %}
+        {% else %}
+          <div id="user-manual-container">
+            <a
+              id="user-manual-video-link"
+              href="{{ product.selected_or_first_available_variant.metafields.custom.variant_user_manual_youtube_link }}"
+              target="_blank"
+              class="btn"
+              style="min-width:100%; margin-top:5px;"
+            >
+              Watch User Manual Video
+            </a>
+            <a
+              id="user-manual-pdf-link"
+              href="{{ product.selected_or_first_available_variant.metafields.custom.variant_user_manual_pdf }}"
+              target="_blank"
+              class="btn"
+              style="min-width:100%; margin-top:5px;"
+            >
+              Download User Manual PDF
+            </a>
+          </div>
+          {% for variant in product.variants %}
+            <div
+              class="variant-data{% if variant.metafields.custom.variant_user_manual_youtube_link == blank and variant.metafields.custom.variant_user_manual_pdf == blank %} blank-user-manual{% endif %}"
+              data-variant-id="{{ variant.id }}"
+              data-user-manual-video-link="{{ variant.metafields.custom.variant_user_manual_youtube_link }}"
+              data-user-manual-pdf-link="{{ variant.metafields.custom.variant_user_manual_pdf }}"
+              style="display:none;"
+            ></div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    function updateUserManualLinks(variantId) {
+      var variantDataElements = document.querySelectorAll('.variant-data');
+      var userManualVideoLinkElement = document.getElementById('user-manual-video-link');
+      var userManualPdfLinkElement = document.getElementById('user-manual-pdf-link');
+      variantDataElements.forEach(function (element) {
+        if (element.getAttribute('data-variant-id') == variantId) {
+          var newVideoLink = element.getAttribute('data-user-manual-video-link');
+          var newPdfLink = element.getAttribute('data-user-manual-pdf-link');
+          if (newVideoLink && newVideoLink !== '') {
+            userManualVideoLinkElement.href = newVideoLink;
+            userManualVideoLinkElement.style.display = 'inline-block';
+          } else {
+            userManualVideoLinkElement.style.display = 'none';
+          }
+          if (newPdfLink && newPdfLink !== '') {
+            userManualPdfLinkElement.href = newPdfLink;
+            userManualPdfLinkElement.style.display = 'inline-block';
+          } else {
+            userManualPdfLinkElement.style.display = 'none';
+          }
+        }
+      });
+    }
+
+    // document.querySelectorAll('form[action="/cart/add"]').forEach(function(form) {
+    //   form.addEventListener('variantChange', function(event) {
+    //     console.log('variantChange Product page');
+    //     var variant = event.detail.variant;
+    //     if (variant) {
+    //       console.log('Selected variant ID:', variant.id);
+    //       updateUserManualLinks(variant.id);
+    //     } else {
+    //       console.log('Not working...');
+    //     }
+    //   });
+    // });
+
+    const variantWrapper = document.querySelector('.variant-wrapper');
+    const variantInputs = variantWrapper.querySelectorAll('.variant-input');
+    variantInputs.forEach(input => {
+      input.addEventListener('change', (event) => {
+        const selectedVariantId = input.dataset.id;
+        const variantNumber = selectedVariantId.split('_')[1];
+        const selectedVariant = event.target;
+        console.log(event.target)
+        if (selectedVariant.parentElement.classList.contains('blank-user-manual')) {
+          console.log('HIDE')
+          $('.user-manual-collapsibles').hide();
+        } else {
+          console.log('SHOW')
+          $('.user-manual-collapsibles').show();
+        }
+        if (variantNumber) {
+          console.log('Selected variant ID:', variantNumber);
+          updateUserManualLinks(variantNumber);
+        }
+        $('.user-manual-collapsibles .collapsible-content.is-open').height($('.user-manual-collapsibles .collapsible-content.is-open .collapsible-content__inner').height());
+
+        if (!event.target.classList.contains('disabled')) {
+          console.log('The selected variant is available.');
+          const spanElement = document.querySelector('button[data-add-to-cart] span[data-add-to-cart-text]');
+          if (spanElement) {
+            spanElement.setAttribute('data-default-text', 'Add to Cart');
+            spanElement.textContent = 'Add to Cart';
+            document.querySelector('#stickyAddToCart').style.display.display = 'block';
+          }
+        } else {
+          document.querySelector('#stickyAddToCart').style.display.display = 'none';
+        }
+
+      });
+    });
+
+    var initialSelectedVariantId = document.querySelector('[name="id"]').value;
+    console.log('Initial selected variant ID:', initialSelectedVariantId);
+    updateUserManualLinks(initialSelectedVariantId);
+  });
+</script>

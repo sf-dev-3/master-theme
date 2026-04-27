@@ -1,0 +1,470 @@
+<section id="dial-style-{{ section.id }}" class="dial-style-section">
+  <div class="dial-inner">
+    {%- if section.settings.top_text != blank -%}
+      <span class="dial-eyebrow">{{ section.settings.top_text }}</span>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="dial-heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    <div class="dial-slider">
+      {%- for block in section.blocks -%}
+        {%- assign block_uid = section.id | append: '_b' | append: forloop.index -%}
+        <a href="{{ block.settings.link | default: '#' }}" class="dial-slide" data-block-uid="{{ block_uid }}" {{ block.shopify_attributes }}>
+          <div class="dial-image">
+            {%- if block.settings.svg_code != blank -%}
+              <div class="dial-svg" data-uid="{{ block_uid }}">{{ block.settings.svg_code }}</div>
+            {%- elsif block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 600
+                | image_tag: loading: 'lazy', alt: block.settings.title, width: 600, class: 'dial-img'
+              }}
+            {%- else -%}
+              <div class="dial-placeholder"></div>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.title != blank -%}
+            <p class="dial-title">{{ block.settings.title }}</p>
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+/* ── Section ──────────────────────────────────────────── */
+#dial-style-{{ section.id }} {
+  background:#0b0b0b; color:#fff; text-align:center; overflow:hidden; padding:6.25rem 1.25rem;
+}
+#dial-style-{{ section.id }} .dial-inner   { max-width:87.5rem; margin:auto; }
+#dial-style-{{ section.id }} .dial-eyebrow { display:block; font-size:.75rem; letter-spacing:.125rem; opacity:.7; text-transform:uppercase; }
+#dial-style-{{ section.id }} .dial-heading { margin-top:.625rem; font-size:1.75rem; font-weight:500; }
+#dial-style-{{ section.id }} .dial-slider  { margin-top:4.375rem; }
+#dial-style-{{ section.id }} .dial-slide   { text-decoration:none; color:#fff; cursor:pointer; display:block; outline:none; }
+#dial-style-{{ section.id }} .dial-image   {
+  width:8.75rem; height:8.75rem; display:flex; align-items:center;
+  justify-content:center; margin:auto; overflow:hidden; position:relative;
+  transition:width .4s ease,height .4s ease; pointer-events:none;
+}
+#dial-style-{{ section.id }} .dial-svg     { width:100%; height:100%; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+#dial-style-{{ section.id }} .dial-svg svg { width:100%; height:100%; display:block; pointer-events:none; }
+#dial-style-{{ section.id }} .dial-img     { width:90%; height:auto; display:block; object-fit:contain; }
+#dial-style-{{ section.id }} .dial-placeholder { width:100%; height:100%; background:#222; border-radius:50%; }
+
+/* ── Slick states ─────────────────────────────────────── */
+#dial-style-{{ section.id }} .slick-slide  { opacity:.35; transform:scale(.82); transition:opacity .4s,transform .4s; cursor:pointer; }
+#dial-style-{{ section.id }} .slick-center { opacity:1; transform:scale(1); cursor:default; }
+#dial-style-{{ section.id }} .slick-center .dial-image { width:13.75rem; height:13.75rem; }
+#dial-style-{{ section.id }} .dial-title   { margin-top:1.825rem; font-size:.75rem; letter-spacing:.0625rem; transition:background .3s,color .3s,padding .3s; }
+{% if section.settings.enable_cta %}
+#dial-style-{{ section.id }} .slick-center .dial-title {
+  margin-top:1.125rem; background:#fff; color:#333; padding:.5rem .75rem; font-weight:600; display:inline-block;
+}
+{% endif %}
+@media (max-width:768px) { #dial-style-{{ section.id }} { padding:3.75rem .625rem; } }
+
+/* ── Main dial hands (pivot = watch face centre 107.7,116.6) ── */
+#dial-style-{{ section.id }} .hour_hand,
+#dial-style-{{ section.id }} .min_hand,
+#dial-style-{{ section.id }} .sec_hand {
+  transform-box:view-box;
+  transform-origin:107.7px 116.6px;
+  will-change:transform;
+}
+
+/* ── Smooth second hand fallback (used when enable_tick = false) ── */
+{% unless section.settings.enable_tick %}
+#dial-style-{{ section.id }} .sec_hand,
+#dial-style-{{ section.id }} .auto_sec {
+  transition: transform 0.1s linear;
+}
+{% endunless %}
+
+/* ── Tick second hand (no transition, instant snap) ── */
+{% if section.settings.enable_tick %}
+#dial-style-{{ section.id }} .sec_hand,
+#dial-style-{{ section.id }} .auto_sec {
+  transition: none !important;
+}
+{% endif %}
+
+/* ── Chrono sub-dial hands — each has its OWN pivot ───
+   JS overrides these via data-pivot-x/y logic per-element.
+   CSS values here are the fallback before JS runs.
+──────────────────────────────────────────────────────── */
+/* LEFT sub-dial — chrono_second (30-min counter) */
+#dial-style-{{ section.id }} .chrono_second_hand {
+  transform-box:view-box;
+  transform-origin:74.7px 116.5px;
+  will-change:transform;
+}
+/* BOTTOM sub-dial — chrono_minute (60-sec elapsed) */
+#dial-style-{{ section.id }} .chrono_minute_hand {
+  transform-box:view-box;
+  transform-origin:107.7px 150.3px;
+  will-change:transform;
+}
+/* TOP sub-dial — chrono_mili_second (12-hr counter) */
+#dial-style-{{ section.id }} .chrono_mili_second_hand {
+  transform-box:view-box;
+  transform-origin:107.7px 84.7px;
+  will-change:transform;
+}
+
+/* Other watch types */
+#dial-style-{{ section.id }} .chrono_sec,
+#dial-style-{{ section.id }} .chrono_min,
+#dial-style-{{ section.id }} .chrono_hour,
+#dial-style-{{ section.id }} .auto_sec {
+  transform-box:view-box; transform-origin:107.7px 116.6px; will-change:transform;
+}
+#dial-style-{{ section.id }} [id="um_Second"] {
+  transform-box:view-box; transform-origin:117px 183px; will-change:transform;
+}
+#dial-style-{{ section.id }} .week-number { font-size:16px; fill:#fff; font-family:Arial,sans-serif; font-weight:bold; }
+#dial-style-{{ section.id }} .date-text   { font-size:16px; fill:#000; font-weight:bold; }
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Feature flags from Shopify section settings ──────── */
+  var ENABLE_CLOCK = {{ section.settings.enable_clock | json }};
+  var ENABLE_TICK  = {{ section.settings.enable_tick  | json }};
+
+  /* ── Bolt 7-segment tables ─────────────────────────── */
+  var SEG = {
+    0:{a:1,b:1,c:1,d:1,e:1,f:1,g_up:0,g_dn:0}, 1:{a:0,b:1,c:1,d:0,e:0,f:0,g_up:0,g_dn:0},
+    2:{a:1,b:1,c:0,d:1,e:1,f:0,g_up:1,g_dn:1}, 3:{a:1,b:1,c:1,d:1,e:0,f:0,g_up:1,g_dn:1},
+    4:{a:0,b:1,c:1,d:0,e:0,f:1,g_up:1,g_dn:1}, 5:{a:1,b:0,c:1,d:1,e:0,f:1,g_up:1,g_dn:1},
+    6:{a:1,b:0,c:1,d:1,e:1,f:1,g_up:1,g_dn:1}, 7:{a:1,b:1,c:1,d:0,e:0,f:0,g_up:0,g_dn:0},
+    8:{a:1,b:1,c:1,d:1,e:1,f:1,g_up:1,g_dn:1}, 9:{a:1,b:1,c:1,d:1,e:0,f:1,g_up:1,g_dn:1}
+  };
+  var SEG_S = {
+    0:{a:1,b:1,c:1,d:1,e:1,f:1,g:0}, 1:{a:0,b:1,c:1,d:0,e:0,f:0,g:0},
+    2:{a:1,b:1,c:0,d:1,e:1,f:0,g:1}, 3:{a:1,b:1,c:1,d:1,e:0,f:0,g:1},
+    4:{a:0,b:1,c:1,d:0,e:0,f:1,g:1}, 5:{a:1,b:0,c:1,d:1,e:0,f:1,g:1},
+    6:{a:1,b:0,c:1,d:1,e:1,f:1,g:1}, 7:{a:1,b:1,c:1,d:0,e:0,f:0,g:0},
+    8:{a:1,b:1,c:1,d:1,e:1,f:1,g:1}, 9:{a:1,b:1,c:1,d:1,e:0,f:1,g:1}
+  };
+  var DAYS_BOLT = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+
+  function renderDigit(svg,prefix,digit,map){
+    var m=map[digit!==undefined?digit:0]; if(!m)return;
+    Object.keys(m).forEach(function(seg){
+      var el=svg.querySelector('[id="'+prefix+'_'+seg+'"]');
+      if(el){el.setAttribute('display',m[seg]?'':'none'); el.style.opacity=m[seg]?'1':'0';}
+    });
+  }
+  function updateBolt(svg){
+    var now=new Date(), h=now.getHours(), m=now.getMinutes(), s=now.getSeconds();
+    renderDigit(svg,'bolt_h1',Math.floor(h/10),SEG); renderDigit(svg,'bolt_h2',h%10,SEG);
+    renderDigit(svg,'bolt_m1',Math.floor(m/10),SEG); renderDigit(svg,'bolt_m2',m%10,SEG);
+    renderDigit(svg,'bolt_s1',Math.floor(s/10),SEG_S); renderDigit(svg,'bolt_s2',s%10,SEG_S);
+    var el=svg.querySelector('[id="bolt_date"]');
+    if(el) el.textContent=DAYS_BOLT[now.getDay()]+' '+now.getDate();
+    var dl=svg.querySelector('[id="bolt_day"]');
+    if(dl){var dd=['SU','MO','TU','WE','TH','FR','SA']; dl.textContent=dd[now.getDay()];}
+  }
+
+  /* ── Config ─────────────────────────────────────────── */
+  var DATE_WINDOWS = [
+    {match:'pe_date_window',dateId:'pe_live_date',format:'day'},
+    {match:'um_date_window',dateId:'um_live_date',format:'day'}
+  ];
+  var CUSTOM_PIVOT_SEC = [{match:'um_Second',secId:'um_Second',ox:117,oy:183}];
+  var HAND_MAP = [{
+    match:'gz_hand-wrap_hour_x5F_hand',
+    hour:'#gz_hand-wrap_hour_x5F_hand', min:'#gz_hand-wrap_min_x5F_hand',
+    sec:'#gz_hand-wrap_sec_x5F_hand',   chrono_sec:'#gz_chrono_x5F_sec',
+    chrono_min:'#gz_chrono_x5F_min'
+  }];
+  var DAYS_S = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  /* ─────────────────────────────────────────────────────
+   * getCenter — reads data-pivot-x/y first, then viewBox
+   ───────────────────────────────────────────────────── */
+  function getCenter(svg){
+    var px=parseFloat(svg.getAttribute('data-pivot-x'));
+    var py=parseFloat(svg.getAttribute('data-pivot-y'));
+    if(!isNaN(px)&&!isNaN(py)) return {x:px,y:py};
+    var raw=svg.getAttribute('viewBox')||svg.getAttribute('viewbox')||'';
+    var vb=raw.trim().split(/[\s,]+/).map(Number);
+    if(vb.length<4||!vb[2]||!vb[3]) return null;
+    return {x:vb[0]+vb[2]/2, y:vb[1]+vb[3]/2};
+  }
+
+  function fmtDate(now,fmt){
+    var d=now.getDate();
+    if(fmt==='day2')    return ('0'+d).slice(-2);
+    if(fmt==='weekday') return DAYS_S[now.getDay()];
+    if(fmt==='full')    return DAYS_S[now.getDay()].toUpperCase()+' '+d;
+    return String(d);
+  }
+
+  /* ─────────────────────────────────────────────────────
+   * setSvgHandOrigins
+   ───────────────────────────────────────────────────── */
+  var SUB_DIAL_PIVOTS = {
+    'chrono_second':      {ox:74.7,  oy:116.5},
+    'chrono_minute':      {ox:107.7, oy:150.3},
+    'chrono_mili_second': {ox:107.7, oy:84.7}
+  };
+
+  function setSvgHandOrigins(section){
+    section.querySelectorAll('.dial-svg svg').forEach(function(svg){
+      var c=getCenter(svg); if(!c) return;
+      var o=c.x+'px '+c.y+'px';
+
+      svg.querySelectorAll('.hour_hand,.min_hand,.sec_hand,.auto_sec')
+        .forEach(function(el){
+          el.style.transformBox='view-box';
+          el.style.transformOrigin=o;
+        });
+
+      Object.keys(SUB_DIAL_PIVOTS).forEach(function(id){
+        var p=SUB_DIAL_PIVOTS[id];
+        var el=svg.querySelector('[id="'+id+'"]');
+        if(el){
+          el.style.transformBox='view-box';
+          el.style.transformOrigin=p.ox+'px '+p.oy+'px';
+        }
+      });
+
+      CUSTOM_PIVOT_SEC.forEach(function(e){
+        if(!svg.querySelector('[id="'+e.match+'"]')) return;
+        var el=svg.querySelector('[id="'+e.secId+'"]');
+        if(el){el.style.transformBox='view-box'; el.style.transformOrigin=e.ox+'px '+e.oy+'px';}
+      });
+      HAND_MAP.forEach(function(e){
+        if(!svg.querySelector('[id="'+e.match+'"]')) return;
+        ['hour','min','sec','chrono_sec','chrono_min'].forEach(function(k){
+          var el=e[k]?svg.querySelector(e[k]):null;
+          if(el){el.style.transformBox='view-box'; el.style.transformOrigin=o;}
+        });
+      });
+    });
+  }
+
+  /* ─────────────────────────────────────────────────────
+   * updateDateWindows
+   ───────────────────────────────────────────────────── */
+  function updateDateWindows(section){
+    var now=new Date();
+    var day=now.getDate();
+    var wk=Math.ceil((Math.floor((now-new Date(now.getFullYear(),0,1))/86400000)+1)/7);
+    section.querySelectorAll('.dial-svg svg').forEach(function(svg){
+      var cd=svg.querySelector('[id="chrono_date"]');
+      if(cd) cd.textContent=day;
+      DATE_WINDOWS.forEach(function(e){
+        if(!svg.querySelector('[id="'+e.match+'"]')) return;
+        var el=svg.querySelector('[id="'+e.dateId+'"]');
+        if(el) el.textContent=fmtDate(now,e.format);
+      });
+      svg.querySelectorAll('.date-text').forEach(function(el){el.textContent=day;});
+      svg.querySelectorAll('.week-number').forEach(function(el){el.textContent='W'+wk;});
+    });
+  }
+
+  /* ─────────────────────────────────────────────────────
+   * computeHandDegrees
+   * Returns degree values for all hands from a Date object.
+   * When ENABLE_TICK = true  → seconds is integer (no sub-second).
+   * When ENABLE_TICK = false → seconds includes ms for smooth sweep.
+   ───────────────────────────────────────────────────── */
+  function computeHandDegrees(now){
+    var ms  = ENABLE_TICK ? 0 : now.getMilliseconds();  /* no ms interpolation on tick mode */
+    var s   = now.getSeconds() + ms / 1000;
+    var m   = now.getMinutes() + s  / 60;
+    var h   = (now.getHours() % 12) + m / 60;
+
+    var sd      = (ENABLE_TICK ? now.getSeconds() : s) * 6;   /* tick: snap per second */
+    var md      = m * 6;
+    var hd      = h * 30;
+    var miliDeg = sd;
+    var secDeg  = (now.getMinutes() % 30) * 12 + (s / 60) * 12;
+    var minDeg  = sd;
+
+    return {sd:sd, md:md, hd:hd, miliDeg:miliDeg, secDeg:secDeg, minDeg:minDeg};
+  }
+
+  /* ─────────────────────────────────────────────────────
+   * applyHandDegrees — writes rotate() onto SVG elements
+   ───────────────────────────────────────────────────── */
+  function applyHandDegrees(section, deg){
+    section.querySelectorAll('.dial-svg svg').forEach(function(svg){
+      var c=getCenter(svg); if(!c) return;
+      var o=c.x+'px '+c.y+'px';
+
+      function rotate(el,d,pivotX,pivotY){
+        if(!el) return;
+        el.style.transformBox='view-box';
+        el.style.transformOrigin=(pivotX!==undefined) ? pivotX+'px '+pivotY+'px' : o;
+        el.style.transform='rotate('+d+'deg)';
+      }
+
+      svg.querySelectorAll('.sec_hand,.auto_sec').forEach(function(el){rotate(el,deg.sd);});
+      svg.querySelectorAll('.min_hand').forEach(function(el){rotate(el,deg.md);});
+      svg.querySelectorAll('.hour_hand').forEach(function(el){rotate(el,deg.hd);});
+
+      rotate(svg.querySelector('[id="chrono_mili_second"]'), deg.miliDeg, 107.7, 84.7);
+      rotate(svg.querySelector('[id="chrono_second"]'),      deg.secDeg,  74.7,  116.5);
+      rotate(svg.querySelector('[id="chrono_minute"]'),      deg.minDeg,  107.7, 150.3);
+
+      HAND_MAP.forEach(function(e){
+        if(!svg.querySelector('[id="'+e.match+'"]')) return;
+        [{sel:e.hour,deg:deg.hd},{sel:e.min,deg:deg.md},{sel:e.sec,deg:deg.sd},
+         {sel:e.chrono_sec,deg:deg.sd},{sel:e.chrono_min,deg:deg.md}]
+          .forEach(function(r){if(r.sel)rotate(svg.querySelector(r.sel),r.d||r.deg);});
+      });
+    });
+  }
+
+  /* ─────────────────────────────────────────────────────
+   * updateAnalogueHands — smooth rAF path (enable_tick=false)
+   ───────────────────────────────────────────────────── */
+  function updateAnalogueHands(section){
+    var deg = computeHandDegrees(new Date());
+    applyHandDegrees(section, deg);
+  }
+
+  /* ─────────────────────────────────────────────────────
+   * startTickClock — setInterval path (enable_tick=true)
+   * Fires exactly on the next whole second, then every 1000ms.
+   ───────────────────────────────────────────────────── */
+  function startTickClock(section){
+    function tick(){
+      var deg = computeHandDegrees(new Date());
+      applyHandDegrees(section, deg);
+    }
+    /* Immediate draw on load — synced to real time */
+    tick();
+    /* Align first interval to the start of the next whole second */
+    var now    = new Date();
+    var delay  = 1000 - now.getMilliseconds();
+    setTimeout(function(){
+      tick();
+      setInterval(tick, 1000);
+    }, delay);
+  }
+
+  function updateDigitalWatches(section){
+    section.querySelectorAll('.dial-svg svg').forEach(function(svg){
+      if(svg.querySelector('[id="bolt_digital"]')||svg.querySelector('[id^="bolt_h1_"]')){
+        updateBolt(svg);
+      }
+    });
+  }
+
+  /* ── INIT ────────────────────────────────────────────── */
+  function init(){
+    var section=document.querySelector('#dial-style-{{ section.id }}');
+    if(!section) return;
+
+    var $sl=jQuery(section).find('.dial-slider');
+    if(!$sl.length||typeof jQuery().slick==='undefined'){
+      console.warn('[dial-section] Slick not found.'); return;
+    }
+    if($sl.hasClass('slick-initialized')) $sl.slick('unslick');
+
+    $sl.slick({
+      slidesToShow:5, centerMode:true, centerPadding:'0px',
+      arrows:false, dots:false, infinite:true, swipe:true, touchMove:true,
+      autoplay:      {{ section.settings.enable_autoplay | json }},
+      autoplaySpeed: {{ section.settings.autoplay_speed | default: 2500 }},
+      speed:600,
+      responsive:[
+        {breakpoint:1200,settings:{slidesToShow:3,centerPadding:'0px'}},
+        {breakpoint:768, settings:{slidesToShow:1,centerPadding:'60px'}},
+        {breakpoint:480, settings:{slidesToShow:1,centerPadding:'40px'}}
+      ]
+    });
+
+    $sl.on('click','.dial-slide',function(e){
+      var $slide=jQuery(this).closest('.slick-slide');
+      if($slide.hasClass('slick-center')) return;
+      e.preventDefault();
+      $sl.slick('slickGoTo',parseInt($slide.attr('data-slick-index'),10));
+    });
+
+    setSvgHandOrigins(section);
+    $sl.on('afterChange',function(){setSvgHandOrigins(section);});
+    setTimeout(function(){setSvgHandOrigins(section);},500);
+
+    /* ── Clock animation — conditional on ENABLE_CLOCK ── */
+    if (ENABLE_CLOCK) {
+      if (ENABLE_TICK) {
+        /* TICK mode: setInterval, no sub-second interpolation */
+        startTickClock(section);
+      } else {
+        /* SMOOTH mode: requestAnimationFrame, sub-second interpolation */
+        (function rafTick(){
+          updateAnalogueHands(section);
+          requestAnimationFrame(rafTick);
+        })();
+      }
+    }
+    /* If ENABLE_CLOCK = false, hands remain at their static SVG positions */
+
+    /* Digital watches always run independently of clock toggle */
+    updateDigitalWatches(section);
+    setInterval(function(){updateDigitalWatches(section);},1000);
+
+    /* Date windows always run independently of clock toggle */
+    updateDateWindows(section);
+    setInterval(function(){updateDateWindows(section);},60000);
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+{%- schema -%}
+{
+  "name": "Dedicated To Style",
+  "settings": [
+    { "type": "text",     "id": "top_text",       "label": "Eyebrow Text",    "default": "Pick Perfect Dial" },
+    { "type": "text",     "id": "heading",         "label": "Section Heading", "default": "Dedicated To Style" },
+    { "type": "header",   "content": "Centre Item CTA" },
+    { "type": "checkbox", "id": "enable_cta",      "label": "Enable CTA pill on centre slide", "default": true },
+    { "type": "header",   "content": "Slider Behaviour" },
+    { "type": "checkbox", "id": "enable_autoplay", "label": "Enable Autoplay",          "default": true },
+    { "type": "range",    "id": "autoplay_speed",  "label": "Autoplay Speed (ms)", "min": 1000, "max": 5000, "step": 500, "default": 2500 },
+    { "type": "header",   "content": "Clock Behaviour" },
+    { "type": "checkbox", "id": "enable_clock",    "label": "Enable Real-Time Clock",   "default": true,
+      "info": "When enabled, all watch SVGs update in real time. When disabled, hands remain at their static SVG positions." },
+    { "type": "checkbox", "id": "enable_tick",     "label": "Enable Tick Second Hand",  "default": false,
+      "info": "When enabled, the second hand snaps once per second (tick-tick). When disabled, it sweeps smoothly. Requires Enable Real-Time Clock to be on." }
+  ],
+  "blocks": [{
+    "type": "dial", "name": "Dial Item",
+    "settings": [
+      { "type": "text",         "id": "title",    "label": "Dial Title",   "default": "Classic Dial" },
+      { "type": "image_picker", "id": "image",    "label": "Dial Image (fallback if no SVG)" },
+      { "type": "textarea",     "id": "svg_code", "label": "Dial SVG Code",
+        "info": "Chronograph SVG: use chrono-fixed.svg. Main hands: hour_hand / min_hand / sec_hand classes. Sub-dials: id=chrono_mili_second (top), id=chrono_second (left), id=chrono_minute (bottom). Date box: id=chrono_date. Root SVG must have viewBox (capital B) + data-pivot-x + data-pivot-y." },
+      { "type": "url",          "id": "link",     "label": "Link" }
+    ]
+  }],
+  "presets": [{ "name": "Dedicated To Style – Dial Slider", "category": "Custom",
+    "blocks": [
+      {"type":"dial","settings":{"title":"Iconic Black"}},
+      {"type":"dial","settings":{"title":"Professional Edge"}},
+      {"type":"dial","settings":{"title":"Stardom"}},
+      {"type":"dial","settings":{"title":"Gazedoom"}},
+      {"type":"dial","settings":{"title":"Dazzle"}},
+      {"type":"dial","settings":{"title":"Bolt"}},
+      {"type":"dial","settings":{"title":"Urbane Moon"}},
+      {"type":"dial","settings":{"title":"Elegare"}},
+      {"type":"dial","settings":{"title":"Opus"}},
+      {"type":"dial","settings":{"title":"Blade"}}
+    ]
+  }]
+}
+{%- endschema -%}

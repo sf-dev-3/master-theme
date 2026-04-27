@@ -1,0 +1,206 @@
+
+<style>
+  .unlock-saving-section .container {
+    padding: 40px;
+    background: {{ section.settings.background_color }};
+    max-width: 1220px;
+  }
+
+  .unlock-saving-section .main-title {
+    font-size: 52px;
+    font-weight: 500;
+    text-transform: capitalize;
+    color: #FFF;
+    padding: 0;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .unlock-saving-section .row {
+    flex-wrap: nowrap;
+    gap: 15px;
+    max-width: 550px;
+    margin: 0 auto;
+  }
+
+  .unlock-saving-section .sub-title {
+    font-size: 28px;
+    text-align: center;
+    color: #FFF;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .unlock-saving-section .col-auto {
+    padding: 5px 10px;
+    background: #FFF;
+    color: #333;
+    font-size: 12px;
+    display: block;
+    position: relative;
+    flex: 1 0 auto;
+    padding-right: 30px;
+  }
+
+  .unlock-saving-section .col-auto .footer__newsletter-input {
+    max-width: 100%;
+    width: 100%;
+    padding: 0;
+    border: none;
+  }
+
+  .unlock-saving-section .col-fix {
+    flex: 0 0 94px;
+    width: 94px;
+    position: relative;
+    top: auto;
+    left: auto;
+    font-size: 16px;
+    color: #fff;
+    background: #333;
+    line-height: 1;
+  }
+
+  .unlock-saving-section .col-auto .icon {
+    position: absolute;
+    top: 0;
+    left: auto;
+    right: 0;
+    width: auto;
+    height: 100%;
+    padding: 4px;
+    background: #FFF;
+  }
+
+  @media only screen and (max-width: 767px) {
+    .unlock-saving-section .container {
+      padding: 40px 20px;
+    }
+    .unlock-saving-section .main-title {
+      font-size: 34px;
+      margin-bottom: 25px;
+    }
+    .unlock-saving-section .sub-title {
+      font-size: 20px;
+      margin-bottom: 25px;
+    }
+    .unlock-saving-section .row {
+      max-width: 300px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .unlock-saving-section .col-auto {
+      flex: 0 0 100%;
+      max-width: 100%;
+      width: 100%;
+    }
+    .unlock-saving-section .col-fix {
+      flex: none;
+      padding: 10px;
+    }
+  }
+</style>
+
+
+<section class="unlock-saving-section">
+  <div class="container">
+    {% if section.settings.heading != blank %}
+      <h1 class="main-title" style="color: {{ section.settings.text_color }};">{{ section.settings.heading }}</h1>
+    {% endif %}
+    {% if section.settings.sub_title != blank %}
+      <h5 class="sub-title" style="color: {{ section.settings.text_color }};">{{ section.settings.sub_title }}</h5>
+    {% endif %}
+
+    {% form 'customer', id: 'newsletter-footer', class: 'row' %}
+      {% if form.posted_successfully? %}
+        <div class="col-12 note note--success">{{ 'general.newsletter_form.newsletter_confirmation' | t }}</div>
+      {% endif %}
+      {% if form.context == 'footer' %}
+        {% if form.errors %}
+          <div class="col-12">{{ form.errors | default_errors }}</div>
+        {% endif %}
+      {% endif %}
+
+      <label for="Email-{{ section.id }}" class="hidden-label" hidden>{{ 'general.newsletter_form.newsletter_email' | t }}</label>
+      <input type="hidden" name="contact[tags]" value="prospect,newsletter">
+      <input type="hidden" name="contact[context]" value="footer">
+
+      <div class="col-auto">
+        <input type="tel" value="{% if customer %}{{ customer.phone }}{% endif %}" placeholder='{{ section.settings.mobile_placeholder }}' name="contact[phone]" id="Phone-{{ section.id }}" class="footer__newsletter-input whatsapp" autocorrect="off" autocapitalize="off">
+        <svg version="1.1" width="20" height="20" x="0" y="0" viewBox="0 0 682 682.667" style="enable-background:new 0 0 512 512" xml:space="preserve" class="icon"><g><path fill-rule="evenodd" d="M544.387 93.008C484.512 33.063 404.883.035 320.05 0 145.246 0 2.98 142.262 2.91 317.113c-.024 55.895 14.577 110.457 42.331 158.551L.25 640l168.121-44.102c46.324 25.27 98.477 38.586 151.55 38.602h.134c174.785 0 317.066-142.273 317.132-317.133.036-84.742-32.921-164.418-92.8-224.36zM320.05 580.94h-.11c-47.296-.02-93.683-12.73-134.16-36.742l-9.62-5.715-99.766 26.172 26.628-97.27-6.27-9.972c-26.386-41.969-40.32-90.476-40.296-140.281.055-145.332 118.305-263.57 263.7-263.57 70.406.023 136.59 27.476 186.355 77.3s77.156 116.051 77.133 186.485C583.582 462.69 465.34 580.94 320.05 580.94zm144.586-197.418c-7.922-3.968-46.883-23.132-54.149-25.78-7.258-2.645-12.547-3.962-17.824 3.968-5.285 7.93-20.469 25.781-25.094 31.066-4.625 5.29-9.242 5.953-17.168 1.985-7.925-3.965-33.457-12.336-63.726-39.332-23.555-21.012-39.457-46.961-44.082-54.89-4.617-7.938-.04-11.813 3.476-16.173 8.578-10.652 17.168-21.82 19.809-27.105 2.644-5.29 1.32-9.918-.664-13.883-1.977-3.965-17.824-42.969-24.426-58.84-6.437-15.445-12.965-13.36-17.832-13.601-4.617-.231-9.902-.278-15.187-.278-5.282 0-13.868 1.98-21.133 9.918-7.262 7.934-27.73 27.102-27.73 66.106s28.394 76.683 32.355 81.972c3.96 5.29 55.879 85.328 135.367 119.649 18.906 8.172 33.664 13.043 45.176 16.695 18.984 6.031 36.254 5.18 49.91 3.14 15.226-2.277 46.879-19.171 53.488-37.68 6.602-18.51 6.602-34.374 4.617-37.683-1.976-3.304-7.261-5.285-15.183-9.254zm0 0" fill="#000000" data-original="#000000" class=""></path></g></svg>
+      </div>
+      <div class="col-auto">
+        <input type="email" value="{% if customer %}{{ customer.email }}{% endif %}" placeholder="{{ section.settings.email_placeholder }}" name="contact[email]" id="Email-{{ section.id }}" class="footer__newsletter-input sms" autocorrect="off" autocapitalize="off">
+        <svg version="1.1" width="20" height="20" x="0" y="0" viewBox="0 0 32 32" style="enable-background:new 0 0 512 512" xml:space="preserve" class="icon"><g><path d="M28.414 6H3.586L2 7.586v16.828L3.586 26h24.828L30 24.414V7.586zm-11.8 11h-1.225L5.571 8h20.858zm-5.665-1.36L4 22.586V9.273zm1.476 1.353L14.611 19h2.778l2.19-2.007L26.586 24H5.414zm8.633-1.353L28 9.273v13.313z" fill="#000000" data-original="#000000" class=""></path></g></svg>
+      </div>
+      <button type="submit" class="footer__newsletter-btn col-fix" name="commit">{{ section.settings.button_text }}</button>
+
+    {% endform %}
+  </div>
+</section>
+
+<script>
+  // $(document).ready(function () {
+  //   $('.carousel').flickity({
+  //     wrapAround: true,
+  //     cellAlign: 'left',
+  //     contain: true
+  //   });
+  // })
+</script>
+
+{% schema %}
+  {
+    "name": "Unlock Saving",
+    "settings": [
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "#ff9801"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text Color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Unlock Big Savings!"
+      },
+      {
+        "type": "text",
+        "id": "sub_title",
+        "label": "Sub Title",
+        "default": "Get sale alerts delivered to your inbox."
+      },
+      {
+        "type": "text",
+        "id": "mobile_placeholder",
+        "label": "Mobile Placeholder",
+        "default": "Enter your Contact Number"
+      },
+      {
+        "type": "text",
+        "id": "email_placeholder",
+        "label": "Email Placeholder",
+        "default": "Enter your email"
+      },
+      {
+        "type": "text",
+        "id": "button_text",
+        "label": "Button Text",
+        "default": "Notify Me"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Unlock Saving"
+      }
+    ]
+  }
+{% endschema %}

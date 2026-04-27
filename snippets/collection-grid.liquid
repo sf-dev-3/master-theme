@@ -1,0 +1,239 @@
+<style>
+  .grid--uniform .sold-out {
+    /* order: 999999; */
+  }
+  .grid:after {
+    display: none;
+  }
+</style>
+
+{% comment %}
+  - collection
+  - items
+  - mobile_flush_grid
+  - collection_subnav_style
+  - quick_shop_enable
+  - per_row
+{% endcomment %}
+
+{% liquid
+  if collection.products
+    assign count = collection.products_count
+    assign count_label = 'collections.general.items_with_count'
+  endif
+
+  if collection.results
+    assign count = collection.results_count
+    assign count_label = 'general.search.result_count'
+  endif
+%}
+
+<div
+  class="grid grid--uniform dfjkghdjfghjdg{% if mobile_flush_grid %} small--grid--flush{% endif %}"
+  id="AjaxinateLoop"
+>
+  {%- liquid
+    assign grid_item_width = 'small--one-half medium-up--one-third'
+
+    case per_row
+      when 1
+        assign grid_item_width = ''
+      when 2
+        assign grid_item_width = 'medium-up--one-half'
+      when 3
+        assign grid_item_width = 'small--one-half medium-up--one-third'
+      when 4
+        assign grid_item_width = 'small--one-half medium-up--one-quarter'
+      when 5
+        assign grid_item_width = 'small--one-half medium-up--one-fifth'
+    endcase
+
+    assign have_sidebar = false
+    assign tag_count = 0
+    assign tag_limit = 7
+    assign have_extra_tags = false
+  -%}
+
+  {%- if collection_subnav_style == 'inline' -%}
+    {%- liquid
+      if linklists['main-menu'].levels > 0
+        for link in linklists['main-menu'].links
+          if link.active
+            if link.links.size > 0
+              assign have_sidebar = true
+            endif
+          elsif link.child_active
+            assign have_sidebar = true
+          endif
+        endfor
+      endif
+    -%}
+
+    {% comment %}
+      {%- if have_sidebar -%}
+        <div class="grid__item {% if forloop == 1%} watch-types{% endif %} {{ grid_item_width }} grid__item--{{ section.id }}">
+          <ul class="tags tags--vertical">
+            {%- if linklists.main-menu.levels > 0 -%}
+              {%- for link in linklists.main-menu.links -%}
+                {%- if link.active -%}
+                  {%- render 'subcollection-list', links: link.links -%}
+                {%- elsif link.child_active -%}
+                  {%- for sub_link in link.links -%}
+                    {%- if sub_link.active or sub_link.child_active -%}
+                      {%- if sub_link.levels > 0 -%}
+                        {%- render 'subcollection-list', links: sub_link.links -%}
+                      {%- else -%}
+                        {%- render 'subcollection-list', links: link.links -%}
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endfor -%}
+
+              {%- if have_extra_tags -%}
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+          </ul>
+
+          {%- assign show_button_limit = tag_limit | minus: 1 -%}
+          {%- if tag_count > show_button_limit -%}
+            <p>
+              <button type="button" class="collapsible-trigger collapsible--auto-height collapsible-trigger-btn btn btn--tertiary tags-toggle" aria-controls="TagList-{{ section.id }}">
+                <span class="collapsible-label__closed">{{ 'collections.general.see_more' | t }}</span>
+                <span class="collapsible-label__open">{{ 'collections.general.see_less' | t }}</span>
+              </button>
+            </p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {% endcomment %}
+  {%- endif -%}
+
+  {% if collection.metafields.custom.hide_sold_out_products.value == true %}
+    {%- for item in items -%}
+      {% if item.available %}
+        {%- if item.object_type == 'product' -%}
+          {%- render 'product-grid-item', product: item, grid_item_width: grid_item_width -%}
+        {%- else -%}
+          {%- render 'search-grid-item', item: item, grid_item_width: grid_item_width -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- else -%}
+      <div class="grid__item">
+        <p>{{ 'collections.general.no_matches' | t }}</p>
+      </div>
+    {%- endfor -%}
+  {% else %}
+    {%- for item in items -%}
+      {%- if item.object_type == 'product' -%}
+        {%- render 'product-grid-item', product: item, grid_item_width: grid_item_width -%}
+      {%- else -%}
+        {%- render 'search-grid-item', item: item, grid_item_width: grid_item_width -%}
+      {%- endif -%}
+    {%- else -%}
+      <div class="grid__item">
+        <p>{{ 'collections.general.no_matches' | t }}</p>
+      </div>
+    {%- endfor -%}
+  {% endif %}
+
+  {% if collection.metafields.custom.collection_product_video_image_link != blank %}
+    <div class="video-and-image product">
+      {% if collection.metafields.custom.collection_product_grid_image != blank %}
+        <div class="image-box">
+          <a href="{{ collection.metafields.custom.collection_product_video_image_link }}">
+            <img src="{{ collection.metafields.custom.collection_product_grid_image | img_url: 'master' }}">
+          </a>
+        </div>
+      {% else %}
+        <div class="video-box">
+          <a href="{{ collection.metafields.custom.collection_product_video_image_link }}">
+            <video
+              src="{{ collection.metafields.custom.collection_product_grid_video }}"
+              autoplay
+              autobuffer
+              autoloop
+              loop
+              playsinline
+              muted
+            ></video>
+            <!--
+              <iframe src="{{ section.settings.video_link }}" title="YouTube video player" allowfullscreen autoplay frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" controls="0" allowfullscreen></iframe>
+            -->
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+<script>
+    $(document).ready(function(){
+      $(document).on("click",".grid-product__content button[name='add-to-cart']",function() {
+        let variant_id = parseInt($(this).attr("variant-id"));
+         $.ajax({
+          url: "/cart/add.json",
+          method: 'POST',
+          data: {
+            quantity : 1,
+            id: variant_id
+          },
+          success: function(cart){
+            document.dispatchEvent(new CustomEvent('cart:build'));
+            $.ajax({
+                url: "/cart.json",
+                method: 'GET',
+                success: function(cart){
+                  onlyFreeProductInCart ();
+                  var cartPrice = cart.total_price / 100;
+                  var percentage = cartPrice *100 / 2000;
+                  var minus_price = 2000 - cartPrice ;
+                  var width;
+                  if(cartPrice < 2000){
+                    width = percentage+"%";
+                    $("#CartDrawerForm .minus-price").text("You are away Rs."+minus_price+" form free shipping!");
+                    $("#CartDrawerForm .progress-bar .drawer-blue").removeClass("active");
+                  }else{
+                     width = '100%';
+                    $("#CartDrawerForm .minus-price").text("Congratulations you have free shipping");
+                    $("#CartDrawerForm .progress-bar .drawer-blue").addClass("active");
+                  };
+                  $("#CartDrawerForm .progress-bar .drawer-blue").css({width :width});
+                  document.dispatchEvent(new CustomEvent('cart:open'))
+                  let cucEvent = new Event('customEventCardCart');
+                  document.dispatchEvent(cucEvent);
+                }
+              });
+          }
+        });
+      })
+    });
+  function onlyFreeProductInCart () {
+    fetch('/cart.js')
+      .then(response => response.json())
+      .then(cart => {
+          const itemsToRemove = cart.items.filter(item => item.id === 42087125221585);
+          if (itemsToRemove.length > 1) {
+              let removePromises = [];
+              itemsToRemove.slice(1).forEach(item => {
+                  removePromises.push(
+                      fetch('/cart/change.js', {
+                          method: 'POST',
+                          headers: {
+                              'Content-Type': 'application/json',
+                              'Accept': 'application/json'
+                          },
+                          body: JSON.stringify({
+                              id: item.key,
+                              quantity: 0
+                          })
+                      })
+                  );
+              });
+              Promise.all(removePromises).then(() => {
+                document.dispatchEvent(new CustomEvent('cart:build'));
+              });
+          }
+      })
+  }
+</script>

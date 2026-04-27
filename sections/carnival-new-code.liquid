@@ -1,0 +1,95 @@
+<style>
+  section.new-code {
+      padding: 0;
+      margin: 50px auto;
+  }
+  .new-code-column {
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      justify-content: center;
+  }
+  @media screen and (min-width: 768px){
+      .new-code-row .new-code-column .mobile-image{
+          display: none;
+      }
+  }
+  @media screen and (max-width: 767px){
+      section.new-code .container {
+          padding: 0;
+      }
+      section.new-code {
+      padding: 0;
+        margin:30px auto;
+  }
+    .new-code-column{
+      padding:0;
+    }
+      .new-code-row .new-code-column .desktop-image{
+          display: none;
+      }
+  }
+</style>
+
+<section class="new-code">
+  {% if section.settings.main_heading %}<center><h2>{{ section.settings.main_heading }}</h2></center>{% endif %}
+  <div class="container">
+    {% if section.settings.new_code_link %}<a href="{{ section.settings.new_code_link }}">{% endif %}
+    <div class="new-code-row">
+      <div class="new-code-column">
+        <img
+          class="desktop-image"
+          src="{{ section.settings.new_code_desktop_image | img_url: 'master' }}"
+          alt="{{ section.settings.new_code_desktop_image.alt }}"
+        >
+        <img
+          class="mobile-image"
+          src="{{ section.settings.new_code_mobile_image | img_url: 'master' }}"
+          alt="{{ section.settings.new_code_mobile_image.alt }}"
+        >
+      </div>
+    </div>
+       {% if section.settings.new_code_link %}</a>{% endif %}
+  </div>
+</section>
+{%- if section.settings.divider -%}<hr class="footer_hr">{%- endif -%}
+{% schema %}
+{
+    "name": "New Code",
+        "settings": [
+          {
+            "id" : "main_heading",
+            "type" : "text",
+            "label" : "Main Heading"
+        },
+        {
+            "id" : "new_code_desktop_image",
+            "type" : "image_picker",
+            "label" : "New Code Desktop Image"
+        },
+        {
+            "id" : "new_code_mobile_image",
+            "type" : "image_picker",
+            "label" : "New Code Mobile Image"
+        },
+        {
+            "id" : "new_code_link",
+            "type" : "url",
+            "label" : "New Code Link"
+        },
+          {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Divider",
+      "default": false
+      }
+
+      ],
+  "presets": [
+      {
+          "name": "New Code",
+          "category": "Image"
+      }
+  ]
+}
+{% endschema %}

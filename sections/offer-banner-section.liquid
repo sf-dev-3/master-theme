@@ -1,0 +1,64 @@
+<style>
+  .main-content {
+      display: block;
+      min-height: inherit;
+  }
+  .offer-banner-section{
+      background-size: cover;
+      padding: 80px 0;
+      background-repeat: no-repeat;
+      background-position: center center;
+  }
+  .offer-banner-section .section-title{
+      text-align: center;
+  }
+  .offer-banner-section .section-title h2{
+      font-size: 60px !important;
+      line-height: 65px;
+      font-weight: bold;
+      color: #fff !important;
+      margin: 0;
+  }
+  .offer-banner-section .section-title h2 strong {
+      background-color: #FAB10C;
+      padding: 0 15px;
+      color: #000;
+  }
+  @media screen and (max-width: 767px){
+      .offer-banner-section .section-title h2{
+          font-size: 45px !important;
+      }
+  }
+</style>
+
+<section
+  class="offer-banner-section"
+  style="background-image: url({{ section.settings.section_background_image | img_url: 'master' }});"
+>
+  <div class="section-title">
+    {{ section.settings.section_title }}
+  </div>
+</section>
+
+{% schema %}
+{
+    "name": "Offer Banner Section",
+    "settings": [
+        {
+            "id" : "section_background_image",
+            "type" : "image_picker",
+            "label" : "Section Background Image"
+        },
+        {
+            "id" : "section_title",
+            "type" : "richtext",
+            "label" : "Section Title"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Offer Banner Section"
+        }
+    ]
+}
+{% endschema %}
